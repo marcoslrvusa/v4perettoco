@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudo AI Search Visibility | Aiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* =====================================================================
+     Padrão visual das auditorias: V4 Exclusive Experts
+     Fonte: aisearch.fvmarketing.com.br (brand.css + lp.css). Sem azul.
+     Preto + dourado + vermelho; Plus Jakarta Sans (títulos) + Ubuntu (texto).
+     ===================================================================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:#0d0d0d; --ink-2:#141414; --ink-3:#1c1c1c; --ink-4:#262626; --ink-5:#333;
+    --gold:#c9a96e; --gold-bright:#edc472; --gold-dark:#a8874a; --gold-ink:#7a5f26; --gold-light:#f5f0e6; --gold-border:#e8dcc8;
+    --red:#e50914; --red-dark:#b40710; --red-soft:#fdecec;
+    --green:#1f7a4d; --green-light:#eef7f0; --green-border:#cfe6d8;
+    --amber:#b7791f; --amber-light:#fef6e4;
+    --paper:#f8f7f4; --white:#fff;
+    --gray-50:#fafafa; --gray-100:#f5f5f5; --gray-200:#eee; --gray-300:#e0e0e0; --gray-400:#bdbdbd; --gray-500:#9e9e9e; --gray-600:#757575; --gray-700:#616161; --gray-800:#424242; --gray-900:#212121;
+    --font-display:'Plus Jakarta Sans','Ubuntu',system-ui,sans-serif;
+    --font-body:'Ubuntu',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --grad-gold:linear-gradient(135deg,#edc472 0%,#c9a96e 48%,#a8874a 100%);
+    --red-light:#ff4d57;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-body); background: var(--paper); color: var(--gray-900); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: var(--gold); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- capa (herói) ---------- */
+  .cover { position: relative; isolation: isolate; overflow: hidden; color: #fff; padding: 44px 40px 96px;
+    background: radial-gradient(1100px 620px at 82% 8%, rgba(201,169,110,.20), transparent 62%), radial-gradient(800px 500px at 0% 100%, rgba(229,9,20,.10), transparent 60%), var(--ink); }
+  .cover::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .5; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .deco-svg { position: absolute; right: -8%; top: 50%; width: 760px; max-width: 70%; transform: translateY(-50%); pointer-events: none; z-index: -1; opacity: .9;
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); }
+  .deco-svg polyline { stroke: var(--gold); stroke-width: 1.5; fill: none; }
+  .cover-content { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; text-align: left; }
+  .cover-logos { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 64px; }
+  .lockup { display: flex; align-items: center; gap: 18px; }
+  .lockup .p { height: 30px; width: auto; }
+  .lockup .x { height: 44px; width: auto; }
+  .lk-sep { width: 1px; height: 38px; background: rgba(201,169,110,.45); }
+  .cover-logos .client-logo { height: 52px; width: auto; border-radius: 12px; }
+  .cover .label { display: flex; align-items: center; gap: 12px; font: 700 12px/1 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; background: none; border: 0; padding: 0; border-radius: 0; }
+  .cover .label::before { content: ''; width: 30px; height: 2px; background: var(--gold); }
+  .cover h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.025em; word-spacing: .06em; color: #fff; max-width: 13em; margin-bottom: 22px; }
+  .cover h1 em { font-style: normal; color: var(--gold-bright); }
+  .cover p { font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.7; color: rgba(255,255,255,.78); max-width: 36em; margin-bottom: 26px; font-weight: 400; letter-spacing: 0; }
+  .pillar-badges { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 26px; }
+  .pillar-badge { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 999px; font: 700 12px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; border: 1px solid rgba(201,169,110,.45); background: rgba(201,169,110,.08); color: var(--gold-bright); }
+  .pillar-badge.aio { border-color: rgba(229,9,20,.5); background: rgba(229,9,20,.12); color: #ff9ea4; }
+  .pillar-badge.geo { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); color: #fff; }
+  .cover-meta { display: flex; gap: 8px 26px; flex-wrap: wrap; font: 600 11.5px/1.5 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+
+  /* ---------- conteúdo ---------- */
+  .container { max-width: 1040px; margin: -44px auto 56px; padding: 0 20px; position: relative; z-index: 2; }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 18px 50px -32px rgba(0,0,0,.28), 0 1px 0 rgba(0,0,0,.02); margin-bottom: 28px; overflow: hidden; border: 1px solid var(--gray-300); position: relative; }
+  .card::before { content: ''; position: absolute; top: 0; left: 40px; right: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-border), var(--gold), var(--gold-border), transparent); }
+  .card-body { padding: 48px 56px; }
+  .card-pillar { border-top: 3px solid var(--gray-300); }
+  .card-pillar.seo { border-top-color: var(--gold-dark); }
+  .card-pillar.aio { border-top-color: var(--red); }
+  .card-pillar.geo { border-top-color: var(--ink-4); }
+  .card-pillar.gold { border-top-color: var(--gold); }
+
+  .pillar-header { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .pillar-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font: 800 19px var(--font-display); color: #fff; flex-shrink: 0; }
+  .pillar-icon.seo, .pillar-icon.gold { background: var(--grad-gold); color: var(--ink); }
+  .pillar-icon.aio { background: linear-gradient(135deg, var(--red-dark), var(--red)); }
+  .pillar-icon.geo { background: var(--ink-3); color: var(--gold-bright); box-shadow: inset 0 0 0 1px rgba(201,169,110,.45); }
+  .pillar-title { font: 800 22px/1.2 var(--font-display); letter-spacing: -.018em; color: var(--ink); }
+  .pillar-title.seo { color: var(--gold-ink); }
+  .pillar-title.aio { color: var(--red-dark); }
+  .pillar-title.geo { color: var(--ink); }
+  .pillar-subtitle { font: 700 11.5px/1.4 var(--font-display); color: var(--gray-500); text-transform: uppercase; letter-spacing: .14em; margin-top: 3px; }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -.018em; word-spacing: .05em; }
+  h2 { font-weight: 800; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; color: var(--ink); margin-bottom: 26px; padding-bottom: 0; border: 0; display: block; position: relative; }
+  h2::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); margin-bottom: 16px; }
+  h2::after { display: none; }
+  h2 em { font-style: normal; color: var(--gold-dark); }
+  h3 { font-weight: 700; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.25; color: var(--ink); margin: 36px 0 16px; }
+  h4 { font-weight: 700; font-size: 15.5px; color: var(--gray-800); margin: 20px 0 10px; }
+  p { font-size: 16px; color: var(--gray-700); margin-bottom: 14px; line-height: 1.8; }
+  p:last-child { margin-bottom: 0; }
+  p strong, li strong { color: var(--gray-900); }
+  ul, ol { margin: 0 0 16px 22px; }
+  li { font-size: 16px; color: var(--gray-700); margin-bottom: 6px; line-height: 1.75; }
+  li::marker { color: var(--gold-dark); }
+  a { color: var(--gold-ink); }
+
+  .badge { display: inline-block; padding: 5px 13px; border-radius: 999px; font: 700 10.5px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+  .badge-critico { background: var(--red-soft); color: var(--red-dark); border: 1px solid #f6c3c6; }
+  .badge-alto { background: #fff1e3; color: #b4540a; border: 1px solid #f7d2ae; }
+  .badge-medio { background: var(--amber-light); color: var(--amber); border: 1px solid #f1deae; }
+  .badge-baixo { background: var(--gold-light); color: var(--gold-ink); border: 1px solid var(--gold-border); }
+  .badge-info { background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-300); }
+  .badge-ok { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+  th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+  th { background: var(--gold-light); font: 700 11px/1.3 var(--font-display); color: var(--gold-ink); text-transform: uppercase; letter-spacing: .14em; border-bottom: 2px solid var(--gold-border); }
+  td { color: var(--gray-800); }
+  tr:hover td { background: #fcfaf5; }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap { overflow-x: auto; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 30px; }
+  .kpi-group { background: #fff; border-radius: 14px; padding: 20px 10px 16px; text-align: center; border: 1px solid var(--gold-border); position: relative; overflow: hidden; box-shadow: 0 10px 26px -22px rgba(0,0,0,.35); }
+  .kpi-group::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-gold); }
+  .kpi-group .value { font: 800 28px/1.1 var(--font-display); letter-spacing: -.03em; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: 2px; }
+  .kpi-group .label { font: 700 9.5px/1.4 var(--font-display); color: var(--gray-600); text-transform: uppercase; letter-spacing: .08em; margin-top: 8px; }
+
+  .risk-box { background: #fff; border-left: 4px solid var(--red); padding: 22px 26px; border-radius: 0 14px 14px 0; margin: 18px 0; box-shadow: 0 12px 30px -24px rgba(0,0,0,.4); border-top: 1px solid var(--gray-200); border-right: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+  .risk-box h4 { margin: 0 0 8px; color: var(--red-dark); font-size: 15px; }
+  .risk-box p { font-size: 15.5px; margin: 0; }
+  .risk-box.gold { border-left-color: var(--gold); }
+  .risk-box.gold h4 { color: var(--gold-ink); }
+
+  .finding { border: 1px solid var(--gray-200); border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; background: #fff; transition: box-shadow .2s, border-color .2s; border-left: 3px solid transparent; }
+  .finding:hover { box-shadow: 0 14px 34px -26px rgba(0,0,0,.45); border-color: var(--gold-border); }
+  .finding.seo-finding { border-left-color: var(--gold-dark); }
+  .finding.aio-finding { border-left-color: var(--red); }
+  .finding.geo-finding { border-left-color: var(--ink-4); }
+  .finding.gold-finding { border-left-color: var(--gold); }
+  .finding-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .finding-title { font: 700 17px/1.3 var(--font-display); color: var(--ink); letter-spacing: -.015em; }
+  .finding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; font-size: 14.5px; }
+  .finding-grid .field { font: 700 12px/1.6 var(--font-display); color: var(--gold-ink); text-transform: uppercase; letter-spacing: .1em; padding-top: 2px; }
+  .finding-grid .value { color: var(--gray-700); }
+  .finding-grid .full { grid-column: 1 / -1; }
+  .finding-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 24px; font-size: 14px; }
+  .finding-grid-3 .field { font-weight: 700; color: var(--gold-ink); }
+  .finding-grid-3 .value { color: var(--gray-700); }
+  .finding-grid-3 .full { grid-column: 1 / -1; }
+
+  code { font-family: var(--font-mono); background: var(--gold-light); padding: 2px 7px; border-radius: 4px; font-size: 13px; color: var(--gold-ink); word-break: break-word; }
+  pre { background: var(--ink-2); color: #eadfc8; border-radius: 14px; padding: 22px 26px; font-family: var(--font-mono); font-size: 12.5px; overflow-x: auto; line-height: 1.65; margin: 14px 0; border: 1px solid var(--ink-5); }
+  pre code { background: none; color: inherit; padding: 0; font-size: 12.5px; }
+  .code-label { font: 700 11px/1.3 var(--font-display); text-transform: uppercase; letter-spacing: .14em; color: var(--gray-500); margin: 18px 0 6px; }
+
+  .bar-container { margin: 20px 0; }
+  .bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .bar-label { width: 230px; font: 600 13.5px/1.3 var(--font-display); color: var(--gray-700); text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 30px; background: var(--gray-100); border-radius: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font: 700 12px var(--font-display); color: #fff; }
+  .bar-fill.gold, .bar-fill.yellow { background: var(--grad-gold); color: var(--ink); }
+  .bar-fill.red { background: linear-gradient(90deg, var(--red-dark), var(--red-light)); }
+  .bar-fill.purple, .bar-fill.dark { background: linear-gradient(90deg, #1c1c1c, #4a4a4a); }
+  .bar-fill.orange { background: linear-gradient(90deg, #b4540a, #e07a1f); }
+  .bar-fill.gray { background: linear-gradient(90deg, #757575, #a5a5a5); }
+  .bar-fill.green { background: linear-gradient(90deg, #166a40, #2a9d63); }
+  .bar-fill.zero { background: transparent; color: var(--red); justify-content: flex-start; padding-left: 12px; }
+  .bar-label.me { color: var(--red); }
+
+  .timeline { display: flex; gap: 0; margin: 28px 0 16px; position: relative; padding: 0 0 18px; }
+  .timeline::before { content: ''; position: absolute; top: 26px; left: 6%; right: 6%; height: 2px; background: linear-gradient(90deg, var(--gold-border), var(--gold), var(--gold-border)); border-radius: 2px; }
+  .timeline-phase { flex: 1; text-align: center; position: relative; padding: 0 8px; }
+  .timeline-phase .dot { width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 12px; position: relative; z-index: 1; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--gold); }
+  .timeline-phase .dot.gold { background: var(--gold-dark); }
+  .timeline-phase .dot.red { background: var(--red); }
+  .timeline-phase .dot.purple { background: var(--ink); }
+  .timeline-phase .dot.orange { background: var(--amber); }
+  .timeline-phase .phase-name { font: 700 13px/1.3 var(--font-display); color: var(--ink); margin-bottom: 2px; }
+  .timeline-phase .phase-weeks { font: 700 11px/1.4 var(--font-display); color: var(--gray-500); text-transform: uppercase; letter-spacing: .12em; }
+  .timeline-phase .phase-hours { font: 800 22px/1.2 var(--font-display); background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; margin-top: 4px; }
+  .timeline-phase .phase-pillar { font: 700 10px/1.4 var(--font-display); text-transform: uppercase; letter-spacing: .14em; margin-top: 2px; }
+  .timeline-phase .phase-pillar.gold { color: var(--gold-ink); }
+  .timeline-phase .phase-pillar.red { color: var(--red-dark); }
+  .timeline-phase .phase-pillar.purple { color: var(--ink); }
+  .timeline-phase .phase-pillar.orange { color: var(--amber); }
+
+  .checklist { display: grid; gap: 10px; }
+  .check-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; }
+  .check-item .num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--gold-bright); font: 800 12px var(--font-display); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px -4px rgba(0,0,0,.5); }
+  .check-item .txt { font-size: 14.5px; color: var(--gray-700); }
+  .check-item .txt strong { color: var(--gray-900); }
+
+  .status { display: inline-block; font: 700 11px/1.3 var(--font-display); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .status.ok { background: var(--green-light); color: var(--green); }
+  .status.warn { background: var(--amber-light); color: var(--amber); }
+  .status.fail { background: var(--red-soft); color: var(--red-dark); }
+
+  .note { background: #fff; border: 1px solid var(--gold-border); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 16px 20px; font-size: 14.5px; color: var(--gray-700); margin: 16px 0; box-shadow: 0 10px 26px -22px rgba(0,0,0,.35); }
+  .note strong { color: var(--gray-900); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .metric-big { font: 800 40px/1 var(--font-display); color: var(--red); letter-spacing: -.04em; }
+  .metric-label { font: 700 11px/1.4 var(--font-display); text-transform: uppercase; letter-spacing: .14em; color: var(--gray-500); margin-top: 4px; }
+
+  /* ---------- rodapé ---------- */
+  .footer { text-align: center; padding: 44px 24px; font: 600 11.5px/1.7 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); background: radial-gradient(700px 280px at 50% 0%, rgba(201,169,110,.14), transparent 70%), var(--ink); position: relative; }
+  .footer::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 56px; height: 3px; background: var(--grad-gold); border-radius: 0 0 3px 3px; }
+  .footer-logos { display: flex; justify-content: center; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+  .footer-logos .p { height: 26px; width: auto; }
+  .footer-logos .x { height: 40px; width: auto; }
+  .footer-logos .client { height: 40px; width: auto; border-radius: 10px; }
+
+  /* ---------- componentes do estudo ---------- */
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 28px; }
+  .stat { background: var(--ink); color: #fff; border-radius: 16px; padding: 24px 20px; position: relative; overflow: hidden; border: 1px solid var(--ink-5); }
+  .stat::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-gold); }
+  .stat .n { font: 800 38px/1 var(--font-display); letter-spacing: -.035em; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: 3px; }
+  .stat .n.red { background: linear-gradient(135deg, #ff7b82, var(--red)); -webkit-background-clip: text; background-clip: text; }
+  .stat .d { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 10px; line-height: 1.5; }
+  .stat .src { font-size: 10.5px; color: rgba(255,255,255,.45); margin-top: 9px; letter-spacing: .04em; }
+
+  .thesis { position: relative; overflow: hidden; color: #fff; border-radius: 20px; padding: 44px 48px; margin-bottom: 28px; border: 1px solid var(--ink-5);
+    background: radial-gradient(700px 360px at 92% 0%, rgba(201,169,110,.22), transparent 62%), radial-gradient(500px 300px at 0% 100%, rgba(229,9,20,.10), transparent 60%), var(--ink); }
+  .thesis .eyebrow { display: flex; align-items: center; gap: 12px; font: 700 12px/1 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .thesis .eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--gold); }
+  .thesis h2 { color: #fff; font-size: clamp(26px, 3.3vw, 38px); line-height: 1.1; max-width: 20em; margin-bottom: 20px; }
+  .thesis h2::before { display: none; }
+  .thesis h2 em { color: var(--gold-bright); }
+  .thesis p { color: rgba(255,255,255,.82); font-size: 17px; }
+  .thesis p strong { color: var(--gold-bright); }
+
+  .quote { background: #fff; border: 1px solid var(--gold-border); border-left: 4px solid var(--gold); border-radius: 0 14px 14px 0; padding: 20px 24px; margin: 18px 0; font-size: 14.5px; color: var(--gray-700); box-shadow: 0 12px 30px -24px rgba(0,0,0,.4); }
+  .quote .who { font: 700 11px/1.4 var(--font-display); text-transform: uppercase; letter-spacing: .16em; color: var(--gold-ink); margin-bottom: 8px; }
+  .quote .line { padding: 4px 0; }
+  .quote .line b { color: var(--gray-900); }
+  .quote .meta { font-size: 12px; color: var(--gray-500); margin-top: 10px; font-style: italic; }
+
+  .frente-head { display: flex; align-items: center; gap: 16px; margin: 6px 0 22px; }
+  .frente-num { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--gold-bright); font: 800 20px var(--font-display); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(201,169,110,.5); }
+  .frente-title { font: 800 22px/1.2 var(--font-display); letter-spacing: -.018em; color: var(--ink); }
+  .frente-sub { font-size: 13.5px; color: var(--gray-600); margin-top: 2px; }
+
+  .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 6px; }
+  .idea { border: 1px solid var(--gray-200); border-radius: 14px; padding: 18px 20px; background: #fff; border-top: 3px solid var(--gold); }
+  .idea.big { grid-column: 1 / -1; border-top-color: var(--red); box-shadow: 0 14px 34px -26px rgba(0,0,0,.4); }
+  .idea .id { font: 800 11px/1.3 var(--font-display); color: var(--gold-ink); letter-spacing: .14em; }
+  .idea .t { font: 700 15.5px/1.3 var(--font-display); color: var(--ink); margin: 3px 0 8px; letter-spacing: -.015em; }
+  .idea p { font-size: 14px; line-height: 1.65; margin-bottom: 8px; }
+  .idea .ev { font-size: 12.8px; color: var(--gray-600); border-left: 2px solid var(--gold-border); padding-left: 10px; margin: 8px 0; line-height: 1.55; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { font: 700 10px/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-200); }
+  .tag.hi { background: var(--red-soft); color: var(--red-dark); border-color: #f6c3c6; }
+  .tag.mid { background: var(--amber-light); color: var(--amber); border-color: #f1deae; }
+  .tag.low { background: var(--green-light); color: var(--green); border-color: var(--green-border); }
+  .tag.val { background: var(--gold-light); color: var(--gold-ink); border-color: var(--gold-border); }
+
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .vs > div { border-radius: 14px; padding: 20px 22px; border: 1px solid var(--gray-200); }
+  .vs .a { background: var(--red-soft); border-color: #f6c3c6; }
+  .vs .b { background: var(--green-light); border-color: var(--green-border); }
+  .vs h4 { margin-top: 0; }
+
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .cover { padding: 36px 30px 56px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .card { box-shadow: none; border: 1px solid var(--gray-200); page-break-inside: avoid; }
+    .card-body { padding: 20px 24px; }
+    .finding, .idea { page-break-inside: avoid; }
+    table { page-break-inside: avoid; }
+    .stat, .thesis, .footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { margin: 1.5cm 1cm; }
+  }
+
+  @media (max-width: 760px) {
+    .cover { padding: 30px 20px 80px; }
+    .cover-logos { margin-bottom: 40px; gap: 14px; }
+    .lockup .p { height: 22px; } .lockup .x { height: 32px; } .lk-sep { height: 28px; }
+    .cover-logos .client-logo { height: 40px; }
+    .deco-svg { opacity: .45; max-width: 100%; right: -30%; }
+    .card-body { padding: 24px 20px; }
+    .finding-grid, .finding-grid-3, .split, .ideas, .vs { grid-template-columns: 1fr; }
+    .kpi-grid, .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .bar-label { width: 110px; font-size: 11.5px; }
+    .bar-row { gap: 8px; }
+    .timeline { flex-wrap: wrap; gap: 14px; }
+    .timeline::before { display: none; }
+    .timeline-phase { flex: 1 1 40%; }
+    table { font-size: 13px; }
+    th, td { padding: 9px 10px; }
+    .thesis { padding: 28px 22px; }
+    .stat .n { font-size: 30px; }
+  }
+</style>
+
+</head>
+<body>
+
+<header class="cover">
+  <svg class="deco-svg" viewBox="0 0 720 720" aria-hidden="true" focusable="false"><polyline points="60,-110 360,190 660,-110"/><polyline points="60,830 360,530 660,830"/><polyline points="-110,60 190,360 -110,660"/><polyline points="830,60 530,360 830,660"/><polyline points="60,-125 360,175 660,-125"/><polyline points="60,845 360,545 660,845"/><polyline points="-125,60 175,360 -125,660"/><polyline points="845,60 545,360 845,660"/><polyline points="60,-140 360,160 660,-140"/><polyline points="60,860 360,560 660,860"/><polyline points="-140,60 160,360 -140,660"/><polyline points="860,60 560,360 860,660"/><polyline points="60,-155 360,145 660,-155"/><polyline points="60,875 360,575 660,875"/><polyline points="-155,60 145,360 -155,660"/><polyline points="875,60 575,360 875,660"/><polyline points="60,-170 360,130 660,-170"/><polyline points="60,890 360,590 660,890"/><polyline points="-170,60 130,360 -170,660"/><polyline points="890,60 590,360 890,660"/><polyline points="60,-185 360,115 660,-185"/><polyline points="60,905 360,605 660,905"/><polyline points="-185,60 115,360 -185,660"/><polyline points="905,60 605,360 905,660"/><polyline points="60,-200 360,100 660,-200"/><polyline points="60,920 360,620 660,920"/><polyline points="-200,60 100,360 -200,660"/><polyline points="920,60 620,360 920,660"/></svg>
+  <div class="cover-content">
+    <div class="cover-logos">
+      <div class="lockup"><img class="p" src="assets/peretto-white.png" alt="Peretto &amp; Co."><span class="lk-sep" aria-hidden="true"></span><img class="x" src="assets/v4-exclusive-experts-reverse.png" alt="V4 Exclusive Experts"></div>
+      <img src="assets/logo-aiva.svg" alt="Aiva" class="client-logo">
+    </div>
+    <div class="label">Estudo estratégico · Novembro 2026</div>
+    <h1>AI Search Visibility para a <em>Aiva</em></h1>
+    <p>Quem o ChatGPT recomenda hoje quando alguém quer comprar celular sem cartão — e como a Aiva passa a ser a resposta, começando pelo Norte</p>
+    <div class="pillar-badges">
+      <span class="pillar-badge seo">SEO</span>
+      <span class="pillar-badge aio">AIO</span>
+      <span class="pillar-badge geo">GEO</span>
+      <span class="pillar-badge" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.25);color:#fff">ChatGPT Ads</span>
+    </div>
+    <div class="cover-meta">
+      <span>Respostas reais do ChatGPT · 30/11/2026</span>
+      <span>249 palavras-chave do nicho</span>
+      <span>SERPs, autoridade e Norte</span>
+      <span>67 ideias em 9 frentes</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ===================== TESE ===================== -->
+<section class="thesis">
+  <div class="eyebrow">A tese em um parágrafo</div>
+  <h2>A Aiva não está perdendo para quem é maior. <em>Está perdendo para quem é mais claro.</em></h2>
+  <p>Fizemos 10 perguntas de compra ao ChatGPT. A Aiva apareceu em <strong>zero</strong>. Quem apareceu como primeira opção para “celular sem cartão” foi a PayMais, um site com <strong>autoridade 2 e 10 backlinks</strong>, quando a Aiva tem autoridade 5 e 9 backlinks. A IA não está escolhendo por tamanho: está escolhendo quem diz com todas as letras o que oferece, em que condições e para quem. Isso é construível. E o mercado inteiro ainda está nessa fase: as fontes que a IA cita no nicho são sites minúsculos, e <strong>nenhuma marca ocupou o espaço</strong>. A janela é agora, e a primeira região onde ela vale mais é o Norte, onde quase metade dos adultos está negativada.</p>
+</section>
+
+<section class="card">
+  <div class="card-body">
+    <h2>Os números que <em>mudam a conversa</em></h2>
+    <div class="hero-stats">
+      <div class="stat"><div class="n red">0 / 10</div><div class="d">perguntas de compra em que o ChatGPT citou a Aiva</div><div class="src">Ubersuggest AISV · 30/11/2026</div></div>
+      <div class="stat"><div class="n">44×</div><div class="d">mais buscas por “boleto” do que por “sem cartão de crédito” no nicho (21.790 vs 490)</div><div class="src">Ubersuggest · 249 variações</div></div>
+      <div class="stat"><div class="n">~48%</div><div class="d">dos adultos do Norte estão negativados, a maior proporção do país</div><div class="src">SPC, Serasa, CNDL · 2026</div></div>
+      <div class="stat"><div class="n">DA 8</div><div class="d">é a autoridade de sites que já aparecem na 1ª página de “celular parcelado boleto” (9.900 buscas/mês)</div><div class="src">Ubersuggest SERP</div></div>
+    </div>
+    <p>São quatro fatos independentes, de fontes diferentes, que apontam para a mesma direção: <strong>demanda grande, linguagem diferente da que o site usa, disputa fraca e uma região onde o problema que a Aiva resolve é mais agudo.</strong> O resto deste estudo é como transformar isso em posição, com 67 ideias organizadas por frente, priorizadas e com a evidência de cada uma.</p>
+    <div class="note"><strong>Como ler este estudo:</strong> tudo que é número tem fonte e data. O que é hipótese está marcado como <span class="tag val" style="display:inline-block">a validar</span>. A amostra do ChatGPT é pequena (10 respostas, 1 dia, 1 provedor) e serve para mostrar o padrão, não para prometer um percentual.</div>
+  </div>
+</section>
+
+<!-- ===================== CAP 1 — O PLACAR ===================== -->
+<section class="card card-pillar aio">
+  <div class="card-body">
+    <h2>1 · O placar que <em>ninguém mostrou</em> à Aiva</h2>
+    <p>Rodamos o rastreador de AI Search Visibility do Ubersuggest sobre o domínio <code>aivapay.com.br</code>: 10 perguntas que um comprador faria, respondidas pelo ChatGPT em 30/11/2026. Resultado de visibilidade da Aiva: <strong>0%</strong>, 0 menções, 0 citações do site. Quem apareceu:</p>
+
+    <div class="bar-container">
+      <div class="bar-row"><div class="bar-label">Samsung</div><div class="bar-track"><div class="bar-fill dark" style="width:60%">60%</div></div></div>
+      <div class="bar-row"><div class="bar-label">Vivo</div><div class="bar-track"><div class="bar-fill dark" style="width:40%">40%</div></div></div>
+      <div class="bar-row"><div class="bar-label">Casas Bahia</div><div class="bar-track"><div class="bar-fill dark" style="width:30%">30%</div></div></div>
+      <div class="bar-row"><div class="bar-label">Magazine Luiza</div><div class="bar-track"><div class="bar-fill dark" style="width:20%">20%</div></div></div>
+      <div class="bar-row"><div class="bar-label">Claro · Xiaomi · Motorola</div><div class="bar-track"><div class="bar-fill dark" style="width:20%">20% cada</div></div></div>
+      <div class="bar-row"><div class="bar-label">PayMais</div><div class="bar-track"><div class="bar-fill yellow" style="width:10%">10%</div></div></div>
+      <div class="bar-row"><div class="bar-label">PayLiber</div><div class="bar-track"><div class="bar-fill yellow" style="width:10%">10%</div></div></div>
+      <div class="bar-row"><div class="bar-label me">Aiva</div><div class="bar-track"><div class="bar-fill zero">0%</div></div></div>
+    </div>
+    <p style="font-size:13px;color:var(--gray-500)">Percentual de respostas (de 10) em que a marca foi citada. Fabricantes e varejistas aparecem porque 6 das 10 perguntas citam aparelhos; as perguntas de crédito sem cartão (as de maior intenção para a Aiva) são as que revelam o concorrente real, abaixo.</p>
+
+    <h3>O que o ChatGPT respondeu para “onde comprar celular sem cartão de crédito com aprovação rápida?”</h3>
+    <div class="quote">
+      <div class="who">ChatGPT · resposta real · 30/11/2026</div>
+      <div class="line"><b>1. PayMais</b> — aprovação em minutos anunciada; parcelamento em até 12 vezes no boleto; anuncia opções para negativados; entrada a partir de R$ 199 em alguns modelos.</div>
+      <div class="line"><b>2. Casas Bahia</b> — Carnê Digital; compra sem cartão de crédito.</div>
+      <div class="line"><b>3. Magazine Luiza</b> — Carnê Digital Magalu; possibilidade de parcelar sem cartão.</div>
+      <div class="line"><b>4. PayLiber</b> — sem cartão; análise em minutos; boleto ou Pix.</div>
+      <div class="meta">Trecho resumido da resposta. A IA fecha perguntando ao usuário o orçamento mensal, a entrada e a marca preferida.</div>
+    </div>
+
+    <p>A Aiva faz exatamente o que a PayMais e a PayLiber descrevem: crédito sem cartão, aprovação em minutos, 12 parcelas. A diferença é que <strong>elas dizem isso de um jeito que a máquina consegue extrair</strong>, e o site da Aiva, hoje, não.</p>
+
+    <h3>O que a IA faz nos bastidores (e ninguém usa a favor da marca)</h3>
+    <p>Cada resposta traz as <strong>consultas internas</strong> que o ChatGPT dispara ao pesquisar a web (“query fan-out”). São o roteiro exato de quem precisa ser encontrado:</p>
+    <div class="quote">
+      <div class="who">Consultas internas registradas pelo ChatGPT</div>
+      <div class="line">“comprar celular sem cartão de crédito carnê boleto parcelado aprovação rápida Brasil 2026 opções lojas condições”</div>
+      <div class="line">“lojas no Brasil comprar celular no carnê sem cartão de crédito crediário próprio 2026”</div>
+      <div class="line">“Brasil comprar celular parcelado score baixo negativado sem cartão opções financiamento aparelho 2026”</div>
+    </div>
+    <p>Repare nas palavras: <strong>carnê, boleto, crediário, score baixo, negativado, lojas, condições</strong>. “Sem cartão de crédito” aparece, mas cercado de termos que o site da Aiva não usa.</p>
+
+    <div class="risk-box gold">
+      <h4>Duas pistas que valem ouro</h4>
+      <p><strong>1) As fontes citadas são pequenas.</strong> A IA cita <code>paymais.com.br</code> (DA 2), <code>payliber.com.br</code> (DA 7), <code>jumpcell.com.br</code> (DA 7), <code>credismart.com.br</code> (DA 13) e, nas listas, <code>idinheiro.com.br</code>, <code>plusdin.com.br</code> e <code>serasa.com.br</code>. Autoridade não é a barreira. <strong>2) A IA avisa sobre golpe:</strong> “evite empresas que cobram depósito antecipado”. Quem provar que não é golpe, de forma verificável, ganha a recomendação (frente 1 e frente 9).</p>
+    </div>
+
+    <div class="note"><strong>Limites desta medição:</strong> 10 perguntas, 1 resposta por pergunta, 1 dia, só ChatGPT (o rastreio de Gemini está desligado no plano atual). As respostas variam por pessoa e local. O valor aqui é o <em>padrão</em> (quem a IA escolhe e por quê), e é por isso que o estudo propõe um painel de acompanhamento mensal (frente 7).</div>
+  </div>
+</section>
+
+<!-- ===================== CAP 2 — CONCORRENTES ===================== -->
+<section class="card card-pillar geo">
+  <div class="card-body">
+    <h2>2 · Os <em>concorrentes de verdade</em> não são os que estão no radar</h2>
+    <p>O projeto da Aiva no Ubersuggest acompanha Celcoin, Fleap, Kredi, Provu e Zippi. Nenhum deles aparece nas respostas de IA coletadas nem nas SERPs do nicho. Quem disputa a compra de celular sem cartão é outro grupo:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Domínio</th><th>Papel no nicho</th><th>Autoridade</th><th>Backlinks</th><th>Domínios que linkam</th></tr></thead>
+        <tbody>
+          <tr><td><strong>aivapay.com.br</strong></td><td>Aiva</td><td>5</td><td>9</td><td>3</td></tr>
+          <tr><td>payjoy.com</td><td>Financiamento de celular; 3º lugar em “celular parcelado boleto”; 3.085 palavras ranqueando</td><td>41</td><td>16.244</td><td>2.314</td></tr>
+          <tr><td>paymais.com.br</td><td>Recomendada em 1º pelo ChatGPT para “sem cartão”</td><td>2</td><td>10</td><td>7</td></tr>
+          <tr><td>payliber.com.br</td><td>Citada pelo ChatGPT</td><td>7</td><td>16</td><td>14</td></tr>
+          <tr><td>jumpcell.com.br</td><td>Citada pelo ChatGPT para score baixo</td><td>7</td><td>10</td><td>7</td></tr>
+          <tr><td>credismart.com.br</td><td>Citada pelo ChatGPT; ranqueia 31 palavras</td><td>13</td><td>200</td><td>95</td></tr>
+          <tr><td>plusdin.com.br</td><td>Portal de listas; citado pelo ChatGPT</td><td>37</td><td>11.282</td><td>1.145</td></tr>
+          <tr><td>idinheiro.com.br</td><td>Portal de listas; citado pelo ChatGPT; ~445.900 visitas/mês estimadas</td><td>56</td><td>328.390</td><td>7.192</td></tr>
+          <tr><td>casasbahia.com.br</td><td>Carnê digital; 1º lugar em “celular parcelado boleto”</td><td>82</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--gray-500)">Fonte: Ubersuggest (domain_overview e backlinks_overview), 30/11/2026. Dado de autoridade é métrica da ferramenta, não do Google.</p>
+
+    <div class="vs">
+      <div class="a">
+        <h4>Onde a Aiva perde hoje</h4>
+        <ul>
+          <li>Autoridade: 3 domínios linkando, contra 2.314 do PayJoy.</li>
+          <li>Citação: 0 em 10 respostas.</li>
+          <li>Listas de comparação (idinheiro, plusdin, Serasa): ausente.</li>
+        </ul>
+      </div>
+      <div class="b">
+        <h4>Onde a Aiva pode ganhar rápido</h4>
+        <ul>
+          <li>PayMais e JumpCell têm autoridade parecida com a da Aiva e já são citadas: <strong>o que decide é clareza do conteúdo.</strong></li>
+          <li>A Aiva tem algo que nenhuma delas mostra: <strong>1.200 pontos de venda</strong> (segundo o próprio site, a validar), que podem virar a maior rede de links e de presença local do nicho.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note"><strong>Recomendação imediata:</strong> trocar a lista de concorrentes acompanhada no Ubersuggest por PayJoy, PayMais, PayLiber, CrediSmart, JumpCell, Casas Bahia (carnê) e Magalu (carnê). Hoje o painel mede o adversário errado. Não alterei nada na conta; é uma mudança de 5 minutos que combinamos com você.</div>
+  </div>
+</section>
+
+<!-- ===================== CAP 3 — DEMANDA ===================== -->
+<section class="card card-pillar seo">
+  <div class="card-body">
+    <h2>3 · O mercado fala “boleto”. <em>O site da Aiva fala “sem cartão”.</em></h2>
+    <p>Pesquisamos 10 sementes do nicho no Brasil e chegamos a 249 variações com volume. Agrupadas por vocabulário:</p>
+
+    <div class="bar-container">
+      <div class="bar-row"><div class="bar-label">“boleto” (110 variações)</div><div class="bar-track"><div class="bar-fill gold" style="width:100%">21.790 / mês</div></div></div>
+      <div class="bar-row"><div class="bar-label">“negativado / nome sujo” (94)</div><div class="bar-track"><div class="bar-fill orange" style="width:23%">5.100</div></div></div>
+      <div class="bar-row"><div class="bar-label">“carnê / crediário” (9)</div><div class="bar-track"><div class="bar-fill purple" style="width:15%">3.230</div></div></div>
+      <div class="bar-row"><div class="bar-label">operadora / “na fatura” (39)</div><div class="bar-track"><div class="bar-fill gray" style="width:10%">2.110</div></div></div>
+      <div class="bar-row"><div class="bar-label me">“sem cartão de crédito” (12)</div><div class="bar-track"><div class="bar-fill red" style="width:2.3%"></div></div></div>
+    </div>
+    <p style="font-size:13px;color:var(--gray-500)">Soma de volumes mensais das variações em cada grupo, Brasil, Ubersuggest. As variações se sobrepõem entre si, então leia como ordem de grandeza: <strong>“sem cartão de crédito” soma 490 buscas; “boleto”, 21.790</strong>. O termo-cabeça “celular parcelado boleto” sozinho tem 9.900/mês, contra 70 de “celular sem cartão de crédito”.</p>
+
+    <h3>As consultas que realmente têm gente atrás</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Consulta</th><th>Buscas/mês</th><th>Dificuldade SEO</th><th>Intenção</th></tr></thead>
+        <tbody>
+          <tr><td>celular parcelado boleto</td><td><strong>9.900</strong></td><td>18 (fácil)</td><td>Transacional</td></tr>
+          <tr><td>comprar celular parcelado boleto</td><td><strong>6.600</strong></td><td>19</td><td>Transacional</td></tr>
+          <tr><td>comprar celular parcelado no carnê pela internet</td><td>1.900</td><td>22</td><td>Transacional</td></tr>
+          <tr><td>comprar celular parcelado no boleto com nome sujo</td><td>1.300</td><td>20</td><td>Transacional</td></tr>
+          <tr><td>como comprar celular parcelado no boleto</td><td>1.300</td><td>19</td><td>Transacional</td></tr>
+          <tr><td>celular para negativado</td><td>880</td><td>27</td><td>Transacional</td></tr>
+          <tr><td>comprar celular parcelado no boleto sem entrada</td><td>720</td><td>20</td><td>Transacional</td></tr>
+          <tr><td>comprar celular no carnê</td><td>590</td><td>21</td><td>Transacional</td></tr>
+          <tr><td>comprar celular sem cartão de crédito</td><td>170</td><td>36</td><td>—</td></tr>
+          <tr><td>crediário celular</td><td>140</td><td>49</td><td>Compra / transacional</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="risk-box">
+      <h4>A pergunta que decide tudo (para a Aiva responder)</h4>
+      <p>Como o cliente paga a parcela: boleto, Pix, débito, carnê digital? Se for qualquer um dos três primeiros, a Aiva precisa dizer essa palavra em título, H1 e FAQ. O vocabulário de 21.790 buscas mensais é esse. <strong>Nós não afirmamos a forma de pagamento da Aiva neste estudo, porque o site não diz.</strong></p>
+    </div>
+
+    <h3>A disputa é mais fraca do que parece</h3>
+    <p>Na primeira página de “celular parcelado boleto” (9.900 buscas): Casas Bahia (DA 82), Vivo (71), PayJoy (41), Instagram, Santander (82), Buscapé (90), MeuTudo (50) e também <strong>dois sites de DA 8</strong> (SL Shop e CreditSmart). Em “celular para negativado”: <strong>um AI Overview no topo, quatro posts do Instagram, um do Facebook</strong>, e sites de DA 7 e DA 1. O Google está premiando <em>quem responde a dúvida de forma direta</em>, inclusive em rede social.</p>
+
+    <div class="finding seo-finding">
+      <div class="finding-header"><span class="finding-title">Implicação: o conteúdo social é parte do SEO deste nicho</span><span class="badge badge-alto">Oportunidade</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">Em “celular para negativado”, 5 dos 12 resultados exibidos são posts de Instagram e Facebook de lojas pequenas (“Nome sujo não te impede de ter celular novo…”, “Celular em até 18x no boleto…”).</div>
+        <div class="field">Leitura</div><div class="value">O comprador pesquisa no Google e encontra o Instagram de uma loja de bairro. A Aiva tem o ativo que essas lojas não têm: a rede delas. Cada lojista parceiro posta, a Aiva fornece o criativo e a mensagem aprovada (ver frente 4).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAP 4 — NORTE ===================== -->
+<section class="card card-pillar gold">
+  <div class="card-body">
+    <h2>4 · O Norte: <em>o lugar onde o problema da Aiva é maior</em></h2>
+    <div class="hero-stats">
+      <div class="stat"><div class="n">17,3 mi</div><div class="d">habitantes na Região Norte (AM 3,94 mi; PA mais de 8 mi)</div><div class="src">IBGE · Censo 2022</div></div>
+      <div class="stat"><div class="n red">~48%</div><div class="d">dos adultos com restrição de crédito, a maior proporção entre as 5 regiões</div><div class="src">SPC 48,45% · Serasa 48,48% (mai/26) · CNDL 48,03% (ago)</div></div>
+      <div class="stat"><div class="n">88,2%</div><div class="d">das pessoas usaram internet em 2024, com alta de 18,2 p.p. desde 2019</div><div class="src">IBGE · PNAD TIC 2024</div></div>
+      <div class="stat"><div class="n">−11%</div><div class="d">nas remessas de smartphones no Brasil no 1º semestre de 2026, com pressão de preço</div><div class="src">Counterpoint Research</div></div>
+    </div>
+
+    <p>Leia os quatro juntos: <strong>uma região onde metade dos adultos não passa em análise de cartão, a internet chegou há pouco (e agora é massiva), e o aparelho está ficando mais caro.</strong> É a combinação em que “celular sem cartão, com aprovação em minutos” deixa de ser comodidade e vira acesso. Ela também define o tom da marca: <strong>respeito e clareza, não promessa fácil.</strong></p>
+
+    <div class="note"><strong>Cuidado com a leitura dos percentuais:</strong> o Norte aparece entre 42% e 48% conforme a metodologia (SPC, Serasa, CNDL) e o mês. Usamos “cerca de 48%” porque três levantamentos de 2026 convergem; o número exato deve ser confirmado na fonte antes de ir para peça de mídia. Um levantamento cita 52,3% de inadimplentes no Amazonas sem data, por isso não o usamos como dado.</div>
+
+    <h3>O que o Google mostra do Norte (e o que não mostra)</h3>
+    <p>O Ubersuggest <strong>não entrega volume de busca por cidade</strong> para essas consultas. O que ele entrega é o sinal do leilão. Para “celular parcelado boleto”:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Local</th><th>Concorrência de anúncios (0 a 1)</th><th>CPC estimado</th><th>Referência: Brasil</th></tr></thead>
+        <tbody>
+          <tr><td>Manaus (AM)</td><td>1,00</td><td>US$ 0,64</td><td rowspan="5">US$ 0,86</td></tr>
+          <tr><td>Belém (PA)</td><td>1,00</td><td>US$ 0,52</td></tr>
+          <tr><td>Macapá (AP)</td><td>1,00</td><td>US$ 0,46</td></tr>
+          <tr><td>Porto Velho (RO)</td><td>0,88</td><td>US$ 0,58</td></tr>
+          <tr><td>Ananindeua (PA)</td><td>1,00</td><td>US$ 0,46</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Leitura: já há anunciantes disputando essa consulta nas capitais do Norte, e o clique estimado é <strong>de 26% a 46% mais barato</strong> que a média nacional. Boa Vista e Palmas não retornaram dados. É um indicativo de leilão, não um volume; o volume real por cidade vem do Search Console depois do lançamento (ideia 4.10).</p>
+
+    <h3>O plano em quatro movimentos</h3>
+    <ol>
+      <li><strong>Território:</strong> hub “Aiva no Norte” e uma página por estado onde houver loja ativa, com mapa e lista de lojas (frente 4).</li>
+      <li><strong>Prova social local:</strong> lojistas, microinfluenciadores e imprensa do Norte contando casos reais.</li>
+      <li><strong>Mídia que acompanha:</strong> CPC menor, e a IA entrando por geolocalização quando o Ads Manager oferecer estado e cidade para o Brasil.</li>
+      <li><strong>Medição por estado desde o dia 1:</strong> Search Console, GA4 e o painel de IA com prompts regionalizados.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== CAP 5 — A BASE ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>5 · A base de onde partimos</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Hoje</th><th>Fonte</th></tr></thead>
+        <tbody>
+          <tr><td>Visibilidade em respostas do ChatGPT</td><td><strong>0%</strong> (0 de 10)</td><td>Ubersuggest AISV</td></tr>
+          <tr><td>Autoridade de domínio</td><td>5 · 9 backlinks · 3 domínios</td><td>Ubersuggest</td></tr>
+          <tr><td>Palavras orgânicas rastreadas</td><td>7 · ~22 visitas/mês estimadas</td><td>Ubersuggest</td></tr>
+          <tr><td>Busca pela marca</td><td>“aiva pay” 1.900/mês, posição 3 · “aiva clientes” 260, posição 2</td><td>Ubersuggest</td></tr>
+          <tr><td>Rank tracking das 12 palavras do projeto</td><td>Sem leitura ainda (status “pendente”)</td><td>Ubersuggest</td></tr>
+          <tr><td>Performance mobile (lab)</td><td>LCP 6,4 s · TBT 663 ms · TTI 15,5 s</td><td>Ubersuggest PageSpeed</td></tr>
+          <tr><td>Performance desktop (lab)</td><td>LCP 1,4 s · CLS 0,002</td><td>Ubersuggest PageSpeed</td></tr>
+          <tr><td>Dados de campo (usuários reais)</td><td>LCP, INP, CLS e FCP classificados como “rápidos”</td><td>Ubersuggest PageSpeed</td></tr>
+          <tr><td>Auditoria técnica</td><td>Title/description duplicados, 1 página sem H1, 1 link quebrado, 1 URL 4xx</td><td>Ubersuggest + nossa auditoria</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="risk-box gold">
+      <h4>Duas leituras que parecem contraditórias e não são</h4>
+      <p>(1) A busca por “aiva” tem 8.100 buscas/mês, mas o termo é ambíguo: o <code>aiva.ai</code> (compositor de música com IA, DA 53) disputa o mesmo nome, então <strong>não atribuímos esse volume à Aiva</strong>; a marca real é “aiva pay” (1.900). (2) O mobile vai mal no teste de laboratório (LCP 6,4 s) mas bem nos dados de campo; num público do Norte, com conexão mais lenta, vale tratar o laboratório como o cenário de risco (ideia 4.7).</p>
+    </div>
+    <p>O detalhamento técnico (títulos, FAQ, schema, hierarquia, sitemap, GTM) está na <a href="./"><strong>auditoria SEO + AIO + GEO</strong></a> que acompanha este estudo. Aqui falamos do que vem depois dela.</p>
+  </div>
+</section>
+
+<!-- ===================== CAP 6 — IDEIAS ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>6 · 67 ideias para a Aiva virar <em>a resposta</em></h2>
+    <p>Organizadas em 9 frentes. As cartas com borda vermelha são as <strong>apostas centrais</strong> (a ordem de execução está na seção 7). Cada ideia traz a evidência que a sustenta e uma etiqueta de esforço e impacto. Onde depende de informação ou aprovação do cliente, está marcada <span class="tag val" style="display:inline-block">a validar</span>.</p>
+  </div>
+</section>
+
+<!-- FRENTE 1 -->
+<section class="card card-pillar aio">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">1</div><div><div class="frente-title">Ser a resposta</div><div class="frente-sub">Conteúdo desenhado para quem pergunta, humano ou IA</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">1.1 · APOSTA CENTRAL</div><div class="t">Página-resposta “Como comprar celular sem cartão, no boleto ou no carnê”</div>
+        <p>Uma página canônica com a resposta em 50 palavras no topo, tabela de condições (entrada, parcelas, prazo de aprovação, documentos), quem pode e quem não pode, e passo a passo em 3 etapas. É a página que a IA copiaria.</p>
+        <div class="ev">Evidência: “celular parcelado boleto” (9.900/mês) e “comprar celular parcelado boleto” (6.600) têm dificuldade 18 e 19; DA 8 já rankeia. As consultas internas do ChatGPT usam exatamente “carnê boleto parcelado aprovação rápida condições”.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span><span class="tag">2–3 semanas</span><span class="tag val">a validar: forma de pagamento</span></div></div>
+      <div class="idea big"><div class="id">1.2 · APOSTA CENTRAL</div><div class="t">Hub “Nome sujo? Dá para comprar celular” (cluster de 94 consultas)</div>
+        <p>Hub com 6 a 8 subpáginas respondendo, com respeito e sem promessa irreal: “posso comprar celular negativado?”, “celular sem consulta ao SPC/Serasa”, “celular sem comprovante de renda”, “score baixo muda a aprovação?”.</p>
+        <div class="ev">Evidência: grupo “negativado/nome sujo” soma ~5.100 buscas/mês; o Google mostra AI Overview e 5 posts sociais no topo. Norte tem a maior proporção de negativados do país.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag">4–6 semanas</span><span class="tag val">a validar: política de análise</span></div></div>
+      <div class="idea"><div class="id">1.3</div><div class="t">Páginas que casam com o “fan-out” do ChatGPT</div><p>Usar as consultas internas que a IA dispara como títulos e H1 de seções (“…aprovação rápida… condições… lojas…”). Revalidar mensalmente com o painel de IA.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">1.4</div><div class="t">FAQ de 40 perguntas, uma por intenção</div><p>As 12 atuais (hoje sem resposta) mais 28: golpe, bloqueio, atraso, quitação antecipada, troca de data, perda do aparelho, garantia. Cada resposta com 40–80 palavras e <code>FAQPage</code>.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">1.5</div><div class="t">“A Aiva é confiável? É golpe?”</div><p>Página que responde a pergunta que as pessoas e as IAs fazem: CNPJ, canais oficiais, o que a Aiva nunca pede (se confirmado: depósito antecipado), como denunciar falso atendimento.</p><div class="ev">Evidência: o ChatGPT alerta “depósito antecipado é forte sinal de golpe” ao falar de crédito para negativado.</div><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar</span></div></div>
+      <div class="idea"><div class="id">1.6</div><div class="t">Comparativos honestos (carnê, boleto, financeira, Aiva)</div><p>“Aiva x carnê de loja x crédito pessoal”: critérios (prazo, entrada, análise, bloqueio, custo total). Formato que as IAs preferem citar. Sem citar marcas concorrentes por nome na versão inicial, por prudência jurídica.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">1.7</div><div class="t">Calculadora de parcela como ferramenta pública</div><p>Simulador “quanto cabe no meu bolso”, indexável, com resultado em texto (não só em JavaScript). Gera links, sessões e dados de intenção.</p><div class="ev">Evidência: o ChatGPT termina as respostas perguntando “quanto você consegue pagar por mês?”. A calculadora responde antes.</div><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">1.8</div><div class="t">Glossário do crédito sem cartão</div><p>CET, score, SPC, entrada, bloqueio, carência: definições curtas que viram trechos citados.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">1.9</div><div class="t">Guias de “melhor celular até R$ X parcelado”</div><p>Guias de produto (até R$ 1.500, R$ 2.000) com a parcela Aiva calculada. A IA cita guias assim e mostra cartões de produto.</p><div class="ev">Evidência: nas respostas, o ChatGPT recomendou Galaxy A26 por R$ 1.240 e Redmi Note 14 por R$ 1.799.</div><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">1.10</div><div class="t">Calendário de datas de compra</div><p>Natal, 13º salário, volta às aulas, Dia das Mães, Black Friday e, no Norte, datas regionais (como o Círio, em Belém). Conteúdo publicado 30 dias antes.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span><span class="tag">Janela: Natal 2026</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 2 -->
+<section class="card card-pillar seo">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">2</div><div><div class="frente-title">Dados que só a Aiva tem</div><div class="frente-sub">Ativos que a imprensa, os portais e as IAs precisam citar</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">2.1 · APOSTA CENTRAL</div><div class="t">Índice Aiva: o preço do celular nas capitais, todo mês</div>
+        <p>Um índice mensal de preço e de parcela de smartphones por capital, publicado com metodologia e série histórica. É o tipo de dado que vira pauta, vira link e vira citação (“segundo o Índice Aiva…”).</p>
+        <div class="ev">Evidência: a Aiva tem 3 domínios linkando; os portais que a IA cita (idinheiro, plusdin) vivem de dado e listas. Preços de aparelhos sobem (remessas −11% no 1º semestre de 2026).</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag">Mensal</span></div></div>
+      <div class="idea big"><div class="id">2.2 · APOSTA CENTRAL</div><div class="t">Raio-X do Norte: quem compra celular sem cartão</div>
+        <p>Relatório com dados agregados e anonimizados da plataforma (perfil, ticket, parcelas, tempo de aprovação) por estado, combinado com dados públicos de negativação. Lançamento regional com imprensa do Norte.</p>
+        <div class="ev">Evidência: nenhum concorrente publica dado regional. LGPD exige agregação e base legal; passa pelo jurídico.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag val">a validar: dados e LGPD</span></div></div>
+      <div class="idea"><div class="id">2.3</div><div class="t">Barômetro de aprovação em tempo real</div><p>“Tempo médio de aprovação hoje: X min”. Transforma a promessa do site (“em até 30 segundos”) em dado auditável e citável.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span><span class="tag val">a validar</span></div></div>
+      <div class="idea"><div class="id">2.4</div><div class="t">Pesquisa com 1.000 usuários</div><p>“Por que o celular é o primeiro bem de quem está fora do crédito”. Pesquisa própria rende 5 a 8 conteúdos e uma rodada de PR.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">2.5</div><div class="t">Atlas de lojas Aiva (dataset aberto)</div><p>Lista de lojas parceiras por cidade em formato aberto (CSV/JSON) e em página, com endereço e horário. Fonte única para IAs e mapas.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar: lista de lojas</span></div></div>
+      <div class="idea"><div class="id">2.6</div><div class="t">Relatório trimestral “Brasil sem cartão”</div><p>Consolidação trimestral de negativação, preço de aparelhos e comportamento. Calendário fixo, imprensa avisada.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 3 -->
+<section class="card card-pillar geo">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">3</div><div><div class="frente-title">Autoridade e citações</div><div class="frente-sub">As fontes que a IA lê antes de responder</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">3.1 · APOSTA CENTRAL</div><div class="t">Entrar nas listas que o ChatGPT já cita</div>
+        <p>Mapear e abordar as páginas que as IAs usam como fonte: idinheiro (Magazine Luiza e Casas Bahia), plusdin (celular parcelado no boleto), Serasa (como comprar celular parcelado no boleto), MeuTudo, Buscapé. Oferecer dado, condição verificada e contato de imprensa.</p>
+        <div class="ev">Evidência: o ChatGPT citou <code>idinheiro.com.br/emprestimos/lojas-que-fazem-crediario-proprio-online</code>, <code>plusdin.com.br/celular-parcelado-no-boleto</code> e <code>serasa.com.br/…/como-comprar-celular-parcelado-no-boleto</code>. Entrar nelas é entrar na resposta.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag">Contínuo</span></div></div>
+      <div class="idea big"><div class="id">3.2 · APOSTA CENTRAL</div><div class="t">Lojas parceiras como rede de links e de prova local</div>
+        <p>Programa “Loja Aiva”: cada ponto de venda recebe selo e página própria (<code>/lojas/cidade/nome</code>) e linka de volta. Com 1.200 pontos (a validar), o perfil de links da Aiva sai de 3 para centenas de domínios e Google Business Profiles.</p>
+        <div class="ev">Evidência: PayJoy tem 2.314 domínios linkando; a Aiva, 3. Nenhuma concorrente de DA baixo mostra rede de lojas.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag val">a validar: 1.200 PDVs</span></div></div>
+      <div class="idea"><div class="id">3.3</div><div class="t">Reputação ativa no Reclame Aqui</div><p>Reclame Aqui tem DA 93 e aparece no resultado da marca. Rotina de resposta, meta de resolução, selo e convite a clientes satisfeitos para avaliar. Primeiro passo: abrir o perfil e levar a nota real.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">3.4</div><div class="t">Instagram e YouTube como canais de SEO</div><p>Reels e vídeos curtos nas consultas “nome sujo”, “celular no boleto”. O Instagram é 4 dos 12 resultados de “celular para negativado”.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">3.5</div><div class="t">Microinfluenciadores regionais</div><p>Criadores de Manaus, Belém, Macapá e Porto Velho com roteiro aprovado, falando de caso real. O conteúdo deles é fonte para busca e para IA.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">3.6</div><div class="t">Assessoria de imprensa no Norte</div><p>Pauta “fintech leva crédito para quem não tem cartão no Norte” com dado regional (ideia 2.2) para veículos regionais de economia.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">3.7</div><div class="t">Entidade completa na web</div><p>LinkedIn da empresa, Google Business Profile, Wikidata, diretórios de fintechs e startups, mesmo nome, mesmo telefone em tudo. Wikipedia só quando houver cobertura independente suficiente.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">3.8</div><div class="t">Depoimentos verificados com nome e cidade</div><p>Hoje a seção “O que dizem sobre nós” não tem texto. Depoimentos reais, autorizados, com cidade e foto do aparelho, em página e no schema.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 4 -->
+<section class="card card-pillar gold">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">4</div><div><div class="frente-title">Território: o Norte</div><div class="frente-sub">Presença local que busca e IA conseguem verificar</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">4.1 · APOSTA CENTRAL</div><div class="t">Hub “Aiva no Norte” + uma página por estado com loja real</div>
+        <p>AM, PA, AP, AC, RO, RR e TO, só onde há loja confirmada. Cada página: como funciona na região, lista e mapa de lojas, perguntas locais, depoimento local. Sem página-fantasma.</p>
+        <div class="ev">Evidência: ~48% de adultos negativados e concorrência de anúncios já ativa em Manaus, Belém, Macapá e Porto Velho. Nenhuma marca ocupa “celular sem cartão em Manaus/Belém” em conteúdo próprio (a validar com o Search Console).</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag val">a validar: estados com loja</span></div></div>
+      <div class="idea"><div class="id">4.2</div><div class="t">Store locator com schema <code>LocalBusiness</code></div><p>Busca “lojas Aiva perto de mim”, com dados estruturados por loja. Resposta direta a “onde comprar em Belém”.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">4.3</div><div class="t">Google Business Profile das lojas parceiras</div><p>Kit para o lojista incluir “parcelamento com Aiva” na descrição, nas perguntas e nas fotos do perfil.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">4.4</div><div class="t">Narrativa da Zona Franca</div><p>Marcas que montam aparelhos no Polo Industrial de Manaus e o que isso significa para preço e garantia. Ângulo de orgulho regional.</p><div class="tags"><span class="tag low">Impacto médio</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar lista de marcas</span></div></div>
+      <div class="idea"><div class="id">4.5</div><div class="t">Tom e vocabulário regional</div><p>Revisão de linguagem com gente de cada estado e conteúdo sobre realidade local (renda sazonal, pagamento semanal ou quinzenal). Tom de acesso, não de crédito fácil.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">4.6</div><div class="t">WhatsApp como primeiro canal</div><p>No Norte, atendimento por WhatsApp com resposta rápida e FAQ público alinhado. Atende ao horário que o site já declara (9h–23h).</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">4.7</div><div class="t">Site leve para conexão lenta</div><p>Reduzir o JavaScript e os redirecionamentos (o laboratório aponta 1,1 s só de redirecionamentos no mobile) e chegar a LCP mobile abaixo de 2,5 s.</p><div class="ev">Evidência: LCP mobile 6,4 s e TTI 15,5 s no teste de laboratório; 477 KB de JavaScript sem uso.</div><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">4.8</div><div class="t">Mídia regional de baixo custo</div><p>Google Ads com CPC 26% a 46% menor nas capitais do Norte, em paralelo ao orgânico, para acelerar aprendizado de consulta e de criativo.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar política</span></div></div>
+      <div class="idea"><div class="id">4.9</div><div class="t">Painel de IA por estado</div><p>Prompts regionalizados (“celular sem cartão em Manaus”, “… Belém”, “… Porto Velho”) para medir a presença da Aiva e dos concorrentes em cada praça.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">4.10</div><div class="t">Medição de demanda real no pós-lançamento</div><p>Search Console por estado e GA4 para trocar a estimativa de leilão por volume real nas primeiras 6 semanas.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 5 -->
+<section class="card card-pillar aio">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">5</div><div><div class="frente-title">Agentes e comércio por IA</div><div class="frente-sub">A fronteira: ser encontrada e escolhida por assistentes</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">5.1 · APOSTA CENTRAL</div><div class="t">Aiva Concierge: o assistente que faz as perguntas que o ChatGPT faz</div>
+        <p>Um assistente no site e no WhatsApp que qualifica como o ChatGPT faz no fim das respostas: quanto cabe por mês, qual entrada, qual marca. Entrega 3 modelos e a parcela, e passa para a loja mais próxima.</p>
+        <div class="ev">Evidência: as duas respostas de compra do ChatGPT terminam exatamente nessas três perguntas. É o roteiro de qualificação já validado pelo comportamento da IA.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">5.2</div><div class="t">Feed de produtos das lojas com a condição Aiva</div><p>Catálogo estruturado (<code>Product</code> + <code>Offer</code>) com preço, loja e parcela Aiva, para entrar nos cartões de produto que a IA já mostra.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço alto</span></div></div>
+      <div class="idea"><div class="id">5.3</div><div class="t">“Aiva em uma página” para máquinas</div><p>Página de fatos (nome, CNPJ, o que faz, para quem, condições, canais oficiais, o que não faz), versão resumida em <code>llms.txt</code> e em <code>Organization</code>.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">5.4</div><div class="t">Canal “IA” no GA4</div><p>As citações do ChatGPT chegam com <code>?utm_source=chatgpt.com</code>. Criar o agrupamento de canal “Assistentes de IA” e medir sessões e leads desde já.</p><div class="ev">Evidência: todas as URLs citadas nas respostas coletadas trazem esse parâmetro.</div><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">5.5</div><div class="t">Simulador acessível por agentes (API/MCP)</div><p>Endpoint público que simula parcela e prazo para assistentes consultarem. Aposta de longo prazo; só vale com a Aiva validando regras de crédito e segurança.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag hi">Esforço alto</span><span class="tag val">aposta experimental</span></div></div>
+      <div class="idea"><div class="id">5.6</div><div class="t">Bot de WhatsApp treinado no FAQ público</div><p>Mesma base de respostas do site, no WhatsApp: consistência entre o que a IA lê e o que o cliente recebe.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">5.7</div><div class="t">Teste contínuo de “prompt injection” da marca</div><p>Monitorar se a IA afirma algo errado sobre a Aiva (taxas, bloqueio, golpe) e corrigir na fonte. Protege reputação em escala.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 6 -->
+<section class="card card-pillar aio">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">6</div><div><div class="frente-title">ChatGPT Ads e mídia em IA</div><div class="frente-sub">Oportunidades reais e as travas de política que as cercam</div></div></div>
+    <div class="risk-box">
+      <h4>O ponto que o cliente precisa saber antes de qualquer verba</h4>
+      <p>A política de anúncios da OpenAI (atualizada em 20/11/2026) diz que anúncios de serviços financeiros fora dos EUA estão “currently prohibited unless approved by OpenAI”. O Brasil não é citado na página. O mínimo diário é de R$ 40 por campanha. Portanto, <strong>o primeiro entregável de ChatGPT Ads é o pedido de aprovação, não a campanha.</strong> O detalhamento está na auditoria que acompanha este estudo.</p>
+    </div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">6.1 · APOSTA CENTRAL</div><div class="t">Pedido formal de aprovação como anunciante financeiro</div>
+        <p>Abrir a conta de anúncios com o CNPJ da Aiva, apresentar a natureza regulatória da operação e solicitar a aprovação manual. Ter a landing corrigida antes (título, FAQ, condições), porque ela é revisada junto.</p>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar: regulação da Aiva</span></div></div>
+      <div class="idea"><div class="id">6.2</div><div class="t">Campanhas das lojas parceiras (o aparelho, não o crédito)</div><p>O lojista anuncia o celular; a Aiva fornece criativo e landing padronizada. Exige confirmação escrita da OpenAI sobre como tratam a menção a parcelamento.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span><span class="tag val">a validar com a OpenAI</span></div></div>
+      <div class="idea"><div class="id">6.3</div><div class="t">Anúncios de conteúdo educativo sem oferta</div><p>“Como comprar celular sem cartão: o que você precisa saber” levando a um guia (ideia 1.1) sem oferta de crédito na página.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span><span class="tag val">zona cinzenta</span></div></div>
+      <div class="idea"><div class="id">6.4</div><div class="t">Teste por estado, se a segmentação existir</div><p>Estados do Norte onde houver loja, só se o Ads Manager oferecer estado/cidade para o Brasil (a página de ajuda diz “quando disponíveis”).</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">6.5</div><div class="t">Objetivo “Conversões” só depois dos eventos</div><p>Começar em Cliques (CPC) e migrar para Conversões quando o evento de lead estiver estável no GTM.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">6.6</div><div class="t">Respeitar os contextos sensíveis</div><p>A OpenAI não exibe anúncios em conversas de dificuldade financeira séria. O público “sem cartão, negativado” está perto desse limite: criativo sem apelo à dívida e foco em acesso e aparelho.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">6.7</div><div class="t">Landing própria, nunca link direto para WhatsApp</div><p>A política não aceita destino direto em chat de mensagens. Landing com formulário e botão de WhatsApp.</p><div class="tags"><span class="tag hi">Obrigatório</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">6.8</div><div class="t">Mídia paga tradicional em paralelo</div><p>Google Ads (Search e Performance Max) e Meta nas mesmas consultas, respeitando as regras de serviços financeiros de cada plataforma, enquanto a aprovação da OpenAI corre.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar política</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 7 -->
+<section class="card card-pillar seo">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">7</div><div><div class="frente-title">Medição e governança</div><div class="frente-sub">O painel que prova evolução todo mês</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">7.1 · APOSTA CENTRAL</div><div class="t">Placar mensal de AI Visibility da Aiva</div>
+        <p>Painel com visibilidade, participação de voz, menções, citações, sentimento e ranking médio nas respostas de IA, comparado com PayMais, PayLiber, PayJoy, Casas Bahia e Magalu. Baseline: <strong>0%</strong> em 30/11/2026. Meta e revisão a cada 15 dias, com leitura por estado.</p>
+        <div class="ev">Evidência: a ferramenta já está plugada e calculou o baseline. Cada rodada acumula histórico para provar causa e efeito das entregas.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">7.2</div><div class="t">Trocar os 10 prompts genéricos por 50 prompts de compra</div><p>O conjunto atual é de produto (“melhor smartphone novo”). Passar para intenção real: boleto, carnê, nome sujo, golpe, “Aiva é confiável”, regionais, lojista.</p><div class="ev">O plano atual limita a 10 prompts; ampliar exige plano maior ou rodada manual complementar.</div><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">7.3</div><div class="t">Concorrentes corretos no radar</div><p>Trocar Celcoin, Fleap, Kredi, Provu e Zippi pelos concorrentes reais do cap. 2.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">7.4</div><div class="t">Cobertura de Gemini e Perplexity</div><p>O rastreio de Gemini está desligado; rodar bateria manual de Gemini, Perplexity e AI Overviews para completar o quadro.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">7.5</div><div class="t">Painel online para o cliente</div><p>Página com o placar, atualizada a cada rodada, como já fazemos em outros acompanhamentos. Vira ritual de check-in e prova de valor contínua.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">7.6</div><div class="t">Experimentos com antes e depois</div><p>Reescrever uma página no formato “resposta primeiro”, medir citação por 30 dias e comparar com uma página-controle.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">7.7</div><div class="t">Alerta de reputação e de erro factual</div><p>Monitor de novas reclamações e de respostas de IA que erram sobre a Aiva (taxa, bloqueio, golpe).</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 8 -->
+<section class="card card-pillar geo">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">8</div><div><div class="frente-title">Lojistas: o outro lado do balcão</div><div class="frente-sub">“Para Empresas”: AI Search para quem vende celular</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">8.1 · APOSTA CENTRAL</div><div class="t">Ser a resposta quando o lojista pergunta “como vender mais celular”</div>
+        <p>A página /empresas diz “Aumente suas vendas em ~15%” e “+1.200 Pontos de Venda”. Transformar em prova: estudo de caso por loja, metodologia do 15% e guia “Como oferecer crédito sem cartão na sua loja de celular”. Hoje a página tem 590 palavras e nenhum caso.</p>
+        <div class="ev">Atenção: o “~15%” e os “1.200 PDVs” precisam de lastro comprovável antes de irem para anúncio ou para a IA citar.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag val">a validar números</span></div></div>
+      <div class="idea"><div class="id">8.2</div><div class="t">Calculadora do lojista</div><p>“Quanto posso vender a mais com Aiva”, com premissas visíveis. Ferramenta gratuita que gera lead B2B.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">8.3</div><div class="t">Guia do Lojista de Celular 2027</div><p>Material para download com tendências de preço, crédito, bloqueio e inadimplência. Captura contatos e gera citação em conteúdo B2B.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+      <div class="idea"><div class="id">8.4</div><div class="t">Painel de prompts B2B</div><p>“Crédito para loja de celular”, “como aumentar vendas de celular na minha loja”, “parceria com financeira para varejo”. Um segundo placar, separado do B2C.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">8.5</div><div class="t">Programa de indicação entre lojistas</div><p>Loja indica loja e ambas ganham. Gera menção e backlink natural em cada cidade nova.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag mid">Esforço médio</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTE 9 -->
+<section class="card card-pillar aio">
+  <div class="card-body">
+    <div class="frente-head"><div class="frente-num">9</div><div><div class="frente-title">Confiança e pós-venda</div><div class="frente-sub">Onde a IA decide se recomenda ou avisa</div></div></div>
+    <div class="ideas">
+      <div class="idea big"><div class="id">9.1 · APOSTA CENTRAL</div><div class="t">Central de ajuda pública: pagamento, atraso e desbloqueio</div>
+        <p>Hoje a pergunta “Como desbloquear meu aparelho?” está no FAQ sem resposta, e o único resultado direto sobre a marca na busca de teste foi uma reclamação sobre bloqueio. Uma central com passo a passo, prazos e canais fecha a pergunta com a versão oficial.</p>
+        <div class="ev">Evidência: reclamação de junho/2026 no Reclame Aqui sobre bloqueio recorrente (um caso, resolvido, citado por um resumo de busca). Números da página da Aiva ainda não lidos.</div>
+        <div class="tags"><span class="tag hi">Impacto alto</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar: regras</span></div></div>
+      <div class="idea"><div class="id">9.2</div><div class="t">Página “Transparência”</div><p>Como a análise funciona, o que pesa na aprovação, como o custo é calculado, o que acontece no atraso. Sem jargão. A IA cita quem é explícito.</p><div class="tags"><span class="tag hi">Impacto alto</span><span class="tag mid">Esforço médio</span><span class="tag val">a validar: jurídico</span></div></div>
+      <div class="idea"><div class="id">9.3</div><div class="t">Ciclo de avaliação pós-pagamento</div><p>Mensagem após a quitação de parcelas convidando a avaliar no Google e no Reclame Aqui. Cria base de reputação positiva.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">9.4</div><div class="t">Aviso público de golpes</div><p>Página e post fixo explicando canais oficiais e como identificar falso atendimento. Reduz risco e ocupa a pergunta “Aiva é golpe?”.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">9.5</div><div class="t">Canais oficiais coerentes</div><p>Um telefone, um domínio, um conjunto de e-mails e redes. Resolve a inconsistência entre <code>aivapay.com.br</code> e <code>aiva.com.br</code> e entre os telefones citados.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span></div></div>
+      <div class="idea"><div class="id">9.6</div><div class="t">Selos e certificações verificáveis</div><p>Só selos que a Aiva realmente tem e que levam a um link de verificação. Nenhum selo decorativo.</p><div class="tags"><span class="tag mid">Impacto médio</span><span class="tag low">Esforço baixo</span><span class="tag val">a validar</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRIORIDADES ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>7 · As 12 primeiras jogadas, em ordem</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Jogada</th><th>Por que primeiro</th><th>Quando</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Corrigir título/description, H1, FAQ com respostas e schema (auditoria)</td><td>Desbloqueia tudo; é a base de leitura para a IA</td><td>Semana 1–2</td></tr>
+          <tr><td>2</td><td>Canal “Assistentes de IA” no GA4 (5.4) e placar de IA (7.1)</td><td>Mede desde o dia 1; baseline 0% registrado</td><td>Semana 1</td></tr>
+          <tr><td>3</td><td>Página-resposta boleto/carnê/sem cartão (1.1)</td><td>9.900 buscas, dificuldade 18, IA a procura</td><td>Semana 2–3</td></tr>
+          <tr><td>4</td><td>“A Aiva é confiável?” + Central de ajuda (1.5, 9.1)</td><td>Fecha a reputação onde a IA mais alerta</td><td>Semana 2–4</td></tr>
+          <tr><td>5</td><td>Perfil e rotina no Reclame Aqui (3.3)</td><td>DA 93 no resultado da marca</td><td>Semana 1</td></tr>
+          <tr><td>6</td><td>Hub “nome sujo” (1.2)</td><td>5.100 buscas, AI Overview, 94 consultas</td><td>Semana 4–8</td></tr>
+          <tr><td>7</td><td>Lista de lojas + store locator + Atlas (2.5, 4.2)</td><td>Habilita Norte, schema local e a rede de links</td><td>Semana 3–6</td></tr>
+          <tr><td>8</td><td>Hub Norte e páginas por estado (4.1)</td><td>Território com 48% de negativados</td><td>Semana 6–10</td></tr>
+          <tr><td>9</td><td>Programa “Loja Aiva” (3.2)</td><td>Salta de 3 para centenas de domínios</td><td>Semana 6–12</td></tr>
+          <tr><td>10</td><td>Pedido de aprovação à OpenAI (6.1)</td><td>Leva tempo; precisa começar cedo</td><td>Semana 2 em diante</td></tr>
+          <tr><td>11</td><td>Índice Aiva (2.1) e Raio-X do Norte (2.2)</td><td>Dado próprio que vira pauta e citação</td><td>Semana 8–12</td></tr>
+          <tr><td>12</td><td>Aiva Concierge (5.1)</td><td>Qualificação que a IA já ensinou a fazer</td><td>Mês 3–4</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>8 · O ano em quatro movimentos</h2>
+    <div class="timeline">
+      <div class="timeline-phase"><div class="dot gold"></div><div class="phase-name">Fundação e prova</div><div class="phase-weeks">Dez–Jan</div><div class="phase-pillar gold">SEO · AIO</div></div>
+      <div class="timeline-phase"><div class="dot orange"></div><div class="phase-name">Conteúdo e confiança</div><div class="phase-weeks">Fev–Mar</div><div class="phase-pillar orange">AIO</div></div>
+      <div class="timeline-phase"><div class="dot red"></div><div class="phase-name">Norte e rede de lojas</div><div class="phase-weeks">Abr–Jun</div><div class="phase-pillar red">GEO</div></div>
+      <div class="timeline-phase"><div class="dot purple"></div><div class="phase-name">Escala e agentes</div><div class="phase-weeks">Jul–Dez</div><div class="phase-pillar purple">GEO · Ads</div></div>
+    </div>
+    <h3>Cadência que sustenta a retenção</h3>
+    <ul>
+      <li><strong>A cada 15 dias:</strong> check-in de 30 minutos com o placar de IA aberto: o que subiu, o que a IA passou a dizer, o que entregamos, o que vem.</li>
+      <li><strong>Todo mês:</strong> relatório de AI Visibility (placar, citações, sentimento, tráfego do canal “IA”, leads) e uma nova peça de “dado próprio” (índice, relatório ou raio-X).</li>
+      <li><strong>Todo trimestre:</strong> revisão de metas, novos prompts, novo território (próximo estado) e nova aposta experimental (agentes, feed, API).</li>
+    </ul>
+    <div class="note"><strong>Metas só com baseline fechado:</strong> o baseline de IA é 0%. Não prometemos percentual. A meta de 90 dias que propomos é qualitativa e mensurável: Aiva citada em pelo menos 3 das 10 perguntas de compra, FAQ e schema validados, 20 lojas com página própria e perfil de Reclame Aqui com rotina ativa. Os números definitivos saem da segunda rodada do painel.</div>
+  </div>
+</section>
+
+<!-- ===================== PERGUNTAS ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>9 · O que precisamos da Aiva</h2>
+    <div class="checklist">
+      <div class="check-item"><div class="num">1</div><div class="txt"><strong>Como o cliente paga a parcela?</strong> Boleto, Pix, débito ou carnê digital. Define o vocabulário de 21.790 buscas.</div></div>
+      <div class="check-item"><div class="num">2</div><div class="txt"><strong>Natureza regulatória.</strong> Instituição financeira, correspondente ou outro arranjo. Decide o que dizemos e o pedido à OpenAI.</div></div>
+      <div class="check-item"><div class="num">3</div><div class="txt"><strong>Lista de lojas por estado e cidade</strong>, com endereço e horário, e a confirmação dos “1.200 pontos de venda”.</div></div>
+      <div class="check-item"><div class="num">4</div><div class="txt"><strong>Condições reais:</strong> entrada, faixa de custo, o que acontece no atraso, regras de bloqueio e desbloqueio, quitação antecipada.</div></div>
+      <div class="check-item"><div class="num">5</div><div class="txt"><strong>Lastro do “~15% de aumento nas vendas”</strong> e de outras promessas de /empresas.</div></div>
+      <div class="check-item"><div class="num">6</div><div class="txt"><strong>Acessos:</strong> Search Console, GA4, GTM, Framer e a página da Aiva no Reclame Aqui.</div></div>
+      <div class="check-item"><div class="num">7</div><div class="txt"><strong>Estados do Norte</strong> onde já há loja ativa e onde a entrada é planejada.</div></div>
+      <div class="check-item"><div class="num">8</div><div class="txt"><strong>Dados da plataforma</strong> que podem ser usados de forma agregada e anonimizada (ideias 2.2, 2.3, 2.4), com validação de LGPD.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANEXO ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>Anexo — Fontes e limites</h2>
+    <ul>
+      <li><strong>Ubersuggest (conta V4 Peretto, projeto Aiva):</strong> AI Search Visibility (ChatGPT/OpenAI, 10 prompts, 30/11/2026), domain overview, backlinks, SERP, sugestões de palavras (249 variações, Brasil), PageSpeed, auditoria. Volumes e dificuldades são estimativas da ferramenta, não do Google.</li>
+      <li><strong>Norte:</strong> população (IBGE, Censo 2022, via Portal Amazônia e IBGE); negativação (SPC, Serasa e CNDL, 2026, citados por imprensa regional, com metodologias diferentes); internet (IBGE, PNAD TIC 2024); remessas de smartphones (Counterpoint Research). Dados citados via imprensa devem ser conferidos na fonte original antes de irem a peça externa.</li>
+      <li><strong>ChatGPT Ads:</strong> política de anúncios openai.com/policies/ad-policies (atualizada em 20/11/2026) e central de ajuda da OpenAI (campanhas para o ChatGPT Ads). A disponibilidade no Brasil e a elegibilidade de anunciantes financeiros devem ser confirmadas no Ads Manager e com a OpenAI.</li>
+      <li><strong>Reclame Aqui:</strong> a leitura automática da página da Aiva foi bloqueada (403). A menção à reclamação de junho/2026 vem de um resultado de busca e deve ser verificada no navegador.</li>
+      <li><strong>Não medido:</strong> posição das 12 palavras do projeto (sem leitura ainda), volume de busca por cidade (a ferramenta não entrega), tráfego real do site (sem acesso ao GA4/Search Console), Gemini e Perplexity.</li>
+      <li><strong>Ideias:</strong> são hipóteses de trabalho priorizadas pela evidência acima. Esforço e impacto são estimativas qualitativas da equipe; estimativas de horas saem depois da validação das perguntas da seção 9.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-logos">
+    <img class="p" src="assets/peretto-white.png" alt="Peretto &amp; Co.">
+    <img class="x" src="assets/v4-exclusive-experts-reverse.png" alt="V4 Exclusive Experts">
+    <img class="client" src="assets/logo-aiva.svg" alt="Aiva">
+  </div>
+  Peretto &amp; Co. · V4 Exclusive Experts · Estudo de AI Search Visibility · Aiva · Novembro 2026
+</footer>
+
+</body>
+</html>

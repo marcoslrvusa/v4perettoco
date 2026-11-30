@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoria SEO + AIO + GEO | Aiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* =====================================================================
+     Padrão visual das auditorias: V4 Exclusive Experts
+     Fonte: aisearch.fvmarketing.com.br (brand.css + lp.css). Sem azul.
+     Preto + dourado + vermelho; Plus Jakarta Sans (títulos) + Ubuntu (texto).
+     ===================================================================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:#0d0d0d; --ink-2:#141414; --ink-3:#1c1c1c; --ink-4:#262626; --ink-5:#333;
+    --gold:#c9a96e; --gold-bright:#edc472; --gold-dark:#a8874a; --gold-ink:#7a5f26; --gold-light:#f5f0e6; --gold-border:#e8dcc8;
+    --red:#e50914; --red-dark:#b40710; --red-soft:#fdecec;
+    --green:#1f7a4d; --green-light:#eef7f0; --green-border:#cfe6d8;
+    --amber:#b7791f; --amber-light:#fef6e4;
+    --paper:#f8f7f4; --white:#fff;
+    --gray-50:#fafafa; --gray-100:#f5f5f5; --gray-200:#eee; --gray-300:#e0e0e0; --gray-400:#bdbdbd; --gray-500:#9e9e9e; --gray-600:#757575; --gray-700:#616161; --gray-800:#424242; --gray-900:#212121;
+    --font-display:'Plus Jakarta Sans','Ubuntu',system-ui,sans-serif;
+    --font-body:'Ubuntu',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --grad-gold:linear-gradient(135deg,#edc472 0%,#c9a96e 48%,#a8874a 100%);
+    --red-light:#ff4d57;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-body); background: var(--paper); color: var(--gray-900); line-height: 1.7; font-size: 16px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: var(--gold); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- capa (herói) ---------- */
+  .cover { position: relative; isolation: isolate; overflow: hidden; color: #fff; padding: 44px 40px 96px;
+    background: radial-gradient(1100px 620px at 82% 8%, rgba(201,169,110,.20), transparent 62%), radial-gradient(800px 500px at 0% 100%, rgba(229,9,20,.10), transparent 60%), var(--ink); }
+  .cover::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .5; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .deco-svg { position: absolute; right: -8%; top: 50%; width: 760px; max-width: 70%; transform: translateY(-50%); pointer-events: none; z-index: -1; opacity: .9;
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); }
+  .deco-svg polyline { stroke: var(--gold); stroke-width: 1.5; fill: none; }
+  .cover-content { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; text-align: left; }
+  .cover-logos { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 64px; }
+  .lockup { display: flex; align-items: center; gap: 18px; }
+  .lockup .p { height: 30px; width: auto; }
+  .lockup .x { height: 44px; width: auto; }
+  .lk-sep { width: 1px; height: 38px; background: rgba(201,169,110,.45); }
+  .cover-logos .client-logo { height: 52px; width: auto; border-radius: 12px; }
+  .cover .label { display: flex; align-items: center; gap: 12px; font: 700 12px/1 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; background: none; border: 0; padding: 0; border-radius: 0; }
+  .cover .label::before { content: ''; width: 30px; height: 2px; background: var(--gold); }
+  .cover h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.06; letter-spacing: -.025em; word-spacing: .06em; color: #fff; max-width: 13em; margin-bottom: 22px; }
+  .cover h1 em { font-style: normal; color: var(--gold-bright); }
+  .cover p { font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.7; color: rgba(255,255,255,.78); max-width: 36em; margin-bottom: 26px; font-weight: 400; letter-spacing: 0; }
+  .pillar-badges { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 26px; }
+  .pillar-badge { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 999px; font: 700 12px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; border: 1px solid rgba(201,169,110,.45); background: rgba(201,169,110,.08); color: var(--gold-bright); }
+  .pillar-badge.aio { border-color: rgba(229,9,20,.5); background: rgba(229,9,20,.12); color: #ff9ea4; }
+  .pillar-badge.geo { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); color: #fff; }
+  .cover-meta { display: flex; gap: 8px 26px; flex-wrap: wrap; font: 600 11.5px/1.5 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+
+  /* ---------- conteúdo ---------- */
+  .container { max-width: 1040px; margin: -44px auto 56px; padding: 0 20px; position: relative; z-index: 2; }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 18px 50px -32px rgba(0,0,0,.28), 0 1px 0 rgba(0,0,0,.02); margin-bottom: 28px; overflow: hidden; border: 1px solid var(--gray-300); position: relative; }
+  .card::before { content: ''; position: absolute; top: 0; left: 40px; right: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-border), var(--gold), var(--gold-border), transparent); }
+  .card-body { padding: 48px 56px; }
+  .card-pillar { border-top: 3px solid var(--gray-300); }
+  .card-pillar.seo { border-top-color: var(--gold-dark); }
+  .card-pillar.aio { border-top-color: var(--red); }
+  .card-pillar.geo { border-top-color: var(--ink-4); }
+  .card-pillar.gold { border-top-color: var(--gold); }
+
+  .pillar-header { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .pillar-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font: 800 19px var(--font-display); color: #fff; flex-shrink: 0; }
+  .pillar-icon.seo, .pillar-icon.gold { background: var(--grad-gold); color: var(--ink); }
+  .pillar-icon.aio { background: linear-gradient(135deg, var(--red-dark), var(--red)); }
+  .pillar-icon.geo { background: var(--ink-3); color: var(--gold-bright); box-shadow: inset 0 0 0 1px rgba(201,169,110,.45); }
+  .pillar-title { font: 800 22px/1.2 var(--font-display); letter-spacing: -.018em; color: var(--ink); }
+  .pillar-title.seo { color: var(--gold-ink); }
+  .pillar-title.aio { color: var(--red-dark); }
+  .pillar-title.geo { color: var(--ink); }
+  .pillar-subtitle { font: 700 11.5px/1.4 var(--font-display); color: var(--gray-500); text-transform: uppercase; letter-spacing: .14em; margin-top: 3px; }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -.018em; word-spacing: .05em; }
+  h2 { font-weight: 800; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; color: var(--ink); margin-bottom: 26px; padding-bottom: 0; border: 0; display: block; position: relative; }
+  h2::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); margin-bottom: 16px; }
+  h2::after { display: none; }
+  h2 em { font-style: normal; color: var(--gold-dark); }
+  h3 { font-weight: 700; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.25; color: var(--ink); margin: 36px 0 16px; }
+  h4 { font-weight: 700; font-size: 15.5px; color: var(--gray-800); margin: 20px 0 10px; }
+  p { font-size: 16px; color: var(--gray-700); margin-bottom: 14px; line-height: 1.8; }
+  p:last-child { margin-bottom: 0; }
+  p strong, li strong { color: var(--gray-900); }
+  ul, ol { margin: 0 0 16px 22px; }
+  li { font-size: 16px; color: var(--gray-700); margin-bottom: 6px; line-height: 1.75; }
+  li::marker { color: var(--gold-dark); }
+  a { color: var(--gold-ink); }
+
+  .badge { display: inline-block; padding: 5px 13px; border-radius: 999px; font: 700 10.5px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+  .badge-critico { background: var(--red-soft); color: var(--red-dark); border: 1px solid #f6c3c6; }
+  .badge-alto { background: #fff1e3; color: #b4540a; border: 1px solid #f7d2ae; }
+  .badge-medio { background: var(--amber-light); color: var(--amber); border: 1px solid #f1deae; }
+  .badge-baixo { background: var(--gold-light); color: var(--gold-ink); border: 1px solid var(--gold-border); }
+  .badge-info { background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-300); }
+  .badge-ok { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+  th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+  th { background: var(--gold-light); font: 700 11px/1.3 var(--font-display); color: var(--gold-ink); text-transform: uppercase; letter-spacing: .14em; border-bottom: 2px solid var(--gold-border); }
+  td { color: var(--gray-800); }
+  tr:hover td { background: #fcfaf5; }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap { overflow-x: auto; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 30px; }
+  .kpi-group { background: #fff; border-radius: 14px; padding: 20px 10px 16px; text-align: center; border: 1px solid var(--gold-border); position: relative; overflow: hidden; box-shadow: 0 10px 26px -22px rgba(0,0,0,.35); }
+  .kpi-group::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-gold); }
+  .kpi-group .value { font: 800 28px/1.1 var(--font-display); letter-spacing: -.03em; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: 2px; }
+  .kpi-group .label { font: 700 9.5px/1.4 var(--font-display); color: var(--gray-600); text-transform: uppercase; letter-spacing: .08em; margin-top: 8px; }
+
+  .risk-box { background: #fff; border-left: 4px solid var(--red); padding: 22px 26px; border-radius: 0 14px 14px 0; margin: 18px 0; box-shadow: 0 12px 30px -24px rgba(0,0,0,.4); border-top: 1px solid var(--gray-200); border-right: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+  .risk-box h4 { margin: 0 0 8px; color: var(--red-dark); font-size: 15px; }
+  .risk-box p { font-size: 15.5px; margin: 0; }
+  .risk-box.gold { border-left-color: var(--gold); }
+  .risk-box.gold h4 { color: var(--gold-ink); }
+
+  .finding { border: 1px solid var(--gray-200); border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; background: #fff; transition: box-shadow .2s, border-color .2s; border-left: 3px solid transparent; }
+  .finding:hover { box-shadow: 0 14px 34px -26px rgba(0,0,0,.45); border-color: var(--gold-border); }
+  .finding.seo-finding { border-left-color: var(--gold-dark); }
+  .finding.aio-finding { border-left-color: var(--red); }
+  .finding.geo-finding { border-left-color: var(--ink-4); }
+  .finding.gold-finding { border-left-color: var(--gold); }
+  .finding-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 12px; }
+  .finding-title { font: 700 17px/1.3 var(--font-display); color: var(--ink); letter-spacing: -.015em; }
+  .finding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; font-size: 14.5px; }
+  .finding-grid .field { font: 700 12px/1.6 var(--font-display); color: var(--gold-ink); text-transform: uppercase; letter-spacing: .1em; padding-top: 2px; }
+  .finding-grid .value { color: var(--gray-700); }
+  .finding-grid .full { grid-column: 1 / -1; }
+  .finding-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 24px; font-size: 14px; }
+  .finding-grid-3 .field { font-weight: 700; color: var(--gold-ink); }
+  .finding-grid-3 .value { color: var(--gray-700); }
+  .finding-grid-3 .full { grid-column: 1 / -1; }
+
+  code { font-family: var(--font-mono); background: var(--gold-light); padding: 2px 7px; border-radius: 4px; font-size: 13px; color: var(--gold-ink); word-break: break-word; }
+  pre { background: var(--ink-2); color: #eadfc8; border-radius: 14px; padding: 22px 26px; font-family: var(--font-mono); font-size: 12.5px; overflow-x: auto; line-height: 1.65; margin: 14px 0; border: 1px solid var(--ink-5); }
+  pre code { background: none; color: inherit; padding: 0; font-size: 12.5px; }
+  .code-label { font: 700 11px/1.3 var(--font-display); text-transform: uppercase; letter-spacing: .14em; color: var(--gray-500); margin: 18px 0 6px; }
+
+  .bar-container { margin: 20px 0; }
+  .bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .bar-label { width: 230px; font: 600 13.5px/1.3 var(--font-display); color: var(--gray-700); text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 30px; background: var(--gray-100); border-radius: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font: 700 12px var(--font-display); color: #fff; }
+  .bar-fill.gold, .bar-fill.yellow { background: var(--grad-gold); color: var(--ink); }
+  .bar-fill.red { background: linear-gradient(90deg, var(--red-dark), var(--red-light)); }
+  .bar-fill.purple, .bar-fill.dark { background: linear-gradient(90deg, #1c1c1c, #4a4a4a); }
+  .bar-fill.orange { background: linear-gradient(90deg, #b4540a, #e07a1f); }
+  .bar-fill.gray { background: linear-gradient(90deg, #757575, #a5a5a5); }
+  .bar-fill.green { background: linear-gradient(90deg, #166a40, #2a9d63); }
+  .bar-fill.zero { background: transparent; color: var(--red); justify-content: flex-start; padding-left: 12px; }
+  .bar-label.me { color: var(--red); }
+
+  .timeline { display: flex; gap: 0; margin: 28px 0 16px; position: relative; padding: 0 0 18px; }
+  .timeline::before { content: ''; position: absolute; top: 26px; left: 6%; right: 6%; height: 2px; background: linear-gradient(90deg, var(--gold-border), var(--gold), var(--gold-border)); border-radius: 2px; }
+  .timeline-phase { flex: 1; text-align: center; position: relative; padding: 0 8px; }
+  .timeline-phase .dot { width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 12px; position: relative; z-index: 1; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--gold); }
+  .timeline-phase .dot.gold { background: var(--gold-dark); }
+  .timeline-phase .dot.red { background: var(--red); }
+  .timeline-phase .dot.purple { background: var(--ink); }
+  .timeline-phase .dot.orange { background: var(--amber); }
+  .timeline-phase .phase-name { font: 700 13px/1.3 var(--font-display); color: var(--ink); margin-bottom: 2px; }
+  .timeline-phase .phase-weeks { font: 700 11px/1.4 var(--font-display); color: var(--gray-500); text-transform: uppercase; letter-spacing: .12em; }
+  .timeline-phase .phase-hours { font: 800 22px/1.2 var(--font-display); background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; margin-top: 4px; }
+  .timeline-phase .phase-pillar { font: 700 10px/1.4 var(--font-display); text-transform: uppercase; letter-spacing: .14em; margin-top: 2px; }
+  .timeline-phase .phase-pillar.gold { color: var(--gold-ink); }
+  .timeline-phase .phase-pillar.red { color: var(--red-dark); }
+  .timeline-phase .phase-pillar.purple { color: var(--ink); }
+  .timeline-phase .phase-pillar.orange { color: var(--amber); }
+
+  .checklist { display: grid; gap: 10px; }
+  .check-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; }
+  .check-item .num { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--gold-bright); font: 800 12px var(--font-display); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px -4px rgba(0,0,0,.5); }
+  .check-item .txt { font-size: 14.5px; color: var(--gray-700); }
+  .check-item .txt strong { color: var(--gray-900); }
+
+  .status { display: inline-block; font: 700 11px/1.3 var(--font-display); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .status.ok { background: var(--green-light); color: var(--green); }
+  .status.warn { background: var(--amber-light); color: var(--amber); }
+  .status.fail { background: var(--red-soft); color: var(--red-dark); }
+
+  .note { background: #fff; border: 1px solid var(--gold-border); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 16px 20px; font-size: 14.5px; color: var(--gray-700); margin: 16px 0; box-shadow: 0 10px 26px -22px rgba(0,0,0,.35); }
+  .note strong { color: var(--gray-900); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .metric-big { font: 800 40px/1 var(--font-display); color: var(--red); letter-spacing: -.04em; }
+  .metric-label { font: 700 11px/1.4 var(--font-display); text-transform: uppercase; letter-spacing: .14em; color: var(--gray-500); margin-top: 4px; }
+
+  /* ---------- rodapé ---------- */
+  .footer { text-align: center; padding: 44px 24px; font: 600 11.5px/1.7 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); background: radial-gradient(700px 280px at 50% 0%, rgba(201,169,110,.14), transparent 70%), var(--ink); position: relative; }
+  .footer::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 56px; height: 3px; background: var(--grad-gold); border-radius: 0 0 3px 3px; }
+  .footer-logos { display: flex; justify-content: center; align-items: center; gap: 22px; margin-bottom: 20px; flex-wrap: wrap; }
+  .footer-logos .p { height: 26px; width: auto; }
+  .footer-logos .x { height: 40px; width: auto; }
+  .footer-logos .client { height: 40px; width: auto; border-radius: 10px; }
+
+  /* ---------- componentes do estudo ---------- */
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 28px; }
+  .stat { background: var(--ink); color: #fff; border-radius: 16px; padding: 24px 20px; position: relative; overflow: hidden; border: 1px solid var(--ink-5); }
+  .stat::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-gold); }
+  .stat .n { font: 800 38px/1 var(--font-display); letter-spacing: -.035em; background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: 3px; }
+  .stat .n.red { background: linear-gradient(135deg, #ff7b82, var(--red)); -webkit-background-clip: text; background-clip: text; }
+  .stat .d { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 10px; line-height: 1.5; }
+  .stat .src { font-size: 10.5px; color: rgba(255,255,255,.45); margin-top: 9px; letter-spacing: .04em; }
+
+  .thesis { position: relative; overflow: hidden; color: #fff; border-radius: 20px; padding: 44px 48px; margin-bottom: 28px; border: 1px solid var(--ink-5);
+    background: radial-gradient(700px 360px at 92% 0%, rgba(201,169,110,.22), transparent 62%), radial-gradient(500px 300px at 0% 100%, rgba(229,9,20,.10), transparent 60%), var(--ink); }
+  .thesis .eyebrow { display: flex; align-items: center; gap: 12px; font: 700 12px/1 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .thesis .eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--gold); }
+  .thesis h2 { color: #fff; font-size: clamp(26px, 3.3vw, 38px); line-height: 1.1; max-width: 20em; margin-bottom: 20px; }
+  .thesis h2::before { display: none; }
+  .thesis h2 em { color: var(--gold-bright); }
+  .thesis p { color: rgba(255,255,255,.82); font-size: 17px; }
+  .thesis p strong { color: var(--gold-bright); }
+
+  .quote { background: #fff; border: 1px solid var(--gold-border); border-left: 4px solid var(--gold); border-radius: 0 14px 14px 0; padding: 20px 24px; margin: 18px 0; font-size: 14.5px; color: var(--gray-700); box-shadow: 0 12px 30px -24px rgba(0,0,0,.4); }
+  .quote .who { font: 700 11px/1.4 var(--font-display); text-transform: uppercase; letter-spacing: .16em; color: var(--gold-ink); margin-bottom: 8px; }
+  .quote .line { padding: 4px 0; }
+  .quote .line b { color: var(--gray-900); }
+  .quote .meta { font-size: 12px; color: var(--gray-500); margin-top: 10px; font-style: italic; }
+
+  .frente-head { display: flex; align-items: center; gap: 16px; margin: 6px 0 22px; }
+  .frente-num { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--gold-bright); font: 800 20px var(--font-display); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(201,169,110,.5); }
+  .frente-title { font: 800 22px/1.2 var(--font-display); letter-spacing: -.018em; color: var(--ink); }
+  .frente-sub { font-size: 13.5px; color: var(--gray-600); margin-top: 2px; }
+
+  .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 6px; }
+  .idea { border: 1px solid var(--gray-200); border-radius: 14px; padding: 18px 20px; background: #fff; border-top: 3px solid var(--gold); }
+  .idea.big { grid-column: 1 / -1; border-top-color: var(--red); box-shadow: 0 14px 34px -26px rgba(0,0,0,.4); }
+  .idea .id { font: 800 11px/1.3 var(--font-display); color: var(--gold-ink); letter-spacing: .14em; }
+  .idea .t { font: 700 15.5px/1.3 var(--font-display); color: var(--ink); margin: 3px 0 8px; letter-spacing: -.015em; }
+  .idea p { font-size: 14px; line-height: 1.65; margin-bottom: 8px; }
+  .idea .ev { font-size: 12.8px; color: var(--gray-600); border-left: 2px solid var(--gold-border); padding-left: 10px; margin: 8px 0; line-height: 1.55; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { font: 700 10px/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--gray-100); color: var(--gray-700); border: 1px solid var(--gray-200); }
+  .tag.hi { background: var(--red-soft); color: var(--red-dark); border-color: #f6c3c6; }
+  .tag.mid { background: var(--amber-light); color: var(--amber); border-color: #f1deae; }
+  .tag.low { background: var(--green-light); color: var(--green); border-color: var(--green-border); }
+  .tag.val { background: var(--gold-light); color: var(--gold-ink); border-color: var(--gold-border); }
+
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .vs > div { border-radius: 14px; padding: 20px 22px; border: 1px solid var(--gray-200); }
+  .vs .a { background: var(--red-soft); border-color: #f6c3c6; }
+  .vs .b { background: var(--green-light); border-color: var(--green-border); }
+  .vs h4 { margin-top: 0; }
+
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .cover { padding: 36px 30px 56px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .card { box-shadow: none; border: 1px solid var(--gray-200); page-break-inside: avoid; }
+    .card-body { padding: 20px 24px; }
+    .finding, .idea { page-break-inside: avoid; }
+    table { page-break-inside: avoid; }
+    .stat, .thesis, .footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { margin: 1.5cm 1cm; }
+  }
+
+  @media (max-width: 760px) {
+    .cover { padding: 30px 20px 80px; }
+    .cover-logos { margin-bottom: 40px; gap: 14px; }
+    .lockup .p { height: 22px; } .lockup .x { height: 32px; } .lk-sep { height: 28px; }
+    .cover-logos .client-logo { height: 40px; }
+    .deco-svg { opacity: .45; max-width: 100%; right: -30%; }
+    .card-body { padding: 24px 20px; }
+    .finding-grid, .finding-grid-3, .split, .ideas, .vs { grid-template-columns: 1fr; }
+    .kpi-grid, .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .bar-label { width: 110px; font-size: 11.5px; }
+    .bar-row { gap: 8px; }
+    .timeline { flex-wrap: wrap; gap: 14px; }
+    .timeline::before { display: none; }
+    .timeline-phase { flex: 1 1 40%; }
+    table { font-size: 13px; }
+    th, td { padding: 9px 10px; }
+    .thesis { padding: 28px 22px; }
+    .stat .n { font-size: 30px; }
+  }
+</style>
+
+</head>
+<body>
+
+<header class="cover">
+  <svg class="deco-svg" viewBox="0 0 720 720" aria-hidden="true" focusable="false"><polyline points="60,-110 360,190 660,-110"/><polyline points="60,830 360,530 660,830"/><polyline points="-110,60 190,360 -110,660"/><polyline points="830,60 530,360 830,660"/><polyline points="60,-125 360,175 660,-125"/><polyline points="60,845 360,545 660,845"/><polyline points="-125,60 175,360 -125,660"/><polyline points="845,60 545,360 845,660"/><polyline points="60,-140 360,160 660,-140"/><polyline points="60,860 360,560 660,860"/><polyline points="-140,60 160,360 -140,660"/><polyline points="860,60 560,360 860,660"/><polyline points="60,-155 360,145 660,-155"/><polyline points="60,875 360,575 660,875"/><polyline points="-155,60 145,360 -155,660"/><polyline points="875,60 575,360 875,660"/><polyline points="60,-170 360,130 660,-170"/><polyline points="60,890 360,590 660,890"/><polyline points="-170,60 130,360 -170,660"/><polyline points="890,60 590,360 890,660"/><polyline points="60,-185 360,115 660,-185"/><polyline points="60,905 360,605 660,905"/><polyline points="-185,60 115,360 -185,660"/><polyline points="905,60 605,360 905,660"/><polyline points="60,-200 360,100 660,-200"/><polyline points="60,920 360,620 660,920"/><polyline points="-200,60 100,360 -200,660"/><polyline points="920,60 620,360 920,660"/></svg>
+  <div class="cover-content">
+    <div class="cover-logos">
+      <div class="lockup"><img class="p" src="assets/peretto-white.png" alt="Peretto &amp; Co."><span class="lk-sep" aria-hidden="true"></span><img class="x" src="assets/v4-exclusive-experts-reverse.png" alt="V4 Exclusive Experts"></div>
+      <img src="assets/logo-aiva.svg" alt="Aiva" class="client-logo">
+    </div>
+    <div class="label">Versão preliminar · Novembro 2026</div>
+    <h1>Auditoria SEO, AIO e GEO da <em>Aiva</em></h1>
+    <p>Aiva — aivapay.com.br · com mapa de oportunidades de GPT Ads e entrada no Norte</p>
+    <div class="pillar-badges">
+      <span class="pillar-badge seo">SEO</span>
+      <span class="pillar-badge aio">AIO</span>
+      <span class="pillar-badge geo">GEO</span>
+    </div>
+    <div class="cover-meta">
+      <span>HTML bruto de 8 URLs · coleta 29/11/2026</span>
+      <span>7 URLs no sitemap</span>
+      <span>Políticas OpenAI Ads v1.7 (20/11/2026)</span>
+      <span>Ubersuggest: autoridade, volumes e PageSpeed · 30/11/2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ===================== SUMÁRIO EXECUTIVO ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>Sumário executivo</h2>
+
+    <div class="kpi-grid">
+      <div class="kpi-group"><div class="value">6 de 6</div><div class="label">Páginas com title<br>“Site Aiva”</div></div>
+      <div class="kpi-group"><div class="value">0</div><div class="label">Tipos de dados<br>estruturados</div></div>
+      <div class="kpi-group"><div class="value">12</div><div class="label">Perguntas do FAQ<br>sem resposta no HTML</div></div>
+      <div class="kpi-group"><div class="value">13</div><div class="label">H1 na home<br>(esperado: 1)</div></div>
+      <div class="kpi-group"><div class="value">0</div><div class="label">Páginas por região<br>ou cidade</div></div>
+      <div class="kpi-group"><div class="value">R$ 40</div><div class="label">Mínimo diário<br>do GPT Ads (BRL)</div></div>
+    </div>
+
+    <p>A Aiva tem uma <strong>base técnica melhor que a média</strong>: o site é feito em Framer e entrega HTML já renderizado (a home tem 773 palavras visíveis no HTML bruto, sem depender de JavaScript), cada página tem canonical próprio, os redirecionamentos de host e protocolo funcionam, URL inexistente devolve 404 real e os robôs de IA (GPTBot, ClaudeBot, PerplexityBot) recebem a página normalmente. Isso é o que costuma faltar, e aqui já está resolvido.</p>
+
+    <p>O problema é o que está <strong>dentro</strong> desse HTML. A marca ainda não tem uma resposta pronta para quem pesquisa ou pergunta a uma IA como comprar celular parcelado sem cartão. O site não diz com todas as letras o que a Aiva é, não responde nenhuma das 12 perguntas do FAQ, não declara custo do parcelamento, não tem uma página sequer por região e não tem dados estruturados.</p>
+
+    <div class="risk-box">
+      <h4>O risco em uma frase</h4>
+      <p>Em uma busca de teste por “Aiva celular parcelado sem cartão de crédito aivapay”, o único resultado direto sobre a marca foi uma reclamação no Reclame Aqui; o site oficial não apareceu. É uma única consulta, em um único dia. O rastreador de AI Search Visibility do Ubersuggest confirma o quadro: <strong>o ChatGPT não citou a Aiva em nenhuma das 10 perguntas de compra</strong> que testamos (30/11/2026). Aponta o ponto mais sensível da auditoria: <strong>quem não encontra a Aiva no Google ou em uma IA encontra o que falam dela</strong>, e o site hoje não contra-argumenta.</p>
+    </div>
+
+    <h3>Os 5 fatos que resumem a auditoria</h3>
+    <ol>
+      <li><strong>Title e meta description são de placeholder em todas as páginas.</strong> O title é “Site Aiva” e a description é “Design and prototype your websit.” (em inglês, com erro), inclusive no Open Graph. É o texto que aparece no Google e na pré-visualização de link no WhatsApp.</li>
+      <li><strong>O FAQ não tem respostas no HTML.</strong> As 12 perguntas existem, as respostas não. É o conteúdo de maior valor para AIO, e as perguntas mais sensíveis (atraso, bloqueio do aparelho, “o celular é meu?”) ficam sem resposta pública.</li>
+      <li><strong>Zero dados estruturados.</strong> Sem Organization, sem WebSite, sem FAQPage. Para um negócio de crédito, onde a IA precisa confiar na entidade antes de citar, é uma lacuna grande.</li>
+      <li><strong>A semântica de títulos está quebrada.</strong> Itens de menu (“Para Você”, “Para Empresas”) e benefícios estão marcados como H1; o H1 “Chegou Aiva.” não diz o que a empresa faz. O Framer ainda repete o texto por breakpoint, então os títulos aparecem 2 a 3 vezes no HTML.</li>
+      <li><strong>GPT Ads para crédito está bloqueado por política, não por técnica.</strong> A política da OpenAI (atualizada em 20/11/2026) diz que anúncios de serviços financeiros fora dos EUA estão “currently prohibited unless approved by OpenAI”. O caminho é pedir aprovação, e há alternativas que não dependem disso (seção GPT Ads).</li>
+    </ol>
+
+    <h3>O que já está funcionando</h3>
+    <div class="split">
+      <div>
+        <ul>
+          <li><span class="badge badge-ok">OK</span> HTML renderizado no servidor: 773 palavras na home, 590 em /empresas.</li>
+          <li><span class="badge badge-ok">OK</span> Canonical auto-referente em todas as páginas e <code>lang="pt-BR"</code>.</li>
+          <li><span class="badge badge-ok">OK</span> 308 de <code>http</code> e do domínio sem www para <code>https://www</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><span class="badge badge-ok">OK</span> 404 real para URL inexistente.</li>
+          <li><span class="badge badge-ok">OK</span> <code>robots.txt</code> liberado, sitemap com 7 URLs, nenhum bloqueio a robôs de IA.</li>
+          <li><span class="badge badge-ok">OK</span> CNPJ e razão social no rodapé; GTM instalado; 20 imagens com carregamento tardio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Escopo:</strong> dados públicos verificáveis (HTML bruto, headers, sitemap, robots, políticas oficiais da OpenAI e buscas) mais o levantamento do Ubersuggest de 30/11/2026 (autoridade, backlinks, PageSpeed, volumes e visibilidade em IA). <strong>Ainda não entram</strong> Search Console e GA4 (sem acesso) e a página da Aiva no Reclame Aqui (a leitura automática foi bloqueada, 403). Nada foi estimado para preencher essas lacunas. O estudo <a href="estudo-ai-search-visibility.html">AI Search Visibility para a Aiva</a> aprofunda mercado, concorrentes, Norte e 67 ideias.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PILAR SEO — TÉCNICO ===================== -->
+<section class="card card-pillar seo">
+  <div class="card-body">
+    <div class="pillar-header">
+      <div class="pillar-icon seo">T</div>
+      <div>
+        <div class="pillar-title seo">Pilar SEO — Técnico e on-page</div>
+        <div class="pillar-subtitle">Metadados · estrutura de títulos · indexação · rastreamento</div>
+      </div>
+    </div>
+
+    <h3>S1 · Title e meta description de placeholder</h3>
+    <div class="finding seo-finding">
+      <div class="finding-header"><span class="finding-title">Todas as páginas usam “Site Aiva” e uma description em inglês com erro</span><span class="badge badge-critico">Crítico</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">As 6 páginas lidas (home, /empresas, /forms, /venda-mais, /politica-privacidade, /termos-uso) têm <code>&lt;title&gt;Site Aiva&lt;/title&gt;</code> e <code>description</code> “Design and prototype your websit.”. O mesmo texto está em <code>og:title</code>, <code>og:description</code> e nos metadados do Twitter. A página de confirmação já tem title próprio (“Confirmação | Aiva”), o que mostra que o campo foi usado em um lugar e esquecido nos demais.</div>
+        <div class="field">Impacto</div><div class="value">O Google tende a reescrever títulos pouco informativos, mas não tem o que usar de bom. Toda página compete com o mesmo título. No WhatsApp e no Instagram, o link da Aiva é compartilhado com texto de template. Para AIO, o título é o principal rótulo da página.</div>
+        <div class="field">Correção</div><div class="value">Em cada página do Framer, preencher Title, Description e imagem social. Home: “Aiva — celular parcelado em até 12x sem cartão de crédito”. /empresas: “Aiva para varejistas — venda mais celulares com crédito e repasse em 2 dias úteis”. Títulos até ~60 caracteres, descriptions até ~155, sempre em português.</div>
+        <div class="field">Aceite</div><div class="value">Nenhuma página com title duplicado; <code>curl</code> não retorna “Site Aiva” nem texto em inglês.</div>
+        <div class="field">Esforço estimado</div><div class="value">2–3 h</div>
+        <div class="field">Prioridade</div><div class="value">P0 — quick win</div>
+      </div>
+    </div>
+
+    <div class="code-label">Evidência — metadados da home</div>
+    <pre><code>&lt;title&gt;Site Aiva&lt;/title&gt;
+&lt;meta name="description" content="Design and prototype your websit."&gt;
+&lt;meta property="og:title" content="Site Aiva"&gt;
+&lt;meta property="og:description" content="Design and prototype your websit."&gt;
+&lt;link rel="canonical" href="https://www.aivapay.com.br/"&gt;</code></pre>
+
+    <h3>S2 · Hierarquia de títulos (H1 a H3)</h3>
+    <div class="finding seo-finding">
+      <div class="finding-header"><span class="finding-title">13 H1 na home e 13 em /empresas; o H1 real não diz o que a Aiva faz</span><span class="badge badge-alto">Alto</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">Entre os H1 da home estão “Para Você” e “Para Empresas” (links do menu), “Aprovação rápida”, “Financiamento em até 12x mensais” e o horário de atendimento. O H1 “Chegou Aiva.” é só slogan de marca. Os H2 “A menor distância entre você e seu próximo celular” e “Por que comprar com Aiva?” aparecem em 3 e 4 variantes por causa dos breakpoints do Framer (algumas variantes grafam “Porque comprar” em vez de “Por que comprar”). /forms e /venda-mais têm H1 “Venda mais com Aiva.” e 4 e 2 H2 “Contato” repetidos.</div>
+        <div class="field">Impacto</div><div class="value">Crawlers e IAs usam os títulos para entender o assunto. Com 13 H1, nenhum se destaca, e o H1 principal não contém a categoria (“celular parcelado sem cartão”).</div>
+        <div class="field">Correção</div><div class="value">No Framer, trocar a tag dos textos de menu e de benefício para <em>Paragraph</em> ou H3, deixar um único H1 por página (ex.: “Celular parcelado em até 12x sem cartão de crédito”) e manter “Chegou Aiva.” como texto de apoio. Padronizar “Por que comprar”. Revisar se a duplicação por breakpoint pode ser reduzida (variantes ocultas por CSS ainda ficam no HTML).</div>
+        <div class="field">Aceite</div><div class="value">1 H1 por página, H2 sem repetição, menu fora da hierarquia de títulos.</div>
+        <div class="field">Esforço estimado</div><div class="value">4–6 h</div>
+        <div class="field">Prioridade</div><div class="value">P1</div>
+      </div>
+    </div>
+
+    <h3>S3 · Sitemap, páginas duplicadas e páginas de agradecimento</h3>
+    <div class="finding seo-finding">
+      <div class="finding-header"><span class="finding-title">/forms duplica /venda-mais e /empresas/confirmation está no sitemap</span><span class="badge badge-medio">Médio</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">O sitemap lista 7 URLs sem <code>lastmod</code>. <code>/forms</code> (191 palavras) e <code>/venda-mais</code> (131 palavras) têm o mesmo H1 e o mesmo propósito; só <code>/venda-mais</code> tem GTM. <code>/empresas/confirmation</code> (142 palavras, “Confirmação | Aiva”) é página de agradecimento e está indexável, com canonical próprio.</div>
+        <div class="field">Impacto</div><div class="value">Duas páginas competem pela mesma intenção, e a página de agradecimento pode aparecer no Google e inflar conversões se for ela o gatilho no GTM.</div>
+        <div class="field">Correção</div><div class="value">Escolher uma URL para o formulário (recomendo <code>/venda-mais</code>), redirecionar a outra com 301, remover a página de confirmação do sitemap e marcar como <code>noindex</code>, e incluir <code>lastmod</code> nas demais.</div>
+        <div class="field">Esforço estimado</div><div class="value">1–2 h</div>
+        <div class="field">Prioridade</div><div class="value">P1</div>
+      </div>
+    </div>
+
+    <h3>S4 · Rastreamento e mensuração</h3>
+    <div class="finding seo-finding">
+      <div class="finding-header"><span class="finding-title">GTM instalado, mas ausente em /forms; eventos de conversão não verificados</span><span class="badge badge-medio">Médio</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">O contêiner <code>GTM-P4H93LNS</code> está na home, em /empresas, em /venda-mais e na confirmação; não está em /forms, /politica-privacidade nem /termos-uso. O que o contêiner dispara (GA4, pixel, eventos de WhatsApp e formulário) não é visível pelo HTML.</div>
+        <div class="field">Impacto</div><div class="value">Sem evento confiável de formulário e de clique no WhatsApp, não dá para medir SEO orgânico nem um teste de GPT Ads. A URL <code>/forms</code>, que tem formulário, fica fora da medição.</div>
+        <div class="field">Correção</div><div class="value">Auditar o contêiner no GTM (precisa de acesso), definir eventos de lead (formulário enviado, clique em <code>wa.me</code>, clique em “Login Cliente”) e padronizar UTM.</div>
+        <div class="field">Esforço estimado</div><div class="value">4–6 h (depende de acesso ao GTM)</div>
+        <div class="field">Prioridade</div><div class="value">P1</div>
+      </div>
+    </div>
+
+    <h3>S5 · Imagens e peso do HTML</h3>
+    <div class="finding seo-finding">
+      <div class="finding-header"><span class="finding-title">13 de 46 imagens da home sem alt útil; HTML da home com ~309 KB</span><span class="badge badge-baixo">Baixo</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">Na home, 13 de 46 tags <code>&lt;img&gt;</code> não têm alt preenchido e vários ícones usam o alt genérico “Icon”. O HTML da home pesa 309.178 bytes e o da página /empresas, 294.196 bytes, em boa parte pela repetição por breakpoint. O tempo de download do HTML foi de 0,29 s.</div>
+        <div class="field">Impacto</div><div class="value">Pequeno para ranking, mas as fotos de aparelhos e de lojas são conteúdo que as IAs poderiam descrever.</div>
+        <div class="field">Correção</div><div class="value">Alt descritivo nas imagens de conteúdo e alt vazio (<code>alt=""</code>) nos ícones decorativos.</div>
+        <div class="field">Esforço estimado</div><div class="value">2 h</div>
+        <div class="field">Prioridade</div><div class="value">P2</div>
+      </div>
+    </div>
+
+    <h3>S6 · Performance no celular</h3>
+    <div class="finding seo-finding">
+      <div class="finding-header"><span class="finding-title">Mobile lento no laboratório, rápido nos dados de campo</span><span class="badge badge-medio">Médio</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">Teste de laboratório (Ubersuggest PageSpeed): <strong>mobile</strong> com LCP 6,4 s, TBT 663 ms, FCP 2,0 s, Speed Index 4,8 s e TTI 15,5 s; <strong>desktop</strong> com LCP 1,4 s e TBT 318 ms; CLS de 0,002 e 0,001 (ótimo). Os dados de campo (usuários reais) classificam LCP, INP, CLS e FCP como “rápidos”. As oportunidades listadas são 477 KB de JavaScript sem uso e redirecionamentos (1,1 s no mobile).</div>
+        <div class="field">Impacto</div><div class="value">O laboratório simula celular de entrada e rede lenta, que é justamente o cenário de parte do público da Aiva, em especial no Norte. O resultado de campo é bom, mas o tráfego atual é baixo e pode não representar essa audiência.</div>
+        <div class="field">Correção</div><div class="value">Reduzir a cadeia de redirecionamentos (links internos e perfis apontando direto para <code>https://www.aivapay.com.br/</code>), enxugar o JavaScript do Framer (componentes e animações não usados nas páginas curtas) e reduzir o peso do HTML repetido por breakpoint. Meta: LCP mobile abaixo de 2,5 s no laboratório.</div>
+        <div class="field">Esforço estimado</div><div class="value">4–8 h</div>
+        <div class="field">Prioridade</div><div class="value">P2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PILAR AIO ===================== -->
+<section class="card card-pillar aio">
+  <div class="card-body">
+    <div class="pillar-header">
+      <div class="pillar-icon aio">A</div>
+      <div>
+        <div class="pillar-title aio">Pilar AIO — Respostas e extração</div>
+        <div class="pillar-subtitle">FAQ · definição da entidade · dados estruturados · custo e condições</div>
+      </div>
+    </div>
+
+    <h3>A1 · FAQ de 12 perguntas sem nenhuma resposta no HTML</h3>
+    <div class="finding aio-finding">
+      <div class="finding-header"><span class="finding-title">O conteúdo que mais gera citação em IA está vazio</span><span class="badge badge-critico">Crítico</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">A home lista: Como funciona? · O que é exigido na hora da compra? · Quantos aparelhos posso comprar? · Quais são as marcas disponíveis? · Preciso ter cartão de crédito? · Quanto tempo demora a aprovação? · O celular é meu? · Posso trocar a data de vencimento? · O que acontece se eu atrasar? · Posso pagar mais de uma parcela por mês? · Como desbloquear meu aparelho?. Procurei no HTML bruto o texto das respostas: só as perguntas existem (a palavra “desbloquear” aparece uma única vez, na própria pergunta). Pode ser um acordeão que carrega a resposta só no clique; para um rastreador, equivale a não ter resposta.</div>
+        <div class="field">Impacto</div><div class="value">Respostas diretas e curtas são o formato que ChatGPT, Perplexity e AI Overviews mais reaproveitam. Sem elas, a resposta sobre “celular é meu?” ou “o que acontece se eu atrasar?” é montada a partir de terceiros, e hoje um dos poucos terceiros visíveis é uma reclamação.</div>
+        <div class="field">Correção</div><div class="value">Escrever as 12 respostas (40 a 80 palavras cada, sem jargão), deixá-las no HTML mesmo com o acordeão fechado e marcar com <code>FAQPage</code>. Quem escreve é a Aiva: as respostas sobre atraso, bloqueio e taxas dependem de regras que não estão no site e que não podemos inventar.</div>
+        <div class="field">Aceite</div><div class="value"><code>curl</code> na home retorna as 12 respostas; Rich Results Test valida o <code>FAQPage</code>.</div>
+        <div class="field">Esforço estimado</div><div class="value">8–12 h (redação) + validação do jurídico da Aiva</div>
+        <div class="field">Prioridade</div><div class="value">P0</div>
+      </div>
+    </div>
+
+    <h3>A2 · Zero dados estruturados</h3>
+    <div class="finding aio-finding">
+      <div class="finding-header"><span class="finding-title">Nenhum JSON-LD em nenhuma das páginas</span><span class="badge badge-alto">Alto</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">Nenhuma ocorrência de <code>application/ld+json</code> nas 8 URLs lidas.</div>
+        <div class="field">Impacto</div><div class="value">A entidade “Aiva” não está declarada de forma legível por máquina: razão social, CNPJ, canais de contato, perfis oficiais. É a principal defesa contra confusão de marca com outras “Aiva”.</div>
+        <div class="field">Correção</div><div class="value"><code>Organization</code> (nome, razão social “AIVA SOLUCOES EM TECNOLOGIA LTDA”, CNPJ, telefone, e-mail, <code>sameAs</code> com Instagram, Facebook e LinkedIn), <code>WebSite</code>, <code>FAQPage</code> na home, <code>BreadcrumbList</code> em /empresas. Não usar <code>Review</code>/<code>AggregateRating</code> sem avaliações reais publicadas.</div>
+        <div class="field">Esforço estimado</div><div class="value">4–6 h</div>
+        <div class="field">Prioridade</div><div class="value">P0</div>
+      </div>
+    </div>
+
+    <h3>A3 · A home nunca define o que a Aiva é, nem quanto custa</h3>
+    <div class="finding aio-finding">
+      <div class="finding-header"><span class="finding-title">Sem frase de definição, sem custo declarado, sem lista de lojas</span><span class="badge badge-alto">Alto</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">O texto fala em “parcelamento em até 12x sem cartão de crédito”, mas não diz se a Aiva é financeira, correspondente, fintech ou plataforma; os termos “juros”, “taxa”, “multa” e “CET” não aparecem no texto visível da home. /empresas diz “+1.200 Pontos de Venda”, mas a home só fala em “diversas lojas físicas”, e não há lista, mapa ou cidade em nenhuma página. A seção “O que dizem sobre nós” não tem texto de depoimento no HTML.</div>
+        <div class="field">Impacto</div><div class="value">IAs respondem melhor a quem se descreve em uma frase objetiva. Para crédito (tema sensível para Google e para as IAs), a ausência de condições claras reduz a confiança e a chance de citação, e a falta de lista de lojas impede responder “onde comprar em Manaus”.</div>
+        <div class="field">Correção</div><div class="value">Frase de definição no topo (“A Aiva é … que permite comprar celular em loja parceira em até 12x sem cartão de crédito”); bloco “Quanto custa” com as condições reais, a definir com o jurídico da Aiva; página “Onde comprar” com as lojas parceiras; depoimentos com texto e autorização.</div>
+        <div class="field">Esforço estimado</div><div class="value">12–16 h (depende de dados da Aiva)</div>
+        <div class="field">Prioridade</div><div class="value">P1</div>
+      </div>
+    </div>
+
+    <div class="risk-box gold">
+      <h4>Pergunta para o cliente (não dá para responder pelo site)</h4>
+      <p>Qual é a natureza regulatória da Aiva (instituição financeira própria, correspondente de uma instituição, outro arranjo)? A resposta decide o que pode ser dito no site, em anúncios e em material para IAs, e decide se um pedido de aprovação de GPT Ads tem chance real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PILAR GEO ===================== -->
+<section class="card card-pillar geo">
+  <div class="card-body">
+    <div class="pillar-header">
+      <div class="pillar-icon geo">G</div>
+      <div>
+        <div class="pillar-title geo">Pilar GEO — Entidade, reputação e citações</div>
+        <div class="pillar-subtitle">Presença fora do site · consistência de dados · robôs de IA · llms.txt</div>
+      </div>
+    </div>
+
+    <h3>G1 · Reputação pública domina a busca da marca</h3>
+    <div class="finding geo-finding">
+      <div class="finding-header"><span class="finding-title">Na consulta de teste, só a reclamação apareceu; o site oficial não</span><span class="badge badge-critico">Crítico</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">Busca: “Aiva celular parcelado sem cartão de crédito aivapay” (29/11/2026). O único resultado sobre a marca foi uma reclamação no Reclame Aqui, de junho de 2026, sobre bloqueio recorrente do celular mesmo com parcela paga adiantada, marcada como resolvida. O restante eram concorrentes e guias genéricos. Não consegui abrir a página da Aiva no Reclame Aqui (403), então <strong>não sei a nota, o volume de reclamações nem o índice de resolução</strong>.</div>
+        <div class="field">Impacto</div><div class="value">É uma única reclamação visível em uma única consulta, e não prova um problema geral. Mas é o tipo de fonte que as IAs citam quando a marca não tem conteúdo próprio. O ponto exato de dor (“Como desbloquear meu aparelho?”) é uma pergunta do FAQ sem resposta.</div>
+        <div class="field">Correção</div><div class="value">Abrir a página da Aiva no Reclame Aqui no navegador e levar os números para a versão final; responder o FAQ de bloqueio e desbloqueio; manter respostas públicas às reclamações; criar uma página institucional com a história, a operação e os canais oficiais.</div>
+        <div class="field">Esforço estimado</div><div class="value">6–8 h (diagnóstico + página institucional)</div>
+        <div class="field">Prioridade</div><div class="value">P0 (diagnóstico) / P1 (conteúdo)</div>
+      </div>
+    </div>
+
+    <h3>G2 · Dados de contato e domínios inconsistentes</h3>
+    <div class="finding geo-finding">
+      <div class="finding-header"><span class="finding-title">Dois domínios, dois telefones e perfis sociais fracos</span><span class="badge badge-medio">Médio</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">O site é <code>aivapay.com.br</code>, mas os e-mails publicados são <code>suporte@aiva.com.br</code> e <code>vendas@aiva.com.br</code>; <code>aiva.com.br</code> responde 200 e eu não confirmei de quem é. O site publica (21) 4020-2023; na reclamação de junho, o canal de resposta citado era (22) 2029-0100 (dado de um resumo de busca, não verificado na fonte). Os perfis sociais são só Instagram (<code>@aivapay</code>) e um Facebook em formato <code>profile.php?id=…</code>, sem LinkedIn e sem Google Business Profile identificado. A política de privacidade existe em duas versões: <code>/politica-privacidade</code> e <code>static.aivapay.com.br/politica-de-privacidade.html</code>.</div>
+        <div class="field">Impacto</div><div class="value">IAs cruzam nome, telefone e domínio para confirmar uma entidade. Divergência reduz a confiança e abre espaço para confusão com outras empresas chamadas Aiva.</div>
+        <div class="field">Correção</div><div class="value">Padronizar um domínio e um conjunto de canais, confirmar a titularidade de <code>aiva.com.br</code>, criar LinkedIn da empresa e usar o mesmo nome, endereço e telefone em todos os perfis (<code>sameAs</code> no schema).</div>
+        <div class="field">Esforço estimado</div><div class="value">3–4 h</div>
+        <div class="field">Prioridade</div><div class="value">P1</div>
+      </div>
+    </div>
+
+    <h3>G3 · Autoridade de domínio e visibilidade em IA</h3>
+    <div class="finding geo-finding">
+      <div class="finding-header"><span class="finding-title">Autoridade 5, 9 backlinks e 0% de visibilidade em respostas de IA</span><span class="badge badge-alto">Alto</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value">Ubersuggest: autoridade de domínio 5, 9 backlinks de 3 domínios, 7 palavras orgânicas e cerca de 22 visitas orgânicas/mês estimadas. A busca pela marca (“aiva pay”, 1.900/mês) a coloca em 3º lugar. Para comparação, PayJoy tem 2.314 domínios linkando; PayMais, citada em 1º pelo ChatGPT, tem autoridade 2 e 10 backlinks. Visibilidade da Aiva nas 10 perguntas de compra: 0%.</div>
+        <div class="field">Impacto</div><div class="value">A autoridade baixa limita o ranking, mas as fontes que a IA cita no nicho também são pequenas: o que pesa é conteúdo claro e extraível. Ao mesmo tempo, a Aiva quase não tem links e menções externas que confirmem a entidade.</div>
+        <div class="field">Correção</div><div class="value">Conteúdo no formato “resposta primeiro” (ver A1 e A3), listas e portais de comparação que a IA já cita, e a rede de lojas parceiras como fonte de links e de perfis locais. Detalhado no estudo complementar.</div>
+        <div class="field">Esforço estimado</div><div class="value">Contínuo (ver cronograma)</div>
+        <div class="field">Prioridade</div><div class="value">P1</div>
+      </div>
+    </div>
+
+    <h3>G4 · Robôs de IA e llms.txt</h3>
+    <div class="finding geo-finding">
+      <div class="finding-header"><span class="finding-title">Acesso liberado, mas sem orientação nenhuma para IAs</span><span class="badge badge-baixo">Baixo</span></div>
+      <div class="finding-grid">
+        <div class="field">Evidência</div><div class="value"><code>robots.txt</code> com <code>User-agent: *</code> e <code>Allow: /</code>, sem regras para GPTBot, ClaudeBot ou Google-Extended. Requisições com os user-agents GPTBot, ClaudeBot e PerplexityBot receberam 200 na home. <code>/llms.txt</code> retorna 404 real.</div>
+        <div class="field">Impacto</div><div class="value">Está certo permitir. O <code>llms.txt</code> não é padrão consolidado e não deve ser vendido como solução; só vale depois de existir conteúdo que mereça ser apontado.</div>
+        <div class="field">Correção</div><div class="value">Manter o acesso; criar <code>llms.txt</code> com 6 a 10 links (home, empresas, FAQ, onde comprar, institucional) quando essas páginas existirem.</div>
+        <div class="field">Esforço estimado</div><div class="value">1 h</div>
+        <div class="field">Prioridade</div><div class="value">P3</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Teste de citação em IA (Ubersuggest, ChatGPT, 30/11/2026):</strong> a Aiva foi citada em <strong>0 de 10</strong> perguntas de compra. Para “onde comprar celular sem cartão de crédito”, o ChatGPT recomendou PayMais, Casas Bahia, Magazine Luiza e PayLiber. Amostra pequena (10 respostas, 1 dia, 1 provedor); Gemini, Perplexity e AI Overviews ainda não foram medidos. O estudo complementar traz as respostas completas e as consultas internas que o ChatGPT dispara.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NORTE ===================== -->
+<section class="card card-pillar gold">
+  <div class="card-body">
+    <div class="pillar-header">
+      <div class="pillar-icon gold">N</div>
+      <div>
+        <div class="pillar-title">Entrada no Norte</div>
+        <div class="pillar-subtitle">Demanda local · páginas por estado · lojas parceiras · Google Business Profile</div>
+      </div>
+    </div>
+
+    <p>Hoje o site não menciona nenhuma cidade ou estado. Para ser encontrada e citada no Norte, a Aiva precisa de conteúdo local ligado a lojas reais. O Ubersuggest não entrega volume de busca por cidade para essas consultas; o que ele mostra é o sinal do leilão (nas capitais do Norte, a concorrência de anúncios para “celular parcelado boleto” é alta e o clique estimado é de 26% a 46% mais barato que a média nacional). Abaixo, os dados de contexto que dá para afirmar.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Dado</th><th>Fonte</th><th>Leitura</th></tr></thead>
+        <tbody>
+          <tr><td>Cerca de 48% dos adultos do Norte com restrição de crédito, a maior proporção do país</td><td>SPC (48,45%), Serasa (48,48%, mai/2026) e CNDL (48,03%, ago)</td><td>Metodologias diferentes (42% a 48% entre levantamentos); confirmar na fonte antes de usar em mídia.</td></tr>
+          <tr><td>88,2% das pessoas usaram internet no Norte em 2024, alta de 18,2 p.p. desde 2019</td><td>IBGE, PNAD TIC 2024</td><td>Base crescente de usuários conectados.</td></tr>
+          <tr><td>Uso de celular: Norte 81,2%, Nordeste 81,9% (2023, as menores taxas do país)</td><td>PNAD Contínua, via <em>O Liberal</em></td><td>Há espaço de base instalada para crescer, mas é um dado de 2023 e de matéria jornalística. Validar no IBGE.</td></tr>
+          <tr><td>81% dos domicílios com internet no Norte, só 25% com conexão rápida</td><td>TIC Domicílios, via <em>O Liberal</em> (ano não confirmado)</td><td>Usar mobile como padrão no site e na mídia; checar o ano na fonte original.</td></tr>
+          <tr><td>Remessas de smartphones no Brasil caíram 11% no 1º semestre de 2026</td><td>Counterpoint Research</td><td>Preço alto de aparelho favorece o crédito, mas é dado nacional, sem recorte do Norte.</td></tr>
+          <tr><td>Lojas Colombo lançou financiamento para quem não tem cartão, é desbancarizado ou negativado</td><td>Matéria de imprensa</td><td>Mostra que o varejo grande já atende o mesmo público.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Lacuna:</strong> não encontrei dado por estado sobre população sem cartão ou sem conta. As fontes para isso são TIC Domicílios (Cetic.br), PNAD Contínua (IBGE) e os relatórios de inclusão financeira do Banco Central. Pendente de coleta nas fontes oficiais.
+    </div>
+
+    <h3>O que construir (em ordem)</h3>
+    <ol>
+      <li><strong>Página “Onde comprar” com a lista real de lojas parceiras</strong> por estado, com nome, endereço e horário. Sem essa lista, nenhuma IA responde “onde comprar em Belém”.</li>
+      <li><strong>Uma página por estado de atuação</strong> (AM, PA, AC, AP, RO, RR, TO, conforme onde a Aiva realmente tiver loja), com texto próprio e lojas daquele estado. Páginas por cidade só onde houver loja parceira e conteúdo distinto; páginas de cidade copiadas com troca de nome são rejeitadas pelo Google.</li>
+      <li><strong>Google Business Profile</strong> para pontos próprios, se existirem, e orientação às lojas parceiras para citarem “Aiva” nas descrições dos perfis delas.</li>
+      <li><strong>Conteúdo de intenção local</strong>: guias do tipo “como comprar celular sem cartão em [cidade]”, feitos depois do Ubersuggest, com volumes reais.</li>
+    </ol>
+
+    <div class="risk-box gold">
+      <h4>Pergunta para o cliente</h4>
+      <p>Em quais estados do Norte já existe loja parceira ativa e em quais a entrada é planejada? A estrutura de páginas depende disso: conteúdo de região sem loja confirmada vira promessa que o site não cumpre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GPT ADS ===================== -->
+<section class="card card-pillar aio">
+  <div class="card-body">
+    <h2>Oportunidades de <em>GPT Ads</em></h2>
+
+    <div class="risk-box">
+      <h4>A barreira é de política, não de operação</h4>
+      <p>Pela política de anúncios da OpenAI (página atualizada em 20/11/2026), anúncios de serviços financeiros são restritos, e fora dos EUA estão “currently prohibited unless approved by OpenAI”. O Brasil não é citado na página. Como a Aiva vende parcelamento de celular sem cartão, o anúncio direto do produto tem de partir do princípio de que <strong>precisa de aprovação prévia</strong>, caso a caso. Antes de qualquer verba, a ação número 1 é confirmar isso com a OpenAI.</p>
+    </div>
+
+    <h3>O que está confirmado</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ponto</th><th>O que diz a fonte</th><th>Fonte</th></tr></thead>
+        <tbody>
+          <tr><td>Disponibilidade</td><td>Anúncios no ChatGPT começaram a ser exibidos no Brasil em 4/8/2026, para usuários dos planos Free e Go. Datas e regras de elegibilidade variam entre veículos.</td><td>Imprensa (CNN Brasil, Meio &amp; Mensagem)</td></tr>
+          <tr><td>Orçamento mínimo</td><td>R$ 40 por dia (BRL). Orçamento diário é meta média de 7 dias; gasto diário limitado a 2x o orçamento.</td><td>Central de ajuda OpenAI</td></tr>
+          <tr><td>Objetivos e lances</td><td>Visualizações (CPM), Cliques (CPC) e Conversões (oCPC/oCPM). Objetivo não muda após criar a campanha.</td><td>Central de ajuda OpenAI</td></tr>
+          <tr><td>Segmentação geográfica</td><td>País; estados ou regiões, cidades, mercados e CEP “quando disponíveis”, com disponibilidade variando por país. Campanhas com feed de produtos: só por país. A página não lista o que existe para o Brasil.</td><td>Central de ajuda OpenAI</td></tr>
+          <tr><td>Plataformas</td><td>App Android, web no Android, web desktop, app iOS, web no iOS.</td><td>Central de ajuda OpenAI</td></tr>
+          <tr><td>Serviços financeiros</td><td>Restritos; nos EUA, aprovados caso a caso e podendo exigir prova de licença; fora dos EUA, proibidos salvo aprovação. Ferramentas financeiras que não promovem produto ou transação (ex.: apps de orçamento, cursos educacionais sem oferta) podem ser permitidas.</td><td>openai.com/policies/ad-policies</td></tr>
+          <tr><td>Destino do anúncio</td><td>A página de destino precisa representar fielmente o anunciante e a oferta; anúncio não pode apontar direto para chat de mensagens ou grupo (o que inclui um link <code>wa.me</code> direto).</td><td>openai.com/policies/ad-policies</td></tr>
+          <tr><td>Contextos sensíveis</td><td>Sem anúncios em conversas de vulnerabilidade, o que inclui “serious financial hardship”.</td><td>openai.com/policies/ad-policies</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Não confirmado:</strong> se o Brasil está liberado para anunciantes de serviços financeiros, quais estados e cidades aparecem na segmentação para contas brasileiras, e se uma conta com CNPJ brasileiro é elegível sem lista de espera (a central de ajuda diz que contas novas podem começar limitadas ao país da conta, e blogs divergem sobre lista de espera). Tudo isso se confirma dentro do Ads Manager e com o suporte da OpenAI.
+    </div>
+
+    <h3>Mapa de oportunidades</h3>
+
+    <div class="finding aio-finding">
+      <div class="finding-header"><span class="finding-title">1 · Aprovação formal para anunciar o parcelamento (caminho direto)</span><span class="badge badge-alto">Alto potencial · incerto</span></div>
+      <div class="finding-grid">
+        <div class="field">O que é</div><div class="value">Campanha de cliques para a oferta “celular em até 12x sem cartão”, com segmentação nos estados do Norte, se disponível.</div>
+        <div class="field">Barreira</div><div class="value">Aprovação manual como anunciante financeiro; possível exigência de prova de licenciamento. Sem resposta da OpenAI, não há como prometer prazo nem resultado.</div>
+        <div class="field">Próximo passo</div><div class="value">Abrir conta de anúncios com o CNPJ da Aiva, pedir a aprovação pelo canal de suporte e anexar a natureza regulatória da operação. Corrigir antes o site (S1, A1, A3), porque a landing é revisada junto com o anúncio.</div>
+      </div>
+    </div>
+
+    <div class="finding aio-finding">
+      <div class="finding-header"><span class="finding-title">2 · Anúncios das lojas parceiras (o aparelho, não o crédito)</span><span class="badge badge-medio">Médio · a validar</span></div>
+      <div class="finding-grid">
+        <div class="field">O que é</div><div class="value">Varejistas do Norte anunciam celulares e a loja; a Aiva entra como condição de pagamento. A Aiva fornece criativos e página de destino padronizados.</div>
+        <div class="field">Barreira</div><div class="value">Se o anúncio promover o parcelamento, a política pode tratá-lo como oferta financeira. Precisa de confirmação da OpenAI antes de qualquer pagamento. Também exige que cada loja tenha conta.</div>
+        <div class="field">Próximo passo</div><div class="value">Perguntar à OpenAI como tratam anúncio de varejo que cita “parcelamento sem cartão”. Só avançar com resposta escrita.</div>
+      </div>
+    </div>
+
+    <div class="finding aio-finding">
+      <div class="finding-header"><span class="finding-title">3 · Conteúdo educativo sem oferta</span><span class="badge badge-medio">Médio · zona cinzenta</span></div>
+      <div class="finding-grid">
+        <div class="field">O que é</div><div class="value">Anúncio de guia (“Como comprar celular sem cartão: o que você precisa saber”) que leva a uma página educativa sem oferta de crédito, e dali ao catálogo de lojas.</div>
+        <div class="field">Barreira</div><div class="value">A política admite conteúdo educacional financeiro sem oferta, mas o limite entre educar e promover é interpretado pela revisão. A página de destino tem de ser coerente com o anúncio.</div>
+        <div class="field">Próximo passo</div><div class="value">Criar o guia primeiro; ele serve ao SEO e ao AIO de qualquer forma e vira o teste de baixo risco, se a OpenAI confirmar o enquadramento.</div>
+      </div>
+    </div>
+
+    <div class="finding gold-finding">
+      <div class="finding-header"><span class="finding-title">4 · Presença orgânica nas respostas do ChatGPT (sem política de anúncio)</span><span class="badge badge-ok">Sem barreira de política</span></div>
+      <div class="finding-grid">
+        <div class="field">O que é</div><div class="value">Aparecer nas respostas por mérito de conteúdo e reputação, que é o escopo de AIO e GEO desta auditoria. Não depende de aprovação e é o que sustenta qualquer campanha paga depois.</div>
+        <div class="field">Próximo passo</div><div class="value">Executar as fases 1 a 3 do cronograma e repetir a bateria de prompts a cada 15 dias.</div>
+      </div>
+    </div>
+
+    <h3>Desenho do teste, se houver aprovação</h3>
+    <ul>
+      <li><strong>Objetivo:</strong> Cliques (CPC) para a landing própria; Conversões só depois de o evento de lead estar confiável no GTM.</li>
+      <li><strong>Verba:</strong> mínimo de R$ 40 por dia por campanha; 15 dias = R$ 600 por campanha. Teto e ponto de decisão a definir com a Aiva (no teste da Premium, o desenho foi teto de US$ 400 e checkpoint em US$ 100).</li>
+      <li><strong>Geografia:</strong> estados do Norte onde houver loja ativa, se o Ads Manager oferecer essa opção para o Brasil; senão, país inteiro com leitura de métricas por estado na landing.</li>
+      <li><strong>Destino:</strong> landing com formulário e botão de WhatsApp. Nunca link direto para <code>wa.me</code>, que a política não aceita como destino.</li>
+      <li><strong>Mensuração:</strong> UTM por campanha e grupo; leitura diária pela API de insights, como no dashboard da Premium.</li>
+      <li><strong>Cuidado de contexto:</strong> público “sem cartão, negativado” está próximo de conversas de dificuldade financeira, onde a OpenAI diz não exibir anúncios. Espere entrega menor do que a de um produto sem esse viés.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== MATRIZ ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>Matriz de priorização</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Achado</th><th>Pilar</th><th>Gravidade</th><th>Esforço</th><th>Prioridade</th></tr></thead>
+        <tbody>
+          <tr><td>S1</td><td>Title e description de placeholder em todas as páginas</td><td>SEO</td><td><span class="badge badge-critico">Crítico</span></td><td>2–3 h</td><td>P0</td></tr>
+          <tr><td>A1</td><td>FAQ sem respostas no HTML</td><td>AIO</td><td><span class="badge badge-critico">Crítico</span></td><td>8–12 h</td><td>P0</td></tr>
+          <tr><td>A2</td><td>Sem dados estruturados</td><td>AIO</td><td><span class="badge badge-alto">Alto</span></td><td>4–6 h</td><td>P0</td></tr>
+          <tr><td>G1</td><td>Reputação domina a busca da marca</td><td>GEO</td><td><span class="badge badge-critico">Crítico</span></td><td>6–8 h</td><td>P0/P1</td></tr>
+          <tr><td>S2</td><td>13 H1 e H1 sem categoria</td><td>SEO</td><td><span class="badge badge-alto">Alto</span></td><td>4–6 h</td><td>P1</td></tr>
+          <tr><td>A3</td><td>Sem definição, custo e lista de lojas</td><td>AIO</td><td><span class="badge badge-alto">Alto</span></td><td>12–16 h</td><td>P1</td></tr>
+          <tr><td>G2</td><td>Domínios e telefones inconsistentes</td><td>GEO</td><td><span class="badge badge-medio">Médio</span></td><td>3–4 h</td><td>P1</td></tr>
+          <tr><td>S3</td><td>/forms duplicado e página de agradecimento no sitemap</td><td>SEO</td><td><span class="badge badge-medio">Médio</span></td><td>1–2 h</td><td>P1</td></tr>
+          <tr><td>S4</td><td>GTM ausente em /forms; eventos não verificados</td><td>SEO</td><td><span class="badge badge-medio">Médio</span></td><td>4–6 h</td><td>P1</td></tr>
+          <tr><td>N1</td><td>Sem páginas por estado nem lista de lojas</td><td>GEO</td><td><span class="badge badge-alto">Alto</span></td><td>40–60 h</td><td>P1</td></tr>
+          <tr><td>S6</td><td>Performance mobile no laboratório (LCP 6,4 s)</td><td>SEO</td><td><span class="badge badge-medio">Médio</span></td><td>4–8 h</td><td>P2</td></tr>
+          <tr><td>S5</td><td>Alt de imagens e peso do HTML</td><td>SEO</td><td><span class="badge badge-baixo">Baixo</span></td><td>2 h</td><td>P2</td></tr>
+          <tr><td>G3</td><td>Autoridade 5 e 0% de visibilidade em IA</td><td>GEO</td><td><span class="badge badge-alto">Alto</span></td><td>Contínuo</td><td>P1</td></tr>
+          <tr><td>G4</td><td>llms.txt ausente</td><td>GEO</td><td><span class="badge badge-baixo">Baixo</span></td><td>1 h</td><td>P3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Horas são estimativa preliminar</strong> de execução (redação, Framer e GTM) e serão fechadas depois do Ubersuggest e da definição de quais estados entram.</div>
+  </div>
+</section>
+
+<!-- ===================== CRONOGRAMA ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>Plano de execução — 90 dias</h2>
+
+    <div class="timeline">
+      <div class="timeline-phase">
+        <div class="dot gold"></div>
+        <div class="phase-name">Quick wins</div>
+        <div class="phase-weeks">Semana 1</div>
+        <div class="phase-hours">~20 h</div>
+        <div class="phase-pillar gold">SEO</div>
+      </div>
+      <div class="timeline-phase">
+        <div class="dot orange"></div>
+        <div class="phase-name">Entidade &amp; confiança</div>
+        <div class="phase-weeks">Semanas 2–3</div>
+        <div class="phase-hours">~35 h</div>
+        <div class="phase-pillar orange">AIO</div>
+      </div>
+      <div class="timeline-phase">
+        <div class="dot red"></div>
+        <div class="phase-name">Conteúdo &amp; Norte</div>
+        <div class="phase-weeks">Semanas 4–8</div>
+        <div class="phase-hours">~80 h</div>
+        <div class="phase-pillar red">AIO</div>
+      </div>
+      <div class="timeline-phase">
+        <div class="dot purple"></div>
+        <div class="phase-name">GEO &amp; GPT Ads</div>
+        <div class="phase-weeks">Semanas 9–12</div>
+        <div class="phase-hours">~50 h</div>
+        <div class="phase-pillar purple">GEO</div>
+      </div>
+    </div>
+
+    <h3>Fase 1 — Quick wins (semana 1)</h3>
+    <ul>
+      <li>Title, description e imagem social em todas as páginas (S1).</li>
+      <li>Redirecionar <code>/forms</code> para <code>/venda-mais</code>; <code>noindex</code> na confirmação; remover do sitemap; <code>lastmod</code> (S3).</li>
+      <li>Um H1 por página e menu fora dos títulos (S2).</li>
+      <li>Abrir a página da Aiva no Reclame Aqui e levar nota, volume e índice de resolução (G1).</li>
+      <li>Enviar à Aiva as perguntas de regulação, estados com loja e lista de lojas.</li>
+      <li>Search Console e Bing Webmaster com o sitemap enviado.</li>
+    </ul>
+
+    <h3>Fase 2 — Entidade e confiança (semanas 2–3)</h3>
+    <ul>
+      <li>12 respostas do FAQ no HTML + <code>FAQPage</code> (A1).</li>
+      <li><code>Organization</code>, <code>WebSite</code> e <code>BreadcrumbList</code> em JSON-LD (A2).</li>
+      <li>Frase de definição, bloco “Quanto custa” e página institucional (A3, G1).</li>
+      <li>Padronizar domínio, telefone, e-mail e perfis; criar LinkedIn; confirmar <code>aiva.com.br</code> (G2).</li>
+      <li>Trocar a lista de concorrentes do Ubersuggest por PayJoy, PayMais, PayLiber, CrediSmart, JumpCell e carnês de varejo, e ampliar os prompts de IA para intenção de compra.</li>
+      <li>Auditar o GTM e definir eventos de lead (S4).</li>
+      <li>Pedido de aprovação à OpenAI para anúncios financeiros e consulta sobre o caso das lojas parceiras (GPT Ads 1 e 2).</li>
+    </ul>
+
+    <h3>Fase 3 — Conteúdo e Norte (semanas 4–8)</h3>
+    <ul>
+      <li>Usar o levantamento do Ubersuggest (já feito) para priorizar o vocabulário do mercado: “boleto”, “carnê” e “nome sujo” (cerca de 29,6 mil buscas/mês somadas nas 249 variações pesquisadas, com sobreposição; ver estudo). Volumes por estado vêm do Search Console depois do lançamento.</li>
+      <li>Página “Onde comprar” e páginas por estado com lojas reais (N1).</li>
+      <li>Guias de intenção: celular sem cartão, parcelado no boleto, o que fazer ao atrasar, como funciona o bloqueio.</li>
+      <li>Página <code>/empresas</code> reescrita para varejistas, com casos autorizados.</li>
+    </ul>
+
+    <h3>Fase 4 — GEO e GPT Ads (semanas 9–12)</h3>
+    <ul>
+      <li>Google Business Profile e orientação às lojas parceiras.</li>
+      <li>Bateria de citação em IA a cada 15 dias, com registro de quem cita a Aiva e quem cita concorrentes.</li>
+      <li>Piloto de GPT Ads só se houver aprovação por escrito (desenho na seção anterior).</li>
+      <li><code>llms.txt</code> apontando para as páginas novas (G4).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== COMO MEDIR ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>Como medir o resultado</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Fonte</th><th>Linha de base</th></tr></thead>
+        <tbody>
+          <tr><td>Impressões e cliques da marca e por estado</td><td>Search Console</td><td>Pendente de acesso</td></tr>
+          <tr><td>Páginas com title e description únicos</td><td>Crawl</td><td>0 de 6</td></tr>
+          <tr><td>Perguntas do FAQ com resposta no HTML</td><td>Crawl</td><td>0 de 12</td></tr>
+          <tr><td>Tipos de dados estruturados válidos</td><td>Rich Results Test</td><td>0</td></tr>
+          <tr><td>Visibilidade da Aiva em respostas de IA</td><td>Ubersuggest AI Search Visibility</td><td>0 de 10 perguntas (ChatGPT, 30/11/2026); Gemini e Perplexity ainda não medidos</td></tr>
+          <tr><td>Autoridade de domínio e backlinks</td><td>Ubersuggest</td><td>5 · 9 backlinks · 3 domínios</td></tr>
+          <tr><td>Nota e volume de reclamações</td><td>Reclame Aqui</td><td>Pendente (403 na coleta)</td></tr>
+          <tr><td>Leads por origem (orgânico, IA, anúncio)</td><td>GA4 + GTM + UTM</td><td>Pendente de acesso</td></tr>
+          <tr><td>Posição das palavras-chave do projeto (12)</td><td>Ubersuggest rank tracking</td><td>Sem leitura ainda (status pendente)</td></tr>
+          <tr><td>Performance mobile (laboratório)</td><td>Ubersuggest PageSpeed</td><td>LCP 6,4 s · TBT 663 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANEXOS ===================== -->
+<section class="card">
+  <div class="card-body">
+    <h2>Anexo A — Inventário de URLs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>URL</th><th>Palavras visíveis*</th><th>Title</th><th>Canonical</th><th>GTM</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td>773</td><td>Site Aiva</td><td><span class="status ok">próprio</span></td><td><span class="status ok">sim</span></td><td>13 H1; FAQ sem respostas</td></tr>
+          <tr><td><code>/empresas</code></td><td>590</td><td>Site Aiva</td><td><span class="status ok">próprio</span></td><td><span class="status ok">sim</span></td><td>13 H1; “+1.200 Pontos de Venda”</td></tr>
+          <tr><td><code>/venda-mais</code></td><td>131</td><td>Site Aiva</td><td><span class="status ok">próprio</span></td><td><span class="status ok">sim</span></td><td>Formulário de parceiros</td></tr>
+          <tr><td><code>/forms</code></td><td>191</td><td>Site Aiva</td><td><span class="status ok">próprio</span></td><td><span class="status fail">não</span></td><td>Duplica /venda-mais</td></tr>
+          <tr><td><code>/empresas/confirmation</code></td><td>142</td><td>Confirmação | Aiva</td><td><span class="status ok">próprio</span></td><td><span class="status ok">sim</span></td><td>Agradecimento indexável</td></tr>
+          <tr><td><code>/politica-privacidade</code></td><td>2.920</td><td>Site Aiva</td><td><span class="status ok">próprio</span></td><td><span class="status warn">não</span></td><td>Duplicada em static.aivapay.com.br</td></tr>
+          <tr><td><code>/termos-uso</code></td><td>5.293</td><td>Site Aiva</td><td><span class="status ok">próprio</span></td><td><span class="status warn">não</span></td><td>Link para a política em static.aivapay.com.br</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px">* Contagem do texto do HTML bruto, sem scripts e estilos. Inclui as repetições por breakpoint do Framer, então superestima o conteúdo único das páginas curtas.</p>
+
+    <h2 style="margin-top:44px">Anexo B — Evidências técnicas</h2>
+    <div class="code-label">Redirecionamentos e erros</div>
+    <pre><code>http://aivapay.com.br           → 308 https://aivapay.com.br/
+https://aivapay.com.br          → 308 https://www.aivapay.com.br/
+http://www.aivapay.com.br       → 308 https://www.aivapay.com.br/
+https://www.aivapay.com.br/inexistente-teste → 404
+https://www.aivapay.com.br/llms.txt          → 404
+GPTBot / ClaudeBot / PerplexityBot (home)    → 200</code></pre>
+    <div class="code-label">robots.txt</div>
+    <pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://www.aivapay.com.br/sitemap.xml</code></pre>
+    <div class="code-label">sitemap.xml (7 URLs, sem lastmod)</div>
+    <pre><code>/  /empresas  /forms  /venda-mais  /politica-privacidade  /termos-uso  /empresas/confirmation</code></pre>
+
+    <h2 style="margin-top:44px">Anexo C — Metodologia, limitações e pendências</h2>
+    <ul>
+      <li><strong>Método:</strong> download do HTML bruto das 8 URLs com <code>curl</code> (29/11/2026), extração de title, description, canonical, Open Graph, JSON-LD, títulos, imagens e GTM; checagem de redirecionamentos, 404, robots, sitemap e user-agents de IA; leitura das políticas oficiais da OpenAI; levantamento no Ubersuggest em 30/11/2026 (autoridade, backlinks, PageSpeed, auditoria, volumes e AI Search Visibility); buscas web para contexto.</li>
+      <li><strong>Plataforma:</strong> Framer (header <code>server: Framer</code>, pré-renderizado). Algumas correções são feitas no editor do Framer, não em código.</li>
+      <li><strong>Ubersuggest:</strong> volumes, dificuldade e autoridade são estimativas da ferramenta, não do Google. Não entrega volume por cidade. O rank tracking das 12 palavras do projeto ainda não tem leitura. O rastreio de IA cobre só ChatGPT (10 prompts, 1 resposta cada).</li>
+      <li><strong>Reclame Aqui:</strong> a leitura automática foi bloqueada (403); só o trecho exibido pela busca foi usado e está sinalizado como tal.</li>
+      <li><strong>Fontes secundárias:</strong> dados de mercado e do lançamento do GPT Ads no Brasil vêm de imprensa e blogs; os de política e de orçamento vêm das páginas oficiais da OpenAI. Datas e elegibilidade devem ser revalidadas no Ads Manager.</li>
+      <li><strong>Sem acesso a:</strong> Search Console, GA4, GTM, Framer e contas de anúncio.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-logos">
+    <img class="p" src="assets/peretto-white.png" alt="Peretto &amp; Co.">
+    <img class="x" src="assets/v4-exclusive-experts-reverse.png" alt="V4 Exclusive Experts">
+    <img class="client" src="assets/logo-aiva.svg" alt="Aiva">
+  </div>
+  Peretto &amp; Co. · V4 Exclusive Experts · Auditoria SEO + AIO + GEO · Aiva · Versão preliminar · Novembro 2026
+</footer>
+
+</body>
+</html>
