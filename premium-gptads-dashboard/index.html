@@ -22,7 +22,7 @@
   html{scroll-behavior:smooth}
   body{font-family:'Ubuntu',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--page);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  .mono{font-family:'JetBrains Mono',monospace}
+  button,select,input{font:inherit;color:inherit}
 
   /* ================= HERO ================= */
   .hero{position:relative;color:#fff;background:#0a0908;overflow:hidden;isolation:isolate}
@@ -35,7 +35,6 @@
   .hero-bg .noise{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
   .hero-bg .line{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,.6),rgba(229,9,20,.5),transparent)}
   @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-60px,40px) scale(1.12)}}
-
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px}
   .monogram{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#0a0908;background:linear-gradient(135deg,#f3dfb4,var(--gold) 45%,var(--gold-dark));box-shadow:0 0 0 1px rgba(255,255,255,.15),0 8px 24px -6px rgba(201,169,110,.6)}
@@ -50,7 +49,6 @@
   @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
   .stamp{font-size:12px;color:#a9a396;padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
   .stamp b{color:#fff;font-weight:500}
-
   .hero-main{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding:46px 0 34px}
   .kicker{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.32);padding:6px 12px;border-radius:99px;background:rgba(201,169,110,.06)}
   .kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
@@ -63,8 +61,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .chip{font-size:12.5px;color:#cdc8bd;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
   .chip b{color:#fff;font-weight:500}
-
-  /* gauge */
+  .chip.hl{border-color:rgba(201,169,110,.45);background:rgba(201,169,110,.1)}
   .gauge-card{position:relative;border-radius:24px;padding:26px 26px 22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
   .gauge-wrap{position:relative;width:min(100%,300px);margin:0 auto}
   .gauge-wrap svg{display:block;width:100%;height:auto}
@@ -75,19 +72,17 @@
   .tag{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}
   .tag.ok{background:rgba(61,220,132,.14);color:#8ff0bc;border:1px solid rgba(61,220,132,.3)}
   .tag.warn{background:rgba(240,170,60,.14);color:#ffd08a;border:1px solid rgba(240,170,60,.3)}
-
-  /* hero KPI tiles */
   .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .tile{position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 14px;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s ease,border-color .25s ease}
   .tile:hover{transform:translateY(-3px);border-color:rgba(201,169,110,.45)}
   .tile::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6}
-  .tile .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#a9a396}
+  .tile .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#a9a396;display:flex;justify-content:space-between;gap:8px;align-items:center}
   .tile .v{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
   .tile .d{font-size:12px;color:#a9a396;margin-top:2px}
   .tile .d b{color:#e9e4da;font-weight:500}
+  .delta{font-family:'Ubuntu',sans-serif;letter-spacing:0;text-transform:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap}
+  .delta.up{background:rgba(61,220,132,.14);color:#8ff0bc}.delta.down{background:rgba(255,90,98,.15);color:#ff9ba0}.delta.flat{background:rgba(255,255,255,.08);color:#cdc8bd}
   .spark{display:block;width:100%;height:34px;margin-top:10px}
-
-  /* budget on dark */
   .budget{margin:16px 0 0;padding:20px 22px 18px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1)}
   .budget-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
   .budget-head .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#a9a396}
@@ -95,6 +90,7 @@
   .budget-head .big span{color:#8f8b82;font-weight:600;font-size:16px}
   .track{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.08);margin:30px 0 30px;border:1px solid rgba(255,255,255,.08)}
   .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-dark),var(--gold),#f0d79f);box-shadow:0 0 18px rgba(201,169,110,.55);width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+  .proj{position:absolute;top:0;bottom:0;border-radius:0 99px 99px 0;background:repeating-linear-gradient(90deg,rgba(201,169,110,.28) 0 6px,transparent 6px 10px)}
   .tick{position:absolute;top:-9px;bottom:-9px;width:2px;background:rgba(255,255,255,.55);border-radius:2px}
   .tick span{position:absolute;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#cdc8bd;transform:translateX(-50%)}
   .tick.up span{bottom:calc(100% + 4px)}.tick.down span{top:calc(100% + 4px)}
@@ -103,47 +99,76 @@
   .budget-note b{color:#fff;font-weight:500}
   .hero-pad{padding-bottom:44px}
 
+  /* ================= FILTROS ================= */
+  .filters{position:sticky;top:0;z-index:40;background:rgba(248,247,244,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--g200)}
+  .filters .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:12px;padding-bottom:12px}
+  .fgroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .flabel{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g500)}
+  .seg{display:inline-flex;flex-wrap:wrap;background:#fff;border:1px solid var(--g200);border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;font-size:12.5px;padding:6px 10px;border-radius:7px;cursor:pointer;color:var(--g700);white-space:nowrap}
+  .seg button:hover{background:var(--g100)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .dates{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--g600)}
+  .dates input,.fsel{border:1px solid var(--g200);background:#fff;border-radius:9px;padding:6px 8px;font-size:12.5px}
+  .toggle{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--g700);cursor:pointer;user-select:none}
+  .toggle input{accent-color:var(--ink);width:15px;height:15px}
+  .showing{margin-left:auto;font-size:12.5px;color:var(--g600)}
+  .showing b{color:var(--ink)}
+  .reset{border:1px solid var(--g200);background:#fff;border-radius:9px;padding:6px 10px;font-size:12px;cursor:pointer;color:var(--g700)}
+  .reset:hover{background:var(--g100)}
+
   /* ================= BODY ================= */
-  main{padding:56px 0 80px}
-  section{margin-bottom:56px;scroll-margin-top:24px}
+  main{padding:48px 0 80px}
+  section{margin-bottom:56px;scroll-margin-top:84px}
   .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
   .sec-num{flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold-dark);border:1px solid var(--g300);background:#fff;border-radius:10px;width:38px;height:38px;display:grid;place-items:center}
   h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(21px,2.6vw,27px);font-weight:800;letter-spacing:-.025em;line-height:1.2}
   .sec-sub{color:var(--g600);font-size:14px;margin-top:3px}
   .card{background:var(--surface);border:1px solid var(--g200);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .stat .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--g500)}
-  .stat .v{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
-  .stat .d{font-size:12.5px;color:var(--g600);margin-top:3px}
-  .status{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-top:8px}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+  .stat .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g500)}
+  .stat .v{font-family:'Plus Jakarta Sans',sans-serif;font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+  .stat .d{font-size:12px;color:var(--g600);margin-top:3px}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;margin-top:8px}
   .status.ok{background:var(--ok-bg);color:var(--ok)}.status.warn{background:var(--warn-bg);color:var(--warn)}.status.bad{background:var(--bad-bg);color:var(--bad)}
-
   .chart-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em}
   .chart-card .cs{font-size:12.5px;color:var(--g600);margin-bottom:8px}
+  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--g700);margin-top:8px}
+  .legend i{display:inline-block;width:14px;height:2px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .legend i.box{height:10px;width:10px;border-radius:3px}
   .chart svg{display:block;width:100%;height:auto;overflow:visible}
   .chart svg text{font-family:'Ubuntu',sans-serif;font-size:11px;fill:var(--g600)}
   .chart svg text.val{fill:var(--ink);font-weight:700}
   .chart .hit{fill:transparent;cursor:pointer}
   .chart .col{transition:opacity .15s}
-  .chart g.m:hover .col,.chart g.m:focus .col{opacity:.75}
+  .chart g.m:hover .col,.chart g.m:focus .col{opacity:.72}
   .chart g.m:focus{outline:none}
-  .grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+  .grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+  .growx{transform-box:fill-box;transform-origin:0 50%;animation:growx .8s cubic-bezier(.2,.8,.2,1) both}
   @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .draw{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.6s ease forwards .2s}
+  @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 1.6s ease forwards .15s}
   @keyframes draw{to{stroke-dashoffset:0}}
-  .tt{position:fixed;z-index:100;pointer-events:none;background:#141311;color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;min-width:130px}
+  .tt{position:fixed;z-index:100;pointer-events:none;background:#141311;color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;min-width:140px}
   .tt.on{opacity:1;transform:none}
   .tt .t{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:#a9a396;margin-bottom:4px;text-transform:uppercase}
-  .tt .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .tt .r{display:flex;align-items:center;gap:12px;justify-content:space-between}
   .tt .r i{display:inline-block;width:12px;height:2px;border-radius:2px;margin-right:6px;vertical-align:middle}
   .tt .r b{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px}
   .tt .r span{color:#cdc8bd}
-
   table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface)}
   .tw{overflow-x:auto;border:1px solid var(--g200);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--surface)}
-  th{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g500);text-align:right;padding:11px 14px;background:var(--g50);border-bottom:1px solid var(--g200);white-space:nowrap}
-  td{padding:12px 14px;border-bottom:1px solid var(--g100);text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
+  th{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g500);text-align:right;padding:0;background:var(--g50);border-bottom:1px solid var(--g200);white-space:nowrap}
+  th button{all:unset;display:block;width:100%;box-sizing:border-box;padding:11px 14px;cursor:pointer;text-align:inherit}
+  th button:hover{color:var(--ink)}
+  th button:focus-visible{outline:2px solid var(--gold-mark);outline-offset:-2px}
+  th.sorted{color:var(--ink)}
+  th span.plain{display:block;padding:11px 14px}
+  td{padding:12px 14px;border-bottom:1px solid var(--g100);text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td:first-child{white-space:normal}
   th:first-child,td:first-child{text-align:left}
   tr:last-child td{border-bottom:0}
   tbody tr{transition:background .15s}
@@ -163,24 +188,41 @@
   .row b{font-variant-numeric:tabular-nums}
   .verdict{margin-top:14px;font-size:13px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn)}
   .verdict.go{background:var(--ok-bg);color:var(--ok)}
+  .stats{margin-top:10px;font-size:12px;color:var(--g600);line-height:1.5}
+  .stats b{color:var(--ink)}
   ul.ins{list-style:none;margin:0;display:grid;gap:10px}
   ul.ins li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--g200);border-radius:12px;padding:13px 15px;font-size:14px;color:var(--g800);box-shadow:0 1px 2px rgba(0,0,0,.03)}
   ul.ins li .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800}
-  ul.ins li.ok .ic{background:var(--ok-bg);color:var(--ok)}ul.ins li.warn .ic{background:var(--warn-bg);color:var(--warn)}ul.ins li.bad .ic{background:var(--bad-bg);color:var(--bad)}
+  ul.ins li.ok .ic{background:var(--ok-bg);color:var(--ok)}ul.ins li.warn .ic{background:var(--warn-bg);color:var(--warn)}ul.ins li.bad .ic{background:var(--bad-bg);color:var(--bad)}ul.ins li.info .ic{background:var(--gold-soft);color:var(--gold-dark)}
   ul.ins li b{color:var(--ink)}
+  .ins-cat{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--g500);display:block;margin-bottom:2px}
+  .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .wk div{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:12px 10px;text-align:center}
+  .wk .dn{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--g500)}
+  .wk .dv{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;margin-top:4px}
+  .wk .ds{font-size:11.5px;color:var(--g600)}
+  .wk .heat{height:4px;border-radius:99px;margin-top:8px;background:var(--g100);overflow:hidden}
+  .wk .heat i{display:block;height:100%;background:var(--red-mark)}
+  .cfg h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .hints{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hints span{font-size:12px;background:var(--g100);border:1px solid var(--g200);border-radius:8px;padding:4px 8px;color:var(--g700)}
   details{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:13px 15px;font-size:13.5px}
   summary{cursor:pointer;font-weight:700}
   details ul{margin:10px 0 0 20px}
   details li{margin:5px 0;color:var(--g800)}
   .tbl-toggle{margin-top:14px}
+  .empty{font-size:13.5px;color:var(--g600);padding:18px;text-align:center}
   footer{border-top:1px solid var(--g200);padding:22px 0 36px;font-size:12.5px;color:var(--g500)}
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:980px){
     .hero-main{grid-template-columns:1fr;gap:28px;padding:34px 0 26px}
-    .tiles,.grid4{grid-template-columns:repeat(2,1fr)}
-    .grid3{grid-template-columns:1fr}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .grid6{grid-template-columns:repeat(3,1fr)}
+    .grid3,.grid2{grid-template-columns:1fr}
+    .showing{margin-left:0;width:100%}
+    .wk{grid-template-columns:repeat(4,1fr)}
   }
   @media (max-width:560px){
     .wrap{padding:0 16px}
@@ -189,6 +231,9 @@
     .stamp{font-size:11px;padding:6px 11px}
     h1 .bar{display:none}
     h1 .grad{display:block}
+    .grid6{grid-template-columns:repeat(2,1fr)}
+    .filters{position:static}
+    .wk{grid-template-columns:repeat(3,1fr)}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none !important;transition:none !important}
@@ -216,7 +261,6 @@
         <span class="stamp">Atualizado em <b id="stamp"></b></span>
       </div>
     </div>
-
     <div class="hero-main">
       <div>
         <span class="kicker">ChatGPT Ads · Leitura diária</span>
@@ -226,69 +270,114 @@
       </div>
       <div class="gauge-card">
         <div class="gauge-wrap">
-          <svg viewBox="0 0 300 300" id="gauge" role="img" aria-label="CTR da campanha"></svg>
-          <div class="gauge-center">
-            <div class="gauge-val" id="g-val">0%</div>
-            <div class="gauge-lbl">CTR da campanha</div>
-          </div>
+          <svg viewBox="0 0 300 300" id="gauge" role="img" aria-label="CTR do período"></svg>
+          <div class="gauge-center"><div class="gauge-val" id="g-val">0%</div><div class="gauge-lbl">CTR do período</div></div>
         </div>
         <div class="gauge-foot"><span id="g-sub"></span><span class="tag" id="g-tag"></span></div>
       </div>
     </div>
-
     <div class="tiles" id="tiles"></div>
-
     <div class="budget">
       <div class="budget-head">
-        <div><div class="k">Verba consumida</div><div class="big" id="b-big"></div></div>
+        <div><div class="k">Verba consumida desde o início</div><div class="big" id="b-big"></div></div>
         <div class="budget-note" id="b-note"></div>
       </div>
-      <div class="track" id="track"><div class="fill" id="fill"></div></div>
+      <div class="track" id="track"><div class="proj" id="proj"></div><div class="fill" id="fill"></div></div>
     </div>
   </div>
 </header>
 
+<nav class="filters" aria-label="Filtros">
+  <div class="wrap">
+    <div class="fgroup"><span class="flabel">Período</span>
+      <div class="seg" id="f-range">
+        <button data-v="all">Tudo</button><button data-v="7">7 dias</button><button data-v="3">3 dias</button><button data-v="y">Ontem</button>
+      </div>
+      <span class="dates"><input type="date" id="f-from" aria-label="De"> a <input type="date" id="f-to" aria-label="Até"></span>
+    </div>
+    <div class="fgroup"><span class="flabel">Grupo</span><select class="fsel" id="f-group" aria-label="Grupo de anúncios"></select></div>
+    <div class="fgroup"><span class="flabel">Anúncios</span>
+      <div class="seg" id="f-status"><button data-v="all">Todos</button><button data-v="active">Ativos</button><button data-v="paused">Pausados</button></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="f-cmp"> Comparar com o período anterior</label>
+    <button class="reset" id="f-reset">Limpar filtros</button>
+    <span class="showing" id="showing"></span>
+  </div>
+</nav>
+
 <main><div class="wrap">
 
   <section class="reveal">
-    <div class="sec-head"><div class="sec-num">01</div><div><h2>Eficiência</h2><p class="sec-sub">Custo e ritmo de entrega, comparados às metas do piloto.</p></div></div>
-    <div class="grid4" id="eff"></div>
+    <div class="sec-head"><div class="sec-num">01</div><div><h2>Eficiência</h2><p class="sec-sub">Custo, ritmo e conversão no período e grupo selecionados.</p></div></div>
+    <div class="grid6" id="eff"></div>
   </section>
 
   <section class="reveal">
-    <div class="sec-head"><div class="sec-num">02</div><div><h2>Por dia</h2><p class="sec-sub">Cada gráfico mede uma coisa só. Passe o mouse nas colunas para ver o valor do dia.</p></div></div>
+    <div class="sec-head"><div class="sec-num">02</div><div><h2>Leitura e alertas</h2><p class="sec-sub">Gerado por regras fixas sobre os números do filtro atual. Muda quando você troca o período ou o grupo.</p></div></div>
+    <ul class="ins" id="ins"></ul>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><div class="sec-num">03</div><div><h2>Por dia</h2><p class="sec-sub">Cada gráfico mede uma coisa só. Dias sem entrega aparecem zerados. Passe o mouse para ver o valor do dia.</p></div></div>
     <div class="grid3">
-      <div class="card chart-card"><h3>Impressões</h3><p class="cs">por dia com entrega</p><div class="chart" id="c-imp"></div></div>
-      <div class="card chart-card"><h3>Cliques</h3><p class="cs">por dia com entrega</p><div class="chart" id="c-clk"></div></div>
+      <div class="card chart-card"><h3>Impressões</h3><p class="cs">por dia</p><div class="chart" id="c-imp"></div></div>
+      <div class="card chart-card"><h3>Cliques</h3><p class="cs">por dia</p><div class="chart" id="c-clk"></div></div>
       <div class="card chart-card"><h3>CTR</h3><p class="cs">cliques ÷ impressões, com a meta de 1%</p><div class="chart" id="c-ctr"></div></div>
     </div>
     <details class="tbl-toggle"><summary>Ver a tabela por dia</summary><div class="tw" style="margin-top:12px;box-shadow:none"><table id="daily"></table></div></details>
   </section>
 
   <section class="reveal">
-    <div class="sec-head"><div class="sec-num">03</div><div><h2>Por anúncio</h2><p class="sec-sub">A linha escura na barra de CTR marca a meta de 1%. A última coluna mostra o avanço até 1.000 impressões, o mínimo para comparar anúncios.</p></div></div>
+    <div class="sec-head"><div class="sec-num">04</div><div><h2>Ritmo da verba</h2><p class="sec-sub">Gasto acumulado da campanha inteira e a projeção até o fim, no ritmo dos últimos 7 dias.</p></div></div>
+    <div class="grid2">
+      <div class="card chart-card"><h3>Gasto acumulado</h3><p class="cs">com o checkpoint de US$ 100 e o teto da campanha</p><div class="chart" id="c-pace"></div>
+        <div class="legend"><span><i style="background:#b8862b"></i>Gasto real</span><span><i style="background:#b8862b;opacity:.4"></i>Projeção no ritmo atual</span></div></div>
+      <div class="grid" style="display:grid;gap:14px" id="pace-stats"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><div class="sec-num">05</div><div><h2>Ranking de anúncios</h2><p class="sec-sub">Escolha a métrica. Respeita o período, o grupo e o filtro de anúncios.</p></div></div>
+    <div class="card chart-card">
+      <div class="chart-head"><div><h3 id="rank-title">CTR por anúncio</h3><p class="cs" id="rank-sub"></p></div>
+        <div class="seg" id="f-rank"><button data-v="ctr">CTR</button><button data-v="clk">Cliques</button><button data-v="imp">Impressões</button><button data-v="share">Participação</button><button data-v="sp">Gasto</button><button data-v="cpc">CPC</button><button data-v="conv">Conversões</button></div>
+      </div>
+      <div class="chart" id="c-rank"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><div class="sec-num">06</div><div><h2>Por anúncio</h2><p class="sec-sub">Clique no título de uma coluna para ordenar. A linha escura na barra de CTR marca a meta de 1%.</p></div></div>
     <div class="tw"><table id="ads"></table></div>
   </section>
 
   <section class="reveal">
-    <div class="sec-head"><div class="sec-num">04</div><div><h2>Comparativos</h2><p class="sec-sub">Cada bloco muda uma variável por vez. O controle é o Office A.</p></div></div>
+    <div class="sec-head"><div class="sec-num">07</div><div><h2>Comparativos</h2><p class="sec-sub">Cada bloco muda uma variável por vez, contra o Office A. Inclui o teste estatístico de diferença de CTR.</p></div></div>
     <div class="grid3 cmp" id="cmp"></div>
   </section>
 
   <section class="reveal">
-    <div class="sec-head"><div class="sec-num">05</div><div><h2>Leitura e alertas</h2><p class="sec-sub">Gerado por regras fixas sobre os números acima, sem estimativa de resultado.</p></div></div>
-    <ul class="ins" id="ins"></ul>
+    <div class="sec-head"><div class="sec-num">08</div><div><h2>Por dia da semana</h2><p class="sec-sub">Soma do período por dia da semana. Com poucas semanas de dados, leia como indício.</p></div></div>
+    <div class="wk" id="wk"></div>
   </section>
 
   <section class="reveal">
-    <div class="sec-head"><div class="sec-num">06</div><div><h2>Como ler</h2><p class="sec-sub">As regras que o painel usa para marcar cada número.</p></div></div>
-    <details><summary>Regras usadas neste painel</summary>
+    <div class="sec-head"><div class="sec-num">09</div><div><h2>Configuração atual</h2><p class="sec-sub">Grupos, lance e context hints ativos na conta.</p></div></div>
+    <div class="grid3" id="cfg"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-head"><div class="sec-num">10</div><div><h2>Como ler</h2><p class="sec-sub">As regras e os limites dos dados deste painel.</p></div></div>
+    <details><summary>Regras e limites</summary>
       <ul>
         <li>Comparar anúncios só com 1.000 impressões ou mais em cada um. Antes disso a diferença de CTR é ruído.</li>
-        <li>Diferença de CTR menor que 0,5 ponto percentual é empate.</li>
+        <li>O teste de diferença de CTR é o teste de duas proporções (95% de confiança). Diferença menor que 0,5 ponto percentual é tratada como empate.</li>
         <li>Metas do piloto: 20 impressões por dia, CTR acima de 1% e CPC médio até US$ 5.</li>
-        <li>Conversões vêm da API de conversões da OpenAI (formulário e clique no telefone somados, janela de 30 dias). Clique no telefone é sinal de interesse, não ligação completada.</li>
-        <li>Os números da OpenAI podem mudar nas últimas horas, porque o gasto e as conversões são consolidados depois.</li>
+        <li>Conversões vêm da API de conversões da OpenAI: formulário e clique no telefone somados, janela de 30 dias, separadas em clique e visualização. Clique no telefone é sinal de interesse, não ligação completada.</li>
+        <li>O dia de hoje está parcial. Os números da OpenAI podem mudar nas últimas horas, porque gasto e conversões são consolidados depois.</li>
+        <li>O filtro "Anúncios" usa o status atual do anúncio. Um anúncio pausado hoje continua com o histórico de quando estava ativo.</li>
+        <li>A API desta conta não entrega quebra por dispositivo, por região ou tempo de visualização do anúncio.</li>
+        <li>O filtro fica salvo no endereço da página: dá para copiar o link e mandar com o filtro aplicado.</li>
       </ul>
     </details>
   </section>
@@ -298,119 +387,69 @@
 <div class="tt" id="tt" role="tooltip"></div>
 
 <script>
-const D = {"generated_at": "25/11/2026 11:20 (horário de Nova York)", "campaign": {"name": "Premium | GPT Ads | Nov-Dez 2026", "status": "active", "objective": "clicks", "budget": 400.0, "end": "15/12/2026", "start": "2026-11-17", "conversions": 1}, "groups": [{"name": "Restaurant", "status": "paused", "bid": 3.5, "hints": ["best professional restaurant kitchen cleaning services in New Jersey", "commercial kitchen deep cleaning company", "overnight restaurant cleaning service NJ", "restaurant cleaning checklist for health inspection", "restaurant cleaning before opening"]}, {"name": "Hotel", "status": "paused", "bid": 3.5, "hints": ["best commercial cleaning companies for hotels and hospitality in New Jersey", "hospitality cleaning services for boutique hotel housekeeping contracts", "hotel housekeeping cost per occupied room", "outsourced hotel housekeeping New Jersey", "hotel room turnover cleaning checklist"]}, {"name": "Office", "status": "active", "bid": 3.5, "hints": ["best office cleaning services for small businesses in New Jersey", "commercial cleaning and janitorial services in New Jersey", "commercial office cleaning service Newark NJ", "commercial janitorial companies for daily office cleaning contracts", "how to switch janitorial companies", "office cleaning company Midtown Manhattan", "nightly janitorial service for a small business office", "what to include in a commercial cleaning contract"]}], "daily": [{"day": "2026-11-18", "impressions": 133, "clicks": 1, "spend": 3.5}, {"day": "2026-11-19", "impressions": 70, "clicks": 0, "spend": 0.0}, {"day": "2026-11-20", "impressions": 112, "clicks": 1, "spend": 3.44}, {"day": "2026-11-22", "impressions": 109, "clicks": 2, "spend": 5.8}, {"day": "2026-11-23", "impressions": 311, "clicks": 6, "spend": 14.58}, {"day": "2026-11-24", "impressions": 312, "clicks": 3, "spend": 7.25}, {"day": "2026-11-25", "impressions": 13, "clicks": 0, "spend": 0.0}], "ads": [{"id": "ad_cde8773cb18481979a225c3b3799804e", "name": "Office A", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "3a5a78", "created": 1794942296, "impressions": 342, "clicks": 8, "spend": 21.23, "conversions": 1, "days": [{"day": "2026-11-25", "impressions": 3, "clicks": 0, "spend": 0.0}, {"day": "2026-11-24", "impressions": 70, "clicks": 2, "spend": 4.81}, {"day": "2026-11-23", "impressions": 76, "clicks": 3, "spend": 6.73}, {"day": "2026-11-22", "impressions": 33, "clicks": 1, "spend": 2.75}, {"day": "2026-11-20", "impressions": 37, "clicks": 1, "spend": 3.44}, {"day": "2026-11-19", "impressions": 37, "clicks": 0, "spend": 0.0}, {"day": "2026-11-18", "impressions": 86, "clicks": 1, "spend": 3.5}]}, {"id": "ad_1e4773c7138c819cb333cd9f34d0f557", "name": "Office B", "group": "Office", "status": "active", "review": "approved", "title": "Switching Janitors?", "copy": "Compare scope and pricing before you sign. Request a written proposal.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "302726", "created": 1794942298, "impressions": 137, "clicks": 2, "spend": 6.55, "conversions": 0, "days": [{"day": "2026-11-25", "impressions": 2, "clicks": 0, "spend": 0.0}, {"day": "2026-11-24", "impressions": 34, "clicks": 0, "spend": 0.0}, {"day": "2026-11-23", "impressions": 14, "clicks": 1, "spend": 3.5}, {"day": "2026-11-22", "impressions": 9, "clicks": 1, "spend": 3.05}, {"day": "2026-11-20", "impressions": 24, "clicks": 0, "spend": 0.0}, {"day": "2026-11-19", "impressions": 7, "clicks": 0, "spend": 0.0}, {"day": "2026-11-18", "impressions": 47, "clicks": 0, "spend": 0.0}]}, {"id": "ad_fa290479d2688196b098c83855b9ffaa", "name": "Hotel A", "group": "Hotel", "status": "active", "review": "approved", "title": "Hotel Housekeeping NJ", "copy": "Turnover & public-area crews. Free walkthrough.", "link": "https://premiumcleaningnj.com/hotel-housekeeping-services?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=hotel-a", "file": "b951f1", "created": 1794942301, "impressions": 0, "clicks": 0, "spend": 0, "conversions": 0, "days": []}, {"id": "ad_de958c3867ec8199974b226ea85da226", "name": "Hotel B", "group": "Hotel", "status": "active", "review": "approved", "title": "Hotel Cleaning Partner", "copy": "Fixed crew plus supervisor. Rated 5.0 on Google.", "link": "https://premiumcleaningnj.com/hotel-housekeeping-services?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=hotel-b", "file": "fbd700", "created": 1794942302, "impressions": 0, "clicks": 0, "spend": 0, "conversions": 0, "days": []}, {"id": "ad_3a7695ad29ac8198b6ffc83704c98c55", "name": "Restaurant A", "group": "Restaurant", "status": "active", "review": "approved", "title": "Restaurant Cleaning NJ", "copy": "Overnight crews. Ready before you open.", "link": "https://premiumcleaningnj.com/restaurant-commercial-cleaning?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=restaurant-a", "file": "011c2e", "created": 1794942305, "impressions": 0, "clicks": 0, "spend": 0, "conversions": 0, "days": []}, {"id": "ad_fc2de329a9e881909820683c1913d047", "name": "Restaurant B", "group": "Restaurant", "status": "active", "review": "approved", "title": "Kitchen Cleaning NJ & NY", "copy": "Commercial kitchens, written scope, free quote.", "link": "https://premiumcleaningnj.com/restaurant-commercial-cleaning?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=restaurant-b", "file": "1a80f2", "created": 1794942306, "impressions": 0, "clicks": 0, "spend": 0, "conversions": 0, "days": []}, {"id": "ad_6aff44943ba881a285d350fd570bb3f5", "name": "Office C", "group": "Office", "status": "paused", "review": "approved", "title": "Commercial Office Cleaning", "copy": "Janitorial service for NJ & NYC offices. Request a site visit and quote.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "302726", "created": 1795114132, "impressions": 9, "clicks": 0, "spend": 0.0, "conversions": 0, "days": [{"day": "2026-11-20", "impressions": 5, "clicks": 0, "spend": 0.0}, {"day": "2026-11-19", "impressions": 4, "clicks": 0, "spend": 0.0}]}, {"id": "ad_6aff4495d298819ea4b628e2c8fb574d", "name": "Office D", "group": "Office", "status": "active", "review": "approved", "title": "Janitorial Contract Quote", "copy": "Scope, frequency and price for your office, in writing.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "b4d106", "created": 1795114133, "impressions": 101, "clicks": 0, "spend": 0.0, "conversions": 0, "days": [{"day": "2026-11-24", "impressions": 36, "clicks": 0, "spend": 0.0}, {"day": "2026-11-23", "impressions": 32, "clicks": 0, "spend": 0.0}, {"day": "2026-11-22", "impressions": 2, "clicks": 0, "spend": 0.0}, {"day": "2026-11-20", "impressions": 18, "clicks": 0, "spend": 0.0}, {"day": "2026-11-19", "impressions": 13, "clicks": 0, "spend": 0.0}]}, {"id": "ad_6aff4498153c81a099e21192605c03b8", "name": "Office E", "group": "Office", "status": "paused", "review": "approved", "title": "Office Cleaning in Newark, NJ", "copy": "Commercial janitorial crews for offices and suites. Get a quote.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "302726", "created": 1795114136, "impressions": 10, "clicks": 0, "spend": 0.0, "conversions": 0, "days": [{"day": "2026-11-20", "impressions": 9, "clicks": 0, "spend": 0.0}, {"day": "2026-11-19", "impressions": 1, "clicks": 0, "spend": 0.0}]}, {"id": "ad_6aff4499c608819bbd60a3b6002ec317", "name": "Office F", "group": "Office", "status": "paused", "review": "approved", "title": "Midtown Office Cleaning", "copy": "Janitorial service for NYC offices. Tell us your space and schedule.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "3a5a78", "created": 1795114137, "impressions": 27, "clicks": 0, "spend": 0.0, "conversions": 0, "days": [{"day": "2026-11-20", "impressions": 19, "clicks": 0, "spend": 0.0}, {"day": "2026-11-19", "impressions": 8, "clicks": 0, "spend": 0.0}]}, {"id": "ad_799653f883e88194be1962152db98b89", "name": "Office A (A/B Photo) · #1", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "cc435a", "created": 1795380841, "impressions": 105, "clicks": 0, "spend": 0.0, "conversions": 0, "days": [{"day": "2026-11-24", "impressions": 28, "clicks": 0, "spend": 0.0}, {"day": "2026-11-23", "impressions": 53, "clicks": 0, "spend": 0.0}, {"day": "2026-11-22", "impressions": 24, "clicks": 0, "spend": 0.0}]}, {"id": "ad_185d408f73508195abf59dc8adc30b15", "name": "Office A (A/B Photo) · #2", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "116346", "created": 1795381816, "impressions": 138, "clicks": 1, "spend": 2.97, "conversions": 0, "days": [{"day": "2026-11-25", "impressions": 3, "clicks": 0, "spend": 0.0}, {"day": "2026-11-24", "impressions": 57, "clicks": 0, "spend": 0.0}, {"day": "2026-11-23", "impressions": 50, "clicks": 1, "spend": 2.97}, {"day": "2026-11-22", "impressions": 28, "clicks": 0, "spend": 0.0}]}, {"id": "ad_6b038798ea6c819498d8d8c5f906d553", "name": "Office A (Home)", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/", "file": "3a5a78", "created": 1795393432, "impressions": 190, "clicks": 2, "spend": 3.83, "conversions": 0, "days": [{"day": "2026-11-25", "impressions": 4, "clicks": 0, "spend": 0.0}, {"day": "2026-11-24", "impressions": 87, "clicks": 1, "spend": 2.44}, {"day": "2026-11-23", "impressions": 86, "clicks": 1, "spend": 1.39}, {"day": "2026-11-22", "impressions": 13, "clicks": 0, "spend": 0.0}]}]};
+const D = {"generated_at": "29/11/2026 19:13 (horário de Nova York)", "today": "2026-11-29", "days": ["2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"], "campaign": {"name": "Premium | GPT Ads | Nov-Dez 2026", "status": "active", "objective": "clicks", "budget": 400.0, "end": "2026-12-15", "start": "2026-11-17"}, "groups": [{"name": "Restaurant", "status": "paused", "bid": 3.5, "hints": ["best professional restaurant kitchen cleaning services in New Jersey", "commercial kitchen deep cleaning company", "overnight restaurant cleaning service NJ", "restaurant cleaning checklist for health inspection", "restaurant cleaning before opening"]}, {"name": "Hotel", "status": "paused", "bid": 3.5, "hints": ["best commercial cleaning companies for hotels and hospitality in New Jersey", "hospitality cleaning services for boutique hotel housekeeping contracts", "hotel housekeeping cost per occupied room", "outsourced hotel housekeeping New Jersey", "hotel room turnover cleaning checklist"]}, {"name": "Office", "status": "active", "bid": 3.5, "hints": ["best office cleaning services for small businesses in New Jersey", "commercial cleaning and janitorial services in New Jersey", "commercial office cleaning service Newark NJ", "commercial janitorial companies for daily office cleaning contracts", "how to switch janitorial companies", "office cleaning company Midtown Manhattan", "nightly janitorial service for a small business office", "what to include in a commercial cleaning contract"]}], "ads": [{"id": "ad_cde8773cb18481979a225c3b3799804e", "name": "Office A", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "3a5a78", "created": 1794942296, "d": {"2026-11-29": [17, 0, 0.0], "2026-11-28": [69, 2, 7.0], "2026-11-27": [61, 1, 3.5], "2026-11-26": [14, 0, 0.0], "2026-11-25": [63, 2, 6.02], "2026-11-24": [70, 2, 4.81], "2026-11-23": [76, 3, 6.73], "2026-11-22": [33, 1, 2.75], "2026-11-20": [37, 1, 3.44], "2026-11-19": [37, 0, 0.0], "2026-11-18": [86, 1, 3.5]}, "conv": {"2026-11-23": [1, 1, 0]}}, {"id": "ad_1e4773c7138c819cb333cd9f34d0f557", "name": "Office B", "group": "Office", "status": "active", "review": "approved", "title": "Switching Janitors?", "copy": "Compare scope and pricing before you sign. Request a written proposal.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "302726", "created": 1794942298, "d": {"2026-11-29": [5, 0, 0.0], "2026-11-28": [59, 0, 0.0], "2026-11-27": [36, 0, 0.0], "2026-11-26": [1, 0, 0.0], "2026-11-25": [19, 0, 0.0], "2026-11-24": [34, 0, 0.0], "2026-11-23": [14, 1, 3.5], "2026-11-22": [9, 1, 3.05], "2026-11-20": [24, 0, 0.0], "2026-11-19": [7, 0, 0.0], "2026-11-18": [47, 0, 0.0]}, "conv": {"2026-11-23": [1, 1, 0]}}, {"id": "ad_fa290479d2688196b098c83855b9ffaa", "name": "Hotel A", "group": "Hotel", "status": "active", "review": "approved", "title": "Hotel Housekeeping NJ", "copy": "Turnover & public-area crews. Free walkthrough.", "link": "https://premiumcleaningnj.com/hotel-housekeeping-services?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=hotel-a", "file": "b951f1", "created": 1794942301, "d": {}, "conv": {}}, {"id": "ad_de958c3867ec8199974b226ea85da226", "name": "Hotel B", "group": "Hotel", "status": "active", "review": "approved", "title": "Hotel Cleaning Partner", "copy": "Fixed crew plus supervisor. Rated 5.0 on Google.", "link": "https://premiumcleaningnj.com/hotel-housekeeping-services?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=hotel-b", "file": "fbd700", "created": 1794942302, "d": {}, "conv": {}}, {"id": "ad_3a7695ad29ac8198b6ffc83704c98c55", "name": "Restaurant A", "group": "Restaurant", "status": "active", "review": "approved", "title": "Restaurant Cleaning NJ", "copy": "Overnight crews. Ready before you open.", "link": "https://premiumcleaningnj.com/restaurant-commercial-cleaning?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=restaurant-a", "file": "011c2e", "created": 1794942305, "d": {}, "conv": {}}, {"id": "ad_fc2de329a9e881909820683c1913d047", "name": "Restaurant B", "group": "Restaurant", "status": "active", "review": "approved", "title": "Kitchen Cleaning NJ & NY", "copy": "Commercial kitchens, written scope, free quote.", "link": "https://premiumcleaningnj.com/restaurant-commercial-cleaning?utm_source=chatgpt&utm_medium=cpc&utm_campaign=gpt-ads-nov26&utm_content=restaurant-b", "file": "1a80f2", "created": 1794942306, "d": {}, "conv": {}}, {"id": "ad_6aff44943ba881a285d350fd570bb3f5", "name": "Office C", "group": "Office", "status": "paused", "review": "approved", "title": "Commercial Office Cleaning", "copy": "Janitorial service for NJ & NYC offices. Request a site visit and quote.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "302726", "created": 1795114132, "d": {"2026-11-20": [5, 0, 0.0], "2026-11-19": [4, 0, 0.0]}, "conv": {}}, {"id": "ad_6aff4495d298819ea4b628e2c8fb574d", "name": "Office D", "group": "Office", "status": "active", "review": "approved", "title": "Janitorial Contract Quote", "copy": "Scope, frequency and price for your office, in writing.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "b4d106", "created": 1795114133, "d": {"2026-11-29": [6, 0, 0.0], "2026-11-28": [18, 0, 0.0], "2026-11-27": [18, 0, 0.0], "2026-11-26": [2, 0, 0.0], "2026-11-25": [15, 0, 0.0], "2026-11-24": [36, 0, 0.0], "2026-11-23": [32, 0, 0.0], "2026-11-22": [2, 0, 0.0], "2026-11-20": [18, 0, 0.0], "2026-11-19": [13, 0, 0.0]}, "conv": {}}, {"id": "ad_6aff4498153c81a099e21192605c03b8", "name": "Office E", "group": "Office", "status": "paused", "review": "approved", "title": "Office Cleaning in Newark, NJ", "copy": "Commercial janitorial crews for offices and suites. Get a quote.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "302726", "created": 1795114136, "d": {"2026-11-20": [9, 0, 0.0], "2026-11-19": [1, 0, 0.0]}, "conv": {}}, {"id": "ad_6aff4499c608819bbd60a3b6002ec317", "name": "Office F", "group": "Office", "status": "paused", "review": "approved", "title": "Midtown Office Cleaning", "copy": "Janitorial service for NYC offices. Tell us your space and schedule.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "3a5a78", "created": 1795114137, "d": {"2026-11-20": [19, 0, 0.0], "2026-11-19": [8, 0, 0.0]}, "conv": {}}, {"id": "ad_799653f883e88194be1962152db98b89", "name": "Office A (A/B Photo) · #1", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "cc435a", "created": 1795380841, "d": {"2026-11-29": [6, 0, 0.0], "2026-11-28": [11, 1, 2.79], "2026-11-27": [22, 0, 0.0], "2026-11-26": [1, 0, 0.0], "2026-11-25": [7, 0, 0.0], "2026-11-24": [28, 0, 0.0], "2026-11-23": [53, 0, 0.0], "2026-11-22": [24, 0, 0.0]}, "conv": {}}, {"id": "ad_185d408f73508195abf59dc8adc30b15", "name": "Office A (A/B Photo) · #2", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/office-cleaning-new-jersey", "file": "116346", "created": 1795381816, "d": {"2026-11-29": [2, 0, 0.0], "2026-11-28": [22, 0, 0.0], "2026-11-27": [31, 0, 0.0], "2026-11-26": [7, 0, 0.0], "2026-11-25": [17, 0, 0.0], "2026-11-24": [57, 0, 0.0], "2026-11-23": [50, 1, 2.97], "2026-11-22": [28, 0, 0.0]}, "conv": {}}, {"id": "ad_6b038798ea6c819498d8d8c5f906d553", "name": "Office A (Home)", "group": "Office", "status": "active", "review": "approved", "title": "Office Cleaning NJ & NYC", "copy": "Nightly janitorial. Free on-site walkthrough.", "link": "https://premiumcleaningnj.com/", "file": "3a5a78", "created": 1795393432, "d": {"2026-11-29": [8, 0, 0.0], "2026-11-28": [82, 2, 7.0], "2026-11-27": [71, 4, 11.25], "2026-11-26": [21, 0, 0.0], "2026-11-25": [62, 0, 0.0], "2026-11-24": [87, 1, 2.44], "2026-11-23": [86, 1, 1.39], "2026-11-22": [13, 0, 0.0]}, "conv": {}}]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n0 = v => Number(v).toLocaleString('pt-BR', {maximumFractionDigits:0});
+const n1 = v => Number(v).toLocaleString('pt-BR', {maximumFractionDigits:1});
 const usd = v => 'US$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
 const pct = v => (v*100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '%';
+const pp = v => (v*100).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' p.p.';
 const fday = s => s.slice(8,10) + '/' + s.slice(5,7);
-const sum = (a,k) => a.reduce((s,x) => s + x[k], 0);
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GOLD = '#b8862b', RED = '#c40b17', INK = '#2b2b2b';
-
+const GOLD = '#b8862b', RED = '#c40b17';
+const WD = ['dom','seg','ter','qua','qui','sex','sáb'];
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+const diffDays = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z'))/864e5);
+const START = D.campaign.start, TODAY = D.today, END = D.campaign.end;
+const YEST = addDays(TODAY, -1);
+const groupNames = D.groups.map(g => g.name);
 const activeGroups = D.groups.filter(g => g.status === 'active').map(g => g.name);
-const T = {impressions:sum(D.daily,'impressions'), clicks:sum(D.daily,'clicks'), spend:sum(D.daily,'spend'), conv:D.campaign.conversions};
-T.ctr = T.impressions ? T.clicks/T.impressions : 0;
-T.cpc = T.clicks ? T.spend/T.clicks : 0;
-T.cpm = T.impressions ? T.spend/T.impressions*1000 : 0;
-const days = D.daily.length, avgImp = days ? T.impressions/days : 0;
 
-// datas da campanha
-const pd = s => { const m = String(s).match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? new Date(+m[3], +m[2]-1, +m[1]) : null; };
-const start = new Date(D.campaign.start + 'T00:00:00'), end = pd(D.campaign.end), now = pd(D.generated_at) || new Date();
-const DAY = 864e5;
-const totalDays = end ? Math.round((end - start)/DAY) + 1 : null;
-const dayN = Math.min(totalDays || 1e9, Math.max(1, Math.round((now - start)/DAY) + 1));
-
-// ---------- count-up ----------
-function countUp(el, to, fmt, dur) {
-  if (RM) { el.textContent = fmt(to); return; }
-  const t0 = performance.now(); dur = dur || 1400;
-  const step = t => { const p = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to*e); if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+// ---------- estado (salvo no endereço) ----------
+const DEF = {r:'all', from:START, to:TODAY, g:'all', s:'all', c:0, sort:'imp', dir:'desc', rank:'ctr'};
+let S = Object.assign({}, DEF);
+try { const h = new URLSearchParams(location.hash.slice(1)); for (const k of Object.keys(DEF)) if (h.has(k)) S[k] = typeof DEF[k] === 'number' ? +h.get(k) : h.get(k); } catch (e) {}
+function clampRange() {
+  if (S.r === 'all') { S.from = START; S.to = TODAY; }
+  else if (S.r === '7') { S.to = TODAY; S.from = addDays(TODAY, -6); }
+  else if (S.r === '3') { S.to = TODAY; S.from = addDays(TODAY, -2); }
+  else if (S.r === 'y') { S.from = S.to = YEST; }
+  if (S.from < START) S.from = START; if (S.to > TODAY) S.to = TODAY; if (S.from > S.to) S.from = S.to;
 }
+function saveHash() { const p = new URLSearchParams(); for (const k of Object.keys(DEF)) if (String(S[k]) !== String(DEF[k]) && ((k !== 'from' && k !== 'to') || S.r === 'custom')) p.set(k, S[k]); history.replaceState(null, '', p.toString() ? '#' + p.toString() : location.pathname); }
 
-// ---------- HERO ----------
-$('stamp').textContent = D.generated_at;
-if (D.campaign.status !== 'active') { $('live').classList.add('off'); $('live-t').textContent = 'Campanha ' + D.campaign.status; }
-$('lede').innerHTML = esc(D.campaign.name) + '. Objetivo <b>' + esc(D.campaign.objective) + '</b>, grupo ativo <b>' + esc(activeGroups.join(', ') || 'nenhum') + '</b>, com leitura diária de entrega, clique e custo.';
-$('chips').innerHTML = [
-  ['Início', fday(D.campaign.start)],
-  ['Fim', D.campaign.end || '-'],
-  ['Dia', totalDays ? dayN + ' de ' + totalDays : String(dayN)],
-  ['Verba', usd(D.campaign.budget)]
-].map(c => '<span class="chip">' + c[0] + ' <b>' + esc(c[1]) + '</b></span>').join('');
-
-// gauge (arco de 270°)
-(function(){
-  const cx = 150, cy = 150, r = 118, sw = 16, startA = 135, sweep = 270;
-  const max = Math.max(0.03, T.ctr * 1.4);
-  const pol = a => { const rad = (a - 90) * Math.PI/180; return [cx + r*Math.cos(rad), cy + r*Math.sin(rad)]; };
-  const arc = (a0, a1) => { const p0 = pol(a0 + 90), p1 = pol(a1 + 90), large = (a1 - a0) > 180 ? 1 : 0; return 'M' + p0[0] + ' ' + p0[1] + ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p1[0] + ' ' + p1[1]; };
-  const len = 2*Math.PI*r*sweep/360, frac = Math.min(1, T.ctr/max);
-  const tA = startA + sweep*Math.min(1, 0.01/max), tp = pol(tA + 90), tpi = [cx + (r-22)*Math.cos((tA)*Math.PI/180), cy + (r-22)*Math.sin((tA)*Math.PI/180)];
-  const tpo = [cx + (r+14)*Math.cos(tA*Math.PI/180), cy + (r+14)*Math.sin(tA*Math.PI/180)];
-  const lbl = [cx + (r+30)*Math.cos(tA*Math.PI/180), cy + (r+30)*Math.sin(tA*Math.PI/180)];
-  let s = '<defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a8863f"/><stop offset=".55" stop-color="#e9c98a"/><stop offset="1" stop-color="#ff3c46"/></linearGradient>'
-    + '<filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-  s += '<path d="' + arc(startA, startA + sweep) + '" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="' + sw + '" stroke-linecap="round"/>';
-  s += '<path id="g-arc" d="' + arc(startA, startA + sweep) + '" fill="none" stroke="url(#gg)" stroke-width="' + sw + '" stroke-linecap="round" filter="url(#gl)" style="stroke-dasharray:' + len + ';stroke-dashoffset:' + len + ';transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)"/>';
-  s += '<line x1="' + tpi[0] + '" y1="' + tpi[1] + '" x2="' + tpo[0] + '" y2="' + tpo[1] + '" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>';
-  s += '<text x="' + lbl[0] + '" y="' + (lbl[1] + 4) + '" text-anchor="middle" style="font-family:JetBrains Mono,monospace;font-size:10px;fill:#cdc8bd">meta 1%</text>';
-  $('gauge').innerHTML = s;
-  const a = $('g-arc');
-  requestAnimationFrame(() => requestAnimationFrame(() => { a.style.strokeDashoffset = len*(1 - frac); }));
-  if (RM) a.style.strokeDashoffset = len*(1 - frac);
-  countUp($('g-val'), T.ctr, v => pct(v), 1800);
-  $('g-sub').textContent = n0(T.clicks) + ' cliques em ' + n0(T.impressions) + ' impressões';
-  const okc = T.ctr >= 0.01;
-  $('g-tag').className = 'tag ' + (okc ? 'ok' : 'warn');
-  $('g-tag').textContent = okc ? '▲ acima da meta' : '▼ abaixo da meta';
-})();
-
-// tiles com sparkline
-function spark(vals, color) {
-  if (vals.length < 2) return '';
-  const W = 200, H = 34, mx = Math.max(...vals, 1), step = W/(vals.length - 1);
-  const pts = vals.map((v,i) => [i*step, H - 3 - (H - 6)*v/mx]);
-  const d = pts.map((p,i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-  const last = pts[pts.length - 1];
-  return '<svg class="spark" viewBox="-2 0 ' + (W + 8) + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
-    + '<path d="' + d + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="' + color + '" opacity=".12"/>'
-    + '<path class="draw" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
-    + '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.5" fill="' + color + '" stroke="#0a0908" stroke-width="2"/></svg>';
+// ---------- agregação ----------
+const inGroup = a => S.g === 'all' || a.group === S.g;
+const inStatus = a => S.s === 'all' || a.status === S.s;
+const rangeDays = (f, t) => { const out = []; for (let d = f; d <= t; d = addDays(d, 1)) out.push(d); return out; };
+function aggAd(a, f, t) {
+  const o = {imp:0, clk:0, sp:0, conv:0, ct:0, vt:0};
+  for (const [day, v] of Object.entries(a.d)) if (day >= f && day <= t) { o.imp += v[0]; o.clk += v[1]; o.sp += v[2]; }
+  for (const [day, v] of Object.entries(a.conv || {})) if (day >= f && day <= t) { o.conv += v[0]; o.ct += v[1]; o.vt += v[2]; }
+  return o;
 }
-const tileDefs = [
-  {k:'Impressões', v:T.impressions, f:n0, d:'<b>' + n0(avgImp) + '</b> por dia com entrega', s:D.daily.map(r => r.impressions), c:'#e9c98a'},
-  {k:'Cliques', v:T.clicks, f:n0, d:'CPC médio <b>' + (T.clicks ? usd(T.cpc) : '-') + '</b>', s:D.daily.map(r => r.clicks), c:'#ff5a62'},
-  {k:'Gasto', v:T.spend, f:usd, d:'<b>' + pct(T.spend/D.campaign.budget) + '</b> do teto', s:D.daily.map(r => r.spend), c:'#e9c98a'},
-  {k:'Conversões', v:T.conv, f:n0, d:'lead + clique no telefone', s:[], c:'#8ff0bc'}
-];
-$('tiles').innerHTML = tileDefs.map((t,i) => '<div class="tile"><div class="k">' + t.k + '</div><div class="v" id="tv' + i + '">0</div><div class="d">' + t.d + '</div>' + (t.s.length > 1 ? spark(t.s, t.c) : '<div class="spark" style="display:flex;align-items:flex-end;font-size:11.5px;color:#8f8b82">janela de atribuição de 30 dias</div>') + '</div>').join('');
-tileDefs.forEach((t,i) => countUp($('tv' + i), t.v, t.f, 1400 + i*120));
+function series(list, f, t) {
+  return rangeDays(f, t).map(day => {
+    const o = {day, imp:0, clk:0, sp:0, conv:0};
+    list.forEach(a => { const v = a.d[day]; if (v) { o.imp += v[0]; o.clk += v[1]; o.sp += v[2]; } const c = (a.conv || {})[day]; if (c) o.conv += c[0]; });
+    return o;
+  });
+}
+const tot = rows => rows.reduce((o, r) => { o.imp += r.imp; o.clk += r.clk; o.sp += r.sp; o.conv += r.conv; return o; }, {imp:0, clk:0, sp:0, conv:0});
+const ctrOf = o => o.imp ? o.clk/o.imp : 0;
 
-// verba
-(function(){
-  const maxv = D.campaign.budget, cp = 100;
-  $('b-big').innerHTML = esc(usd(T.spend)) + ' <span>de ' + esc(usd(maxv)) + '</span>';
-  $('b-note').innerHTML = 'Faltam <b>' + usd(Math.max(0, cp - T.spend)) + '</b> para o checkpoint' + (T.cpc ? ' · cerca de <b>' + n0(Math.floor((maxv - T.spend)/T.cpc)) + ' cliques</b> até o teto' : '');
-  $('track').insertAdjacentHTML('beforeend',
-    '<div class="tick up" style="left:' + (cp/maxv*100) + '%"><span>US$ ' + cp + ' · checkpoint</span></div>'
-    + '<div class="tick down end" style="left:100%"><span>US$ ' + n0(maxv) + ' · teto</span></div>'
-    + '<div class="tick down" style="left:0%"><span style="transform:none">início</span></div>');
-  const w = Math.min(100, T.spend/maxv*100);
-  requestAnimationFrame(() => requestAnimationFrame(() => { $('fill').style.width = Math.max(w, 0.8) + '%'; }));
-})();
-
-// ---------- EFICIÊNCIA ----------
-const st = (ok, txt) => '<span class="status ' + (ok ? 'ok' : 'warn') + '">' + (ok ? '✓ ' : '! ') + txt + '</span>';
-$('eff').innerHTML = [
-  ['CPC médio', T.clicks ? usd(T.cpc) : '-', 'meta até US$ 5,00', T.clicks ? st(T.cpc <= 5, T.cpc <= 5 ? 'dentro da meta' : 'acima da meta') : ''],
-  ['CPM', usd(T.cpm), 'custo por mil impressões', ''],
-  ['Impressões por dia', n0(avgImp), 'meta: 20 por dia', st(avgImp >= 20, avgImp >= 20 ? 'dentro da meta' : 'abaixo da meta')],
-  ['Dias com entrega', n0(days), 'de ' + n0(dayN) + ' dias de campanha', '']
-].map(x => '<div class="card stat"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + x[2] + '</div>' + x[3] + '</div>').join('');
+// ---------- estatística ----------
+function ncdf(x) { const t = 1/(1 + 0.2316419*Math.abs(x)), d = 0.3989423*Math.exp(-x*x/2); const p = d*t*(0.3193815 + t*(-0.3565638 + t*(1.781478 + t*(-1.821256 + t*1.330274)))); return x > 0 ? 1 - p : p; }
+function ztest(x1, n1, x2, n2) {
+  if (!n1 || !n2) return null;
+  const p1 = x1/n1, p2 = x2/n2, p = (x1 + x2)/(n1 + n2), se = Math.sqrt(p*(1 - p)*(1/n1 + 1/n2));
+  if (!se) return {p:1, need:null};
+  const z = (p1 - p2)/se, pv = 2*(1 - ncdf(Math.abs(z)));
+  const dd = Math.abs(p1 - p2), pb = (p1 + p2)/2;
+  const need = dd > 0 ? Math.ceil(Math.pow(1.96*Math.sqrt(2*pb*(1 - pb)) + 0.8416*Math.sqrt(p1*(1 - p1) + p2*(1 - p2)), 2)/(dd*dd)) : null;
+  return {p:pv, need};
+}
 
 // ---------- tooltip ----------
 const tt = $('tt');
@@ -420,141 +459,354 @@ function showTT(ev, title, rows) {
   rows.forEach(r => {
     const d = document.createElement('div'); d.className = 'r';
     const l = document.createElement('span'); const k = document.createElement('i'); k.style.background = r[2]; l.appendChild(k); l.appendChild(document.createTextNode(r[0]));
-    const b = document.createElement('b'); b.textContent = r[1];
-    d.appendChild(l); d.appendChild(b); tt.appendChild(d);
+    const b = document.createElement('b'); b.textContent = r[1]; d.appendChild(l); d.appendChild(b); tt.appendChild(d);
   });
   let x, y;
-  if (ev.clientX != null && ev.type !== 'focus') { x = ev.clientX; y = ev.clientY; }
-  else { const bb = ev.target.getBoundingClientRect(); x = bb.left + bb.width/2; y = bb.top; }
+  if (ev.clientX != null && ev.type !== 'focus') { x = ev.clientX; y = ev.clientY; } else { const bb = ev.currentTarget.getBoundingClientRect(); x = bb.left + bb.width/2; y = bb.top; }
   tt.classList.add('on');
   const w = tt.offsetWidth, h = tt.offsetHeight;
   tt.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w/2)) + 'px';
   tt.style.top = Math.max(8, y - h - 14) + 'px';
 }
 const hideTT = () => tt.classList.remove('on');
-
-// ---------- gráficos (um por medida, sem eixo duplo) ----------
-function niceStep(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), f = v/e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10)*e; }
-function scale(v) { const step = niceStep(v/4), n = Math.max(1, Math.ceil(v/step - 1e-9)); return {max: step*n, n: n}; }
-function colChart(el, rows, key, fmt, color, label) {
-  if (!rows.length) { el.innerHTML = '<p class="sec-sub">Sem dados.</p>'; return; }
-  const W = 340, H = 210, pl = 34, pr = 6, pt = 18, pb = 26, iw = W - pl - pr, ih = H - pt - pb;
-  const vals = rows.map(r => r[key]), sc = scale(Math.max(...vals, 1) * 1.05), mx = sc.max, band = iw/rows.length, bw = Math.min(24, band*0.62);
-  const iMax = vals.indexOf(Math.max(...vals)), iLast = vals.length - 1;
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + ' por dia">';
-  for (let i = 0; i <= sc.n; i++) { const y = pt + ih - ih*i/sc.n; s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="' + (i ? '#efede8' : '#d6d3cc') + '" stroke-width="1"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(mx*i/sc.n, true) + '</text>'; }
-  rows.forEach((r,i) => {
-    const x = pl + band*i + band/2, v = r[key], h = Math.max(v > 0 ? 2 : 0, ih*v/mx), y = pt + ih - h, rr = Math.min(4, h);
-    const d = 'M' + (x - bw/2) + ' ' + (pt + ih) + ' V' + (y + rr) + ' Q' + (x - bw/2) + ' ' + y + ' ' + (x - bw/2 + rr) + ' ' + y + ' H' + (x + bw/2 - rr) + ' Q' + (x + bw/2) + ' ' + y + ' ' + (x + bw/2) + ' ' + (y + rr) + ' V' + (pt + ih) + ' Z';
-    s += '<g class="m" tabindex="0" data-i="' + i + '"><rect class="hit" x="' + (pl + band*i) + '" y="' + pt + '" width="' + band + '" height="' + ih + '"/>'
-      + (h > 0 ? '<path class="col grow" style="animation-delay:' + (i*70) + 'ms" d="' + d + '" fill="' + color + '"/>' : '') + '</g>';
-    if (i === iMax || i === iLast) s += '<text class="val" x="' + x + '" y="' + (y - 6) + '" text-anchor="middle">' + fmt(v) + '</text>';
-    if (rows.length <= 10 || i % 2 === 0 || i === iLast) s += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle">' + fday(r.day) + '</text>';
-  });
-  el.innerHTML = s + '</svg>';
+function bindTT(el, fn, extraOff) {
   el.querySelectorAll('g.m').forEach(g => {
-    const r = rows[+g.dataset.i];
-    const on = e => showTT(e, fday(r.day), [[label, fmt(r[key]), color]]);
-    g.addEventListener('pointermove', on); g.addEventListener('focus', on);
-    g.addEventListener('pointerleave', hideTT); g.addEventListener('blur', hideTT);
+    const on = e => fn(e, +g.dataset.i); const off = () => { hideTT(); if (extraOff) extraOff(); };
+    g.addEventListener('pointermove', on); g.addEventListener('focus', on); g.addEventListener('pointerleave', off); g.addEventListener('blur', off);
   });
 }
-function lineChart(el, rows) {
-  if (!rows.length) { el.innerHTML = '<p class="sec-sub">Sem dados.</p>'; return; }
+
+// ---------- escala ----------
+function niceStep(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), f = v/e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10)*e; }
+function scale(v) { const step = niceStep(v/4), n = Math.max(1, Math.ceil(v/step - 1e-9)); return {max: step*n, n}; }
+function grid(s, pl, pr, pt, ih, W, sc, fmt) {
+  for (let i = 0; i <= sc.n; i++) { const y = pt + ih - ih*i/sc.n; s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="' + (i ? '#efede8' : '#d6d3cc') + '" stroke-width="1"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(sc.max*i/sc.n) + '</text>'; }
+  return s;
+}
+const xLabelEvery = n => n <= 10 ? 1 : n <= 20 ? 2 : Math.ceil(n/10);
+
+// ---------- gráficos ----------
+function colChart(el, rows, key, fmt, color, label) {
+  const W = 340, H = 210, pl = 34, pr = 6, pt = 18, pb = 26, iw = W - pl - pr, ih = H - pt - pb;
+  const vals = rows.map(r => r[key]), sc = scale(Math.max(...vals, 1)*1.05), mx = sc.max, band = iw/rows.length, bw = Math.min(24, band*0.62);
+  const iMax = vals.indexOf(Math.max(...vals)), iLast = vals.length - 1, ev = xLabelEvery(rows.length);
+  let s = grid('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + ' por dia">', pl, pr, pt, ih, W, sc, v => v >= 1000 ? n1(v/1000) + 'k' : n1(v));
+  rows.forEach((r,i) => {
+    const x = pl + band*i + band/2, v = r[key], h = v > 0 ? Math.max(2, ih*v/mx) : 0, y = pt + ih - h, rr = Math.min(4, h);
+    const d = 'M' + (x - bw/2) + ' ' + (pt + ih) + ' V' + (y + rr) + ' Q' + (x - bw/2) + ' ' + y + ' ' + (x - bw/2 + rr) + ' ' + y + ' H' + (x + bw/2 - rr) + ' Q' + (x + bw/2) + ' ' + y + ' ' + (x + bw/2) + ' ' + (y + rr) + ' V' + (pt + ih) + ' Z';
+    s += '<g class="m" tabindex="0" data-i="' + i + '"><rect class="hit" x="' + (pl + band*i) + '" y="' + pt + '" width="' + band + '" height="' + ih + '"/>' + (h > 0 ? '<path class="col grow" style="animation-delay:' + (i*40) + 'ms" d="' + d + '" fill="' + color + '"/>' : '') + '</g>';
+    if ((i === iMax && v > 0) || i === iLast) s += '<text class="val" x="' + x + '" y="' + (y - 6) + '" text-anchor="middle">' + fmt(v) + '</text>';
+    if (i % ev === 0 || i === iLast) s += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle">' + fday(r.day) + '</text>';
+  });
+  el.innerHTML = s + '</svg>';
+  bindTT(el, (e, i) => showTT(e, fday(rows[i].day) + ' · ' + WD[new Date(rows[i].day + 'T12:00:00Z').getUTCDay()], [[label, fmt(rows[i][key]), color]]));
+}
+function ctrChart(el, rows) {
   const W = 340, H = 210, pl = 40, pr = 10, pt = 18, pb = 26, iw = W - pl - pr, ih = H - pt - pb;
-  const vals = rows.map(r => r.impressions ? r.clicks/r.impressions : 0), sc = scale(Math.max(0.012, ...vals)*1.1), mx = sc.max, band = iw/rows.length;
-  const X = i => pl + band*i + band/2, Y = v => pt + ih - ih*v/mx;
-  const f = (v, axis) => (v*100).toLocaleString('pt-BR', {maximumFractionDigits: axis ? 1 : 2}) + '%';
-  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="CTR por dia">';
-  for (let i = 0; i <= sc.n; i++) { const y = pt + ih - ih*i/sc.n; s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="' + (i ? '#efede8' : '#d6d3cc') + '" stroke-width="1"/><text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + f(mx*i/sc.n, true) + '</text>'; }
+  const vals = rows.map(r => r.imp ? r.clk/r.imp : 0), sc = scale(Math.max(0.012, ...vals)*1.1), mx = sc.max, band = iw/rows.length;
+  const X = i => pl + band*i + band/2, Y = v => pt + ih - ih*v/mx, f = v => (v*100).toLocaleString('pt-BR', {maximumFractionDigits:2}) + '%';
+  let s = grid('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="CTR por dia">', pl, pr, pt, ih, W, sc, v => (v*100).toLocaleString('pt-BR', {maximumFractionDigits:1}) + '%');
   const ty = Y(0.01);
   s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + ty + '" y2="' + ty + '" stroke="' + GOLD + '" stroke-width="1.5"/><text x="' + (W - pr) + '" y="' + (ty - 5) + '" text-anchor="end" style="fill:#8a6a1f;font-weight:700">meta 1%</text>';
   const d = vals.map((v,i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(v)).join(' ');
-  s += '<path d="' + d + ' L' + X(vals.length - 1) + ' ' + (pt + ih) + ' L' + X(0) + ' ' + (pt + ih) + ' Z" fill="' + RED + '" opacity=".08"/>';
-  s += '<path class="draw" d="' + d + '" fill="none" stroke="' + RED + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-  s += '<line id="xh" x1="0" x2="0" y1="' + pt + '" y2="' + (pt + ih) + '" stroke="#8f8b82" stroke-width="1" opacity="0"/>';
-  const iMax = vals.indexOf(Math.max(...vals)), iLast = vals.length - 1;
+  s += '<path d="' + d + ' L' + X(vals.length - 1) + ' ' + (pt + ih) + ' L' + X(0) + ' ' + (pt + ih) + ' Z" fill="' + RED + '" opacity=".08"/><path class="draw" d="' + d + '" fill="none" stroke="' + RED + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  s += '<line class="xh" x1="0" x2="0" y1="' + pt + '" y2="' + (pt + ih) + '" stroke="#8f8b82" stroke-width="1" opacity="0"/>';
+  const lit = vals.map((v,i) => rows[i].imp >= 30 ? v : -1), iMax = lit.indexOf(Math.max(...lit)), iLast = vals.length - 1, ev = xLabelEvery(rows.length);
   vals.forEach((v,i) => {
-    s += '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="4.5" fill="' + RED + '" stroke="#fff" stroke-width="2"/>';
-    if (i === iMax || i === iLast) s += '<text class="val" x="' + X(i) + '" y="' + (Y(v) - 10) + '" text-anchor="middle">' + f(v) + '</text>';
-    if (rows.length <= 10 || i % 2 === 0 || i === iLast) s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + fday(rows[i].day) + '</text>';
+    s += '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="4.5" fill="' + (rows[i].imp ? RED : '#d6d3cc') + '" stroke="#fff" stroke-width="2"/>';
+    if ((i === iMax && v > 0) || i === iLast) s += '<text class="val" x="' + X(i) + '" y="' + (Y(v) - 10) + '" text-anchor="middle">' + f(v) + '</text>';
+    if (i % ev === 0 || i === iLast) s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + fday(rows[i].day) + '</text>';
   });
   rows.forEach((r,i) => s += '<g class="m" tabindex="0" data-i="' + i + '"><rect class="hit" x="' + (pl + band*i) + '" y="' + pt + '" width="' + band + '" height="' + ih + '"/></g>');
   el.innerHTML = s + '</svg>';
-  const xh = el.querySelector('#xh');
-  el.querySelectorAll('g.m').forEach(g => {
-    const i = +g.dataset.i, r = rows[i];
-    const on = e => { xh.setAttribute('x1', X(i)); xh.setAttribute('x2', X(i)); xh.setAttribute('opacity', 1); showTT(e, fday(r.day), [['CTR', f(vals[i]), RED], ['Cliques', n0(r.clicks), RED], ['Impressões', n0(r.impressions), GOLD]]); };
-    const off = () => { xh.setAttribute('opacity', 0); hideTT(); };
-    g.addEventListener('pointermove', on); g.addEventListener('focus', on);
-    g.addEventListener('pointerleave', off); g.addEventListener('blur', off);
+  const xh = el.querySelector('.xh');
+  bindTT(el, (e, i) => { xh.setAttribute('x1', X(i)); xh.setAttribute('x2', X(i)); xh.setAttribute('opacity', 1); const r = rows[i]; showTT(e, fday(r.day), [['CTR', r.imp ? f(vals[i]) : 'sem entrega', RED], ['Cliques', n0(r.clk), RED], ['Impressões', n0(r.imp), GOLD]]); }, () => xh.setAttribute('opacity', 0));
+}
+function paceChart(el, cum, proj, budget) {
+  const W = 620, H = 330, pl = 52, pr = 12, pt = 22, pb = 28, iw = W - pl - pr, ih = H - pt - pb;
+  const all = cum.concat(proj.slice(1)), n = all.length, sc = scale(Math.max(budget, ...all.map(p => p.v))), mx = sc.max;
+  const X = i => pl + iw*i/Math.max(1, n - 1), Y = v => pt + ih - ih*v/mx;
+  let s = grid('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gasto acumulado e projeção">', pl, pr, pt, ih, W, sc, v => 'US$ ' + n0(v));
+  [[100, 'checkpoint US$ 100'], [budget, 'teto US$ ' + n0(budget)]].forEach(m => { const y = Y(m[0]); s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="#302e29" stroke-width="1"/><text x="' + (pl + 6) + '" y="' + (y - 5) + '" style="fill:#302e29;font-weight:700">' + m[1] + '</text>'; });
+  const dc = cum.map((p,i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(p.v)).join(' ');
+  s += '<path d="' + dc + ' L' + X(cum.length - 1) + ' ' + (pt + ih) + ' L' + X(0) + ' ' + (pt + ih) + ' Z" fill="' + GOLD + '" opacity=".10"/>';
+  s += '<path class="draw" d="' + dc + '" fill="none" stroke="' + GOLD + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  if (proj.length > 1) s += '<path d="' + proj.map((p,i) => (i ? 'L' : 'M') + X(cum.length - 1 + i) + ' ' + Y(p.v)).join(' ') + '" fill="none" stroke="' + GOLD + '" stroke-opacity=".4" stroke-width="2" stroke-dasharray="5 5"/>';
+  const li = cum.length - 1, lp = proj[proj.length - 1];
+  s += '<circle cx="' + X(li) + '" cy="' + Y(cum[li].v) + '" r="5" fill="' + GOLD + '" stroke="#fff" stroke-width="2"/><text class="val" x="' + X(li) + '" y="' + (Y(cum[li].v) - 10) + '" text-anchor="middle">' + usd(cum[li].v) + '</text>';
+  if (proj.length > 1) s += '<circle cx="' + X(n - 1) + '" cy="' + Y(lp.v) + '" r="4.5" fill="#fff" stroke="' + GOLD + '" stroke-width="2"/><text class="val" x="' + X(n - 1) + '" y="' + (Y(lp.v) - 10) + '" text-anchor="end">' + usd(lp.v) + '</text>';
+  const ev = Math.ceil(n/8);
+  all.forEach((p,i) => { if (i % ev === 0 || i === n - 1) s += '<text x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + fday(p.day) + '</text>'; });
+  all.forEach((p,i) => s += '<g class="m" tabindex="0" data-i="' + i + '"><rect class="hit" x="' + (X(i) - iw/(2*Math.max(1, n - 1))) + '" y="' + pt + '" width="' + (iw/Math.max(1, n - 1)) + '" height="' + ih + '"/></g>');
+  el.innerHTML = s + '</svg>';
+  bindTT(el, (e, i) => showTT(e, fday(all[i].day), [[i < cum.length ? 'Gasto acumulado' : 'Projeção', usd(all[i].v), GOLD]]));
+}
+function rankChart(el, list, metric) {
+  const M = {
+    ctr:{l:'CTR', v:o => ctrOf(o), f:pct}, clk:{l:'Cliques', v:o => o.clk, f:n0}, imp:{l:'Impressões', v:o => o.imp, f:n0},
+    share:{l:'Participação nas impressões', v:o => o.share, f:pct}, sp:{l:'Gasto', v:o => o.sp, f:usd},
+    cpc:{l:'CPC', v:o => o.clk ? o.sp/o.clk : 0, f:usd}, conv:{l:'Conversões', v:o => o.conv, f:n0}}[metric];
+  const rows = list.filter(r => r.o.imp > 0).map(r => Object.assign({}, r, {val: M.v(r.o)})).sort((a,b) => b.val - a.val);
+  $('rank-title').textContent = M.l + ' por anúncio';
+  $('rank-sub').textContent = metric === 'cpc' ? 'menor é melhor; anúncios sem clique ficam zerados' : metric === 'ctr' ? 'com a meta de 1% marcada; amostras pequenas oscilam muito' : 'anúncios com entrega no filtro atual';
+  if (!rows.length) { el.innerHTML = '<p class="empty">Nenhum anúncio com entrega neste filtro.</p>'; return; }
+  const rowH = 34, lw = 210, W = 760, pr = 90, H = rows.length*rowH + 8, iw = W - lw - pr, mx = Math.max(...rows.map(r => r.val), metric === 'ctr' ? 0.012 : 0) || 1;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(M.l) + ' por anúncio">';
+  if (metric === 'ctr') { const x = lw + iw*0.01/mx; s += '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + H + '" stroke="#302e29" stroke-width="1"/><text x="' + (x + 4) + '" y="10" style="fill:#302e29;font-weight:700">meta 1%</text>'; }
+  rows.forEach((r,i) => {
+    const y = 4 + i*rowH, w = Math.max(r.val > 0 ? 3 : 0, iw*r.val/mx), bh = 16, by = y + (rowH - bh)/2;
+    s += '<g class="m" tabindex="0" data-i="' + i + '"><rect class="hit" x="0" y="' + y + '" width="' + W + '" height="' + rowH + '"/>'
+      + '<text x="' + (lw - 10) + '" y="' + (by + 12) + '" text-anchor="end" style="fill:#302e29">' + esc(r.a.name.length > 30 ? r.a.name.slice(0, 29) + '…' : r.a.name) + '</text>'
+      + (w > 0 ? '<path class="col growx" style="animation-delay:' + (i*40) + 'ms" d="M' + lw + ' ' + by + ' H' + (lw + w - Math.min(4, w)) + ' Q' + (lw + w) + ' ' + by + ' ' + (lw + w) + ' ' + (by + Math.min(4, w)) + ' V' + (by + bh - Math.min(4, w)) + ' Q' + (lw + w) + ' ' + (by + bh) + ' ' + (lw + w - Math.min(4, w)) + ' ' + (by + bh) + ' H' + lw + ' Z" fill="' + (metric === 'ctr' || metric === 'clk' ? RED : GOLD) + '"/>' : '')
+      + '<text class="val" x="' + (lw + w + 8) + '" y="' + (by + 12) + '">' + M.f(r.val) + '</text></g>';
   });
+  el.innerHTML = s + '</svg>';
+  bindTT(el, (e, i) => { const o = rows[i].o; showTT(e, rows[i].a.name, [['Impressões', n0(o.imp), GOLD], ['Cliques', n0(o.clk), RED], ['CTR', pct(ctrOf(o)), RED], ['Gasto', usd(o.sp), GOLD], ['Conversões', n0(o.conv), GOLD]]); });
 }
-const axisN = (v, axis) => axis ? (v >= 1000 ? (v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1}) + 'k' : n0(v)) : n0(v);
-colChart($('c-imp'), D.daily, 'impressions', axisN, GOLD, 'Impressões');
-colChart($('c-clk'), D.daily, 'clicks', (v, axis) => axis ? v.toLocaleString('pt-BR',{maximumFractionDigits:1}) : n0(v), RED, 'Cliques');
-lineChart($('c-ctr'), D.daily);
-$('daily').innerHTML = '<thead><tr><th>Dia</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>Gasto</th></tr></thead><tbody>' + D.daily.slice().reverse().map(r => '<tr><td>' + fday(r.day) + '</td><td>' + n0(r.impressions) + '</td><td>' + n0(r.clicks) + '</td><td>' + pct(r.impressions ? r.clicks/r.impressions : 0) + '</td><td>' + usd(r.spend) + '</td></tr>').join('') + '</tbody>';
 
-// ---------- ANÚNCIOS ----------
-const stp = a => a.review !== 'approved' ? '<span class="pill p-rev">em revisão</span>' : (a.status === 'active' ? '<span class="pill p-on">ativo</span>' : '<span class="pill p-off">pausado</span>');
-const ctr = a => a.impressions ? a.clicks/a.impressions : 0;
-const act = D.ads.filter(a => a.impressions > 0 || (a.status === 'active' && activeGroups.indexOf(a.group) > -1))
-  .sort((x,y) => (y.status === 'active') - (x.status === 'active') || y.impressions - x.impressions);
-const ctrMax = Math.max(0.02, ...act.map(ctr));
-const leader = act.filter(a => a.clicks > 0).sort((x,y) => ctr(y) - ctr(x))[0];
-$('ads').innerHTML = '<thead><tr><th>Anúncio</th><th>Status</th><th>Impr.</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>Gasto</th><th>Conv.</th><th>Até 1.000 impr.</th></tr></thead><tbody>'
-  + act.map(a => {
-    const c = ctr(a), p = Math.min(100, a.impressions/10), path = a.link ? (a.link.replace('https://premiumcleaningnj.com','').split('?')[0] || '/') : '';
-    return '<tr><td><span class="name">' + esc(a.name) + (a === leader ? ' <span class="lead">maior CTR</span>' : '') + '</span><span class="small">' + esc(a.title) + ' · ' + esc(a.group) + ' · imagem …' + esc(a.file) + (path ? ' · ' + esc(path) : '') + '</span></td>'
-      + '<td>' + stp(a) + '</td><td>' + n0(a.impressions) + '</td><td>' + n0(a.clicks) + '</td>'
-      + '<td><b>' + pct(c) + '</b><div class="ctrbar"><i style="width:' + Math.min(100, c/ctrMax*100) + '%"></i><u style="left:' + Math.min(100, 0.01/ctrMax*100) + '%"></u></div></td>'
-      + '<td>' + (a.clicks ? usd(a.spend/a.clicks) : '-') + '</td><td>' + usd(a.spend) + '</td><td>' + n0(a.conversions) + '</td>'
-      + '<td><div class="mini"><i style="width:' + p + '%"></i></div><span class="small">' + n0(a.impressions) + ' de 1.000</span></td></tr>';
-  }).join('') + '</tbody>';
+// ---------- contagem ----------
+function countUp(el, to, fmt, dur) {
+  if (RM || !first) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(); dur = dur || 1300;
+  const step = t => { const p = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(to*e); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function spark(vals, color) {
+  if (vals.length < 2) return '<div class="spark"></div>';
+  const W = 200, H = 34, mx = Math.max(...vals, 1), step = W/(vals.length - 1);
+  const pts = vals.map((v,i) => [i*step, H - 3 - (H - 6)*v/mx]);
+  const d = pts.map((p,i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '), last = pts[pts.length - 1];
+  return '<svg class="spark" viewBox="-2 0 ' + (W + 8) + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="' + color + '" opacity=".12"/><path class="draw" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="3.5" fill="' + color + '" stroke="#0a0908" stroke-width="2"/></svg>';
+}
+function deltaTag(cur, prev, betterUp) {
+  if (!S.c || prev == null) return '';
+  if (!prev) return cur ? '<span class="delta flat">novo</span>' : '';
+  const ch = (cur - prev)/prev, up = ch > 0.005, down = ch < -0.005, good = betterUp ? up : down;
+  return '<span class="delta ' + (up || down ? (good ? 'up' : 'down') : 'flat') + '">' + (up ? '▲ ' : down ? '▼ ' : '') + (ch*100 > 0 ? '+' : '') + n0(ch*100) + '%</span>';
+}
 
-// ---------- COMPARATIVOS ----------
-const by = n => D.ads.find(a => a.name === n);
-function block(title, q, ctrl, others) {
-  const list = [ctrl].concat(others).filter(Boolean);
-  if (list.length < 2) return '<div class="card"><h3>' + title + '</h3><div class="q">' + q + '</div><p class="sec-sub">Anúncios deste comparativo ainda não existem na conta.</p></div>';
-  let h = '<div class="card"><h3>' + title + '</h3><div class="q">' + q + '</div>';
-  list.forEach(a => h += '<div class="row"><span>' + esc(a.name) + (a === ctrl ? ' <span style="color:var(--g500)">(controle)</span>' : '') + '</span><span><b>' + pct(ctr(a)) + '</b> <span style="color:var(--g500)">· ' + n0(a.clicks) + '/' + n0(a.impressions) + '</span></span></div>');
-  const low = list.filter(a => a.impressions < 1000);
-  let v, cls = '';
-  if (low.length) v = 'Amostra insuficiente: ' + low.map(a => esc(a.name) + ' ' + n0(a.impressions) + ' de 1.000').join('; ') + '. Não decidir ainda.';
-  else {
-    const best = list.slice().sort((x,y) => ctr(y) - ctr(x))[0], gap = (ctr(best) - ctr(ctrl))*100;
-    if (best === ctrl || gap < 0.5) v = 'Empate: diferença menor que 0,5 ponto percentual contra o controle.';
-    else { v = esc(best.name) + ' lidera por ' + gap.toLocaleString('pt-BR',{maximumFractionDigits:2}) + ' pontos percentuais sobre o controle.'; cls = 'go'; }
+// ---------- gauge ----------
+function gauge(ctr) {
+  const cx = 150, cy = 150, r = 118, sw = 16, startA = 135, sweep = 270, max = Math.max(0.03, ctr*1.4);
+  const pol = a => { const rad = a*Math.PI/180; return [cx + r*Math.cos(rad), cy + r*Math.sin(rad)]; };
+  const arc = (a0, a1) => { const p0 = pol(a0), p1 = pol(a1); return 'M' + p0[0] + ' ' + p0[1] + ' A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > 180 ? 1 : 0) + ' 1 ' + p1[0] + ' ' + p1[1]; };
+  const len = 2*Math.PI*r*sweep/360, frac = Math.min(1, ctr/max), tA = (startA + sweep*Math.min(1, 0.01/max))*Math.PI/180;
+  const pin = r - 22, pout = r + 14, pl = r + 30;
+  let s = '<defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a8863f"/><stop offset=".55" stop-color="#e9c98a"/><stop offset="1" stop-color="#ff3c46"/></linearGradient><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+  s += '<path d="' + arc(startA, startA + sweep) + '" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="' + sw + '" stroke-linecap="round"/>';
+  s += '<path id="g-arc" d="' + arc(startA, startA + sweep) + '" fill="none" stroke="url(#gg)" stroke-width="' + sw + '" stroke-linecap="round" filter="url(#gl)" style="stroke-dasharray:' + len + ';stroke-dashoffset:' + len + ';transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>';
+  s += '<line x1="' + (cx + pin*Math.cos(tA)) + '" y1="' + (cy + pin*Math.sin(tA)) + '" x2="' + (cx + pout*Math.cos(tA)) + '" y2="' + (cy + pout*Math.sin(tA)) + '" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>';
+  s += '<text x="' + (cx + pl*Math.cos(tA)) + '" y="' + (cy + pl*Math.sin(tA) + 4) + '" text-anchor="middle" style="font-family:JetBrains Mono,monospace;font-size:10px;fill:#cdc8bd">meta 1%</text>';
+  $('gauge').innerHTML = s;
+  const a = $('g-arc');
+  if (RM) a.style.strokeDashoffset = len*(1 - frac); else requestAnimationFrame(() => requestAnimationFrame(() => { a.style.strokeDashoffset = len*(1 - frac); }));
+}
+
+// ---------- render ----------
+let first = true;
+function render() {
+  clampRange(); saveHash();
+  const F = S.from, T = S.to, L = diffDays(F, T) + 1;
+  const pT = addDays(F, -1), pF = addDays(F, -L), hasPrev = pT >= START;
+  const gAds = D.ads.filter(inGroup);
+  const ser = series(gAds, F, T), K = tot(ser), ctr = ctrOf(K);
+  const prev = hasPrev ? tot(series(gAds, pF < START ? START : pF, pT)) : null;
+  const delivered = ser.filter(r => r.imp > 0), complete = ser.filter(r => r.day < TODAY);
+  const avgImp = delivered.length ? K.imp/delivered.length : 0;
+  const grpTxt = S.g === 'all' ? 'todos os grupos' : 'grupo ' + S.g;
+
+  // controles
+  document.querySelectorAll('#f-range button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.r)));
+  document.querySelectorAll('#f-status button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.s)));
+  document.querySelectorAll('#f-rank button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S.rank)));
+  $('f-from').value = F; $('f-to').value = T; $('f-group').value = S.g; $('f-cmp').checked = !!S.c;
+  $('showing').innerHTML = 'Exibindo <b>' + fday(F) + (L > 1 ? ' a ' + fday(T) : '') + '</b> · ' + L + (L > 1 ? ' dias' : ' dia') + ' · ' + esc(grpTxt) + (T === TODAY ? ' · hoje parcial' : '');
+
+  // hero
+  const camDay = Math.min(diffDays(START, END) + 1, diffDays(START, TODAY) + 1), camTot = END ? diffDays(START, END) + 1 : null;
+  $('chips').innerHTML = [['Início', fday(START)], ['Fim', END ? fday(END) : '-'], ['Dia', camTot ? camDay + ' de ' + camTot : String(camDay)], ['Verba', usd(D.campaign.budget)]]
+    .map(c => '<span class="chip">' + c[0] + ' <b>' + esc(c[1]) + '</b></span>').join('') + '<span class="chip hl">Filtro <b>' + fday(F) + (L > 1 ? '–' + fday(T) : '') + '</b></span>';
+  gauge(ctr);
+  countUp($('g-val'), ctr, pct, 1500);
+  $('g-sub').textContent = n0(K.clk) + ' cliques em ' + n0(K.imp) + ' impressões';
+  $('g-tag').className = 'tag ' + (ctr >= 0.01 ? 'ok' : 'warn');
+  $('g-tag').textContent = K.imp ? (ctr >= 0.01 ? '▲ acima da meta' : '▼ abaixo da meta') : 'sem entrega';
+  const tiles = [
+    {k:'Impressões', v:K.imp, f:n0, p:prev && prev.imp, up:true, d:'<b>' + n0(avgImp) + '</b> por dia com entrega', s:ser.map(r => r.imp), c:'#e9c98a'},
+    {k:'Cliques', v:K.clk, f:n0, p:prev && prev.clk, up:true, d:'CPC médio <b>' + (K.clk ? usd(K.sp/K.clk) : '-') + '</b>', s:ser.map(r => r.clk), c:'#ff5a62'},
+    {k:'Gasto', v:K.sp, f:usd, p:prev && prev.sp, up:true, d:'<b>' + pct(K.sp/D.campaign.budget) + '</b> do teto', s:ser.map(r => r.sp), c:'#e9c98a'},
+    {k:'Conversões', v:K.conv, f:n0, p:prev && prev.conv, up:true, d:K.conv ? 'custo por conversão <b>' + usd(K.sp/K.conv) + '</b>' : 'lead + clique no telefone', s:ser.map(r => r.conv), c:'#8ff0bc'}];
+  $('tiles').innerHTML = tiles.map((t,i) => '<div class="tile"><div class="k"><span>' + t.k + '</span>' + deltaTag(t.v, t.p, t.up) + '</div><div class="v" id="tv' + i + '">0</div><div class="d">' + t.d + '</div>' + spark(t.s, t.c) + '</div>').join('');
+  tiles.forEach((t,i) => countUp($('tv' + i), t.v, t.f, 1300 + i*120));
+
+  // verba (sempre a campanha inteira)
+  const life = series(D.ads, START, TODAY), lifeSp = life.reduce((s, r) => s + r.sp, 0), budget = D.campaign.budget;
+  const last7 = life.filter(r => r.day < TODAY).slice(-7), pace = last7.length ? last7.reduce((s, r) => s + r.sp, 0)/last7.length : 0;
+  const daysLeft = END ? Math.max(0, diffDays(TODAY, END)) : 0, projEnd = Math.min(budget, lifeSp + pace*daysLeft);
+  const cpDays = pace > 0 && lifeSp < 100 ? Math.ceil((100 - lifeSp)/pace) : null, capDays = pace > 0 ? Math.ceil((budget - lifeSp)/pace) : null;
+  $('b-big').innerHTML = esc(usd(lifeSp)) + ' <span>de ' + esc(usd(budget)) + '</span>';
+  $('b-note').innerHTML = lifeSp < 100 ? 'Faltam <b>' + usd(100 - lifeSp) + '</b> para o checkpoint' + (cpDays ? ' · previsto para <b>' + fday(addDays(TODAY, cpDays)) + '</b>' : '') : 'Checkpoint de US$ 100 <b>atingido</b>';
+  const tr = $('track'); tr.querySelectorAll('.tick').forEach(x => x.remove());
+  tr.insertAdjacentHTML('beforeend', '<div class="tick up" style="left:' + (100/budget*100) + '%"><span>US$ 100 · checkpoint</span></div><div class="tick down end" style="left:100%"><span>US$ ' + n0(budget) + ' · teto</span></div><div class="tick down" style="left:0%"><span style="transform:none">início</span></div>');
+  const w = Math.min(100, lifeSp/budget*100);
+  $('proj').style.left = w + '%'; $('proj').style.width = Math.max(0, Math.min(100, projEnd/budget*100) - w) + '%';
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('fill').style.width = Math.max(w, 0.8) + '%'; }));
+
+  // eficiência
+  const st = (ok, txt) => '<span class="status ' + (ok ? 'ok' : 'warn') + '">' + (ok ? '✓ ' : '! ') + txt + '</span>';
+  const cpc = K.clk ? K.sp/K.clk : 0, cpm = K.imp ? K.sp/K.imp*1000 : 0, cvr = K.clk ? K.conv/K.clk : 0;
+  $('eff').innerHTML = [
+    ['CPC médio', K.clk ? usd(cpc) : '-', 'meta até US$ 5,00', K.clk ? st(cpc <= 5, cpc <= 5 ? 'dentro da meta' : 'acima da meta') : ''],
+    ['CPM', K.imp ? usd(cpm) : '-', 'custo por mil impressões', ''],
+    ['Impressões/dia', n0(avgImp), 'meta: 20 por dia', delivered.length ? st(avgImp >= 20, avgImp >= 20 ? 'dentro da meta' : 'abaixo da meta') : ''],
+    ['Conversão/clique', K.clk ? pct(cvr) : '-', n0(K.conv) + ' conversões em ' + n0(K.clk) + ' cliques', ''],
+    ['Custo/conversão', K.conv ? usd(K.sp/K.conv) : '-', K.conv ? 'gasto ÷ conversões' : 'sem conversão no filtro', ''],
+    ['Dias com entrega', n0(delivered.length), 'de ' + n0(L) + (L > 1 ? ' dias' : ' dia') + ' no filtro', complete.filter(r => !r.imp).length ? st(false, complete.filter(r => !r.imp).length + ' sem entrega') : '']
+  ].map(x => '<div class="card stat"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="d">' + x[2] + '</div>' + x[3] + '</div>').join('');
+
+  // gráficos por dia
+  colChart($('c-imp'), ser, 'imp', n0, GOLD, 'Impressões');
+  colChart($('c-clk'), ser, 'clk', n0, RED, 'Cliques');
+  ctrChart($('c-ctr'), ser);
+  $('daily').innerHTML = '<thead><tr><th><span class="plain">Dia</span></th><th><span class="plain">Impressões</span></th><th><span class="plain">Cliques</span></th><th><span class="plain">CTR</span></th><th><span class="plain">CPC</span></th><th><span class="plain">Gasto</span></th><th><span class="plain">Conv.</span></th></tr></thead><tbody>'
+    + ser.slice().reverse().map(r => '<tr><td>' + fday(r.day) + ' <span style="color:var(--g500)">' + WD[new Date(r.day + 'T12:00:00Z').getUTCDay()] + (r.day === TODAY ? ' · parcial' : '') + '</span></td><td>' + n0(r.imp) + '</td><td>' + n0(r.clk) + '</td><td>' + (r.imp ? pct(r.clk/r.imp) : '-') + '</td><td>' + (r.clk ? usd(r.sp/r.clk) : '-') + '</td><td>' + usd(r.sp) + '</td><td>' + n0(r.conv) + '</td></tr>').join('') + '</tbody>';
+
+  // ritmo
+  let acc = 0; const cum = life.map(r => ({day:r.day, v:(acc += r.sp)}));
+  const proj = [{day:TODAY, v:acc}]; for (let i = 1; i <= daysLeft; i++) proj.push({day:addDays(TODAY, i), v:Math.min(budget, acc + pace*i)});
+  paceChart($('c-pace'), cum, proj, budget);
+  const box = (k, v, d) => '<div class="card stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="d">' + d + '</div></div>';
+  $('pace-stats').innerHTML = box('Ritmo dos últimos 7 dias', usd(pace) + '/dia', 'média de gasto nos dias completos mais recentes')
+    + box('Projeção até ' + (END ? fday(END) : 'o fim'), usd(projEnd), pct(projEnd/budget) + ' do teto, se o ritmo continuar')
+    + box('Checkpoint de US$ 100', lifeSp >= 100 ? 'atingido' : (cpDays ? fday(addDays(TODAY, cpDays)) : '-'), lifeSp >= 100 ? 'hora da decisão de seguir, ajustar ou parar' : 'data estimada no ritmo atual')
+    + box('Teto de ' + usd(budget), capDays && END && addDays(TODAY, capDays) <= END ? fday(addDays(TODAY, capDays)) : 'não atinge', capDays && END && addDays(TODAY, capDays) <= END ? 'data estimada para esgotar a verba' : 'no ritmo atual, sobra verba em ' + (END ? fday(END) : 'o fim'));
+
+  // por anúncio
+  const listAll = gAds.map(a => ({a, o:aggAd(a, F, T)}));
+  const totImp = listAll.reduce((s, r) => s + r.o.imp, 0);
+  listAll.forEach(r => r.o.share = totImp ? r.o.imp/totImp : 0);
+  const list = listAll.filter(r => inStatus(r.a) && (r.o.imp > 0 || (r.a.status === 'active' && activeGroups.indexOf(r.a.group) > -1)));
+  rankChart($('c-rank'), list, S.rank);
+  const ctrMax = Math.max(0.02, ...list.map(r => ctrOf(r.o)));
+  const withClicks = list.filter(r => r.o.clk > 0 && r.o.imp >= 50).sort((x,y) => ctrOf(y.o) - ctrOf(x.o)), leader = withClicks[0];
+  const SK = {name:r => r.a.name, status:r => r.a.status, imp:r => r.o.imp, share:r => r.o.share, clk:r => r.o.clk, ctr:r => ctrOf(r.o), cpc:r => r.o.clk ? r.o.sp/r.o.clk : 1e9, sp:r => r.o.sp, conv:r => r.o.conv};
+  const kf = SK[S.sort] || SK.imp;
+  list.sort((x,y) => { const a = kf(x), b = kf(y); const c = typeof a === 'string' ? a.localeCompare(b) : a - b; return S.dir === 'asc' ? c : -c; });
+  const cols = [['name','Anúncio'],['status','Status'],['imp','Impr.'],['share','Part.'],['clk','Cliques'],['ctr','CTR'],['cpc','CPC'],['sp','Gasto'],['conv','Conv.'],[null,'Até 1.000 impr.']];
+  const stp = a => a.review !== 'approved' ? '<span class="pill p-rev">em revisão</span>' : (a.status === 'active' ? '<span class="pill p-on">ativo</span>' : '<span class="pill p-off">pausado</span>');
+  $('ads').innerHTML = '<thead><tr>' + cols.map(c => c[0] ? '<th class="' + (S.sort === c[0] ? 'sorted' : '') + '" aria-sort="' + (S.sort === c[0] ? (S.dir === 'asc' ? 'ascending' : 'descending') : 'none') + '"><button data-k="' + c[0] + '">' + c[1] + (S.sort === c[0] ? (S.dir === 'asc' ? ' ↑' : ' ↓') : '') + '</button></th>' : '<th><span class="plain">' + c[1] + '</span></th>').join('') + '</tr></thead><tbody>'
+    + (list.length ? list.map(r => {
+      const a = r.a, o = r.o, c = ctrOf(o), path = a.link ? (a.link.replace('https://premiumcleaningnj.com','').split('?')[0] || '/') : '';
+      return '<tr><td><span class="name">' + esc(a.name) + (leader && r === leader ? ' <span class="lead">maior CTR</span>' : '') + '</span><span class="small">' + esc(a.title) + ' · ' + esc(a.group) + ' · imagem …' + esc(a.file) + (path ? ' · ' + esc(path) : '') + '</span></td>'
+        + '<td>' + stp(a) + '</td><td>' + n0(o.imp) + '</td><td>' + pct(o.share) + '</td><td>' + n0(o.clk) + '</td>'
+        + '<td><b>' + pct(c) + '</b><div class="ctrbar"><i style="width:' + Math.min(100, c/ctrMax*100) + '%"></i><u style="left:' + Math.min(100, 0.01/ctrMax*100) + '%"></u></div></td>'
+        + '<td>' + (o.clk ? usd(o.sp/o.clk) : '-') + '</td><td>' + usd(o.sp) + '</td><td>' + n0(o.conv) + '</td>'
+        + '<td><div class="mini"><i style="width:' + Math.min(100, o.imp/10) + '%"></i></div><span class="small">' + n0(o.imp) + ' de 1.000</span></td></tr>';
+    }).join('') : '<tr><td colspan="10" class="empty">Nenhum anúncio neste filtro.</td></tr>') + '</tbody>';
+  $('ads').querySelectorAll('th button').forEach(b => b.addEventListener('click', () => { const k = b.dataset.k; if (S.sort === k) S.dir = S.dir === 'asc' ? 'desc' : 'asc'; else { S.sort = k; S.dir = k === 'name' || k === 'cpc' ? 'asc' : 'desc'; } render(); }));
+
+  // comparativos (período selecionado)
+  const byName = n => { const a = D.ads.find(x => x.name === n); return a ? {a, o:aggAd(a, F, T)} : null; };
+  function block(title, q, ctrl, others) {
+    const L2 = [ctrl].concat(others).filter(Boolean);
+    if (L2.length < 2) return '<div class="card"><h3>' + title + '</h3><div class="q">' + q + '</div><p class="sec-sub">Anúncios deste comparativo ainda não existem na conta.</p></div>';
+    let h = '<div class="card"><h3>' + title + '</h3><div class="q">' + q + '</div>';
+    L2.forEach(r => h += '<div class="row"><span>' + esc(r.a.name) + (r === ctrl ? ' <span style="color:var(--g500)">(controle)</span>' : '') + '</span><span><b>' + pct(ctrOf(r.o)) + '</b> <span style="color:var(--g500)">· ' + n0(r.o.clk) + '/' + n0(r.o.imp) + '</span></span></div>');
+    const best = L2.slice().sort((x,y) => ctrOf(y.o) - ctrOf(x.o))[0], other = best === ctrl ? L2.slice().sort((x,y) => ctrOf(y.o) - ctrOf(x.o))[1] : ctrl;
+    const zt = ztest(best.o.clk, best.o.imp, other.o.clk, other.o.imp), gap = ctrOf(best.o) - ctrOf(other.o);
+    const low = L2.filter(r => r.o.imp < 1000);
+    let v, cls = '';
+    if (low.length) v = 'Amostra insuficiente: ' + low.map(r => esc(r.a.name) + ' ' + n0(r.o.imp) + ' de 1.000').join('; ') + '. Não decidir ainda.';
+    else if (zt && zt.p < 0.05 && gap >= 0.005) { v = esc(best.name || best.a.name) + ' lidera com diferença significativa (95%).'; cls = 'go'; }
+    else v = 'Empate estatístico: a diferença ainda pode ser acaso.';
+    let stx = '';
+    if (zt && L2.every(r => r.o.imp > 0)) stx = '<div class="stats">Maior CTR agora: <b>' + esc(best.a.name) + '</b>, ' + pp(gap) + ' à frente de ' + esc(other.a.name) + '. Chance de ser acaso: <b>' + n0(zt.p*100) + '%</b>' + (zt.need ? '. Para confirmar essa diferença seriam precisas cerca de <b>' + n0(zt.need) + ' impressões por anúncio</b>.' : '.') + '</div>';
+    return h + '<div class="verdict ' + cls + '">' + v + '</div>' + stx + '</div>';
   }
-  return h + '<div class="verdict ' + cls + '">' + v + '</div></div>';
+  const photos = D.ads.filter(a => a.name.indexOf('A/B Photo') > -1).map(a => ({a, o:aggAd(a, F, T)}));
+  const ctl = byName('Office A');
+  $('cmp').innerHTML = block('Foto', 'Mesmo texto do Office A, imagem diferente.', ctl, photos)
+    + block('Destino', 'Mesmo texto e imagem do Office A, destino na home.', ctl, [byName('Office A (Home)')])
+    + block('Texto', 'Ângulos de texto, com a imagem de cada anúncio.', ctl, [byName('Office B'), byName('Office D')]);
+
+  // dia da semana
+  const wk = [0,1,2,3,4,5,6].map(() => ({imp:0, clk:0, n:0}));
+  ser.forEach(r => { const w = new Date(r.day + 'T12:00:00Z').getUTCDay(); wk[w].imp += r.imp; wk[w].clk += r.clk; wk[w].n++; });
+  const wkMax = Math.max(0.0001, ...wk.map(x => ctrOf(x)));
+  $('wk').innerHTML = [1,2,3,4,5,6,0].map(w => { const x = wk[w], c = ctrOf(x); return '<div><div class="dn">' + WD[w] + '</div><div class="dv">' + (x.imp ? pct(c) : '-') + '</div><div class="ds">' + n0(x.clk) + ' cliques · ' + n0(x.imp) + ' impr.</div><div class="ds">' + x.n + (x.n === 1 ? ' ocorrência' : ' ocorrências') + '</div><div class="heat"><i style="width:' + (x.imp ? c/wkMax*100 : 0) + '%"></i></div></div>'; }).join('');
+
+  // insights
+  const out = [];
+  const add = (cls, cat, txt) => out.push([cls, cat, txt]);
+  if (!K.imp) add('warn', 'Entrega', 'Nenhuma impressão no filtro atual. Troque o período ou o grupo.');
+  else {
+    add(avgImp >= 20 ? 'ok' : 'bad', 'Entrega', '<b>' + n0(avgImp) + ' impressões por dia</b> nos dias com entrega (meta: 20). ' + (complete.filter(r => !r.imp).length ? complete.filter(r => !r.imp).length + ' dia(s) completo(s) sem nenhuma impressão: ' + complete.filter(r => !r.imp).map(r => fday(r.day)).join(', ') + '.' : 'Todos os dias completos tiveram entrega.'));
+    add(ctr >= 0.01 ? 'ok' : 'warn', 'CTR', '<b>' + pct(ctr) + '</b> com ' + n0(K.clk) + ' cliques em ' + n0(K.imp) + ' impressões. ' + (ctr >= 0.01 ? 'Acima da meta de 1%.' : 'Abaixo da meta de 1%.') + (K.imp < 1000 ? ' Com menos de 1.000 impressões, o número ainda oscila a cada clique.' : ''));
+    const cs = complete.filter(r => r.imp > 0);
+    if (cs.length >= 6) {
+      const a3 = tot(cs.slice(-3)), b3 = tot(cs.slice(-6, -3)), di = b3.imp ? (a3.imp - b3.imp)/b3.imp : 0, dc = ctrOf(a3) - ctrOf(b3);
+      add(di >= 0 && dc >= 0 ? 'ok' : 'info', 'Tendência', 'Últimos 3 dias com entrega contra os 3 anteriores: impressões <b>' + (di >= 0 ? '+' : '') + n0(di*100) + '%</b> e CTR <b>' + (dc >= 0 ? '+' : '') + pp(dc) + '</b> (' + pct(ctrOf(b3)) + ' para ' + pct(ctrOf(a3)) + ').');
+    }
+    const good = cs.filter(r => r.imp >= 50).sort((x,y) => ctrOf(y) - ctrOf(x));
+    if (good.length >= 2) add('info', 'Dias', 'Melhor dia: <b>' + fday(good[0].day) + '</b> (' + pct(ctrOf(good[0])) + ', ' + good[0].clk + ' cliques). Pior dia: <b>' + fday(good[good.length - 1].day) + '</b> (' + pct(ctrOf(good[good.length - 1])) + '). Só dias com 50 impressões ou mais.');
+    if (K.clk) {
+      const cpcs = ser.filter(r => r.clk).map(r => r.sp/r.clk);
+      add(cpc <= 5 ? 'ok' : 'bad', 'Custo', 'CPC médio de <b>' + usd(cpc) + '</b> (teto de planejamento: US$ 5,00), variando de ' + usd(Math.min(...cpcs)) + ' a ' + usd(Math.max(...cpcs)) + ' por dia. CPM de ' + usd(cpm) + '.');
+    }
+    if (K.conv) {
+      const cAds = list.filter(r => r.o.conv).map(r => esc(r.a.name) + ' (' + r.o.conv + ')').join(', ');
+      const ctv = listAll.reduce((s, r) => s + r.o.ct, 0), vtv = listAll.reduce((s, r) => s + r.o.vt, 0);
+      add('ok', 'Conversão', '<b>' + n0(K.conv) + ' conversões</b>, custo de ' + usd(K.sp/K.conv) + ' por conversão e ' + pct(cvr) + ' dos cliques. ' + (cAds ? 'Vieram de: ' + cAds + '. ' : '') + ctv + ' por clique e ' + vtv + ' por visualização. A API soma formulário e telefone, então confira no Ads Manager qual evento foi.');
+      const lastConv = Object.values(D.ads).flatMap(a => Object.keys(a.conv || {})).sort().pop();
+      if (lastConv && diffDays(lastConv, TODAY) >= 3) add('warn', 'Conversão', 'A última conversão foi em <b>' + fday(lastConv) + '</b>, há ' + diffDays(lastConv, TODAY) + ' dias, apesar de ' + n0(tot(series(gAds, addDays(lastConv, 1), TODAY)).clk) + ' cliques depois disso. Vale testar o formulário e o pixel de novo.');
+    } else add('warn', 'Conversão', 'Nenhuma conversão no filtro, com ' + n0(K.clk) + ' cliques. ' + (K.clk >= 30 ? 'Com esse volume de clique, vale testar o formulário e o pixel.' : 'Ainda é pouco clique para esperar lead.'));
+  }
+  // verba e ritmo (campanha inteira)
+  add(lifeSp >= 100 ? 'warn' : 'info', 'Verba', usd(lifeSp) + ' gastos desde o início (' + pct(lifeSp/budget) + ' do teto), média de ' + usd(pace) + ' por dia nos últimos 7 dias. ' + (lifeSp >= 100 ? 'O checkpoint de US$ 100 já passou: decisão de seguir, ajustar ou parar.' : (cpDays ? 'No ritmo atual, o checkpoint de US$ 100 chega por volta de <b>' + fday(addDays(TODAY, cpDays)) + '</b>.' : '')));
+  if (END && pace > 0) add(projEnd < budget*0.6 ? 'warn' : 'ok', 'Ritmo', 'Se o ritmo continuar, a campanha termina em ' + fday(END) + ' com cerca de <b>' + usd(projEnd) + '</b> gastos (' + pct(projEnd/budget) + ' do teto).' + (projEnd < budget*0.6 ? ' Ou seja, sobra verba: hoje o orçamento não é o que segura a entrega. Para gastar mais, as alavancas são lance e context hints.' : ''));
+  // anúncios
+  if (leader && ctl) add('info', 'Anúncios', '<b>' + esc(leader.a.name) + '</b> tem o maior CTR entre os anúncios com 50+ impressões: ' + pct(ctrOf(leader.o)) + ' (' + leader.o.clk + '/' + n0(leader.o.imp) + '). Ainda não é vencedor: veja o teste estatístico nos comparativos.');
+  const under = list.filter(r => r.o.imp >= 100 && r.o.clk === 0 && r.o.imp*ctr >= 2);
+  if (under.length) add('warn', 'Anúncios', 'Abaixo do esperado: ' + under.map(r => '<b>' + esc(r.a.name) + '</b> (' + n0(r.o.imp) + ' impressões, 0 clique; o esperado no CTR médio seria ' + n1(r.o.imp*ctr) + ')').join('; ') + '.');
+  const shareTop = listAll.filter(r => r.o.imp).sort((x,y) => y.o.share - x.o.share)[0];
+  if (shareTop && shareTop.o.share >= 0.35) add('info', 'Distribuição', 'A OpenAI concentra <b>' + pct(shareTop.o.share) + '</b> das impressões em ' + esc(shareTop.a.name) + '. A plataforma tende a favorecer o anúncio que ela estima ter melhor resposta.');
+  const nAct = D.ads.filter(a => a.status === 'active' && a.review === 'approved' && activeGroups.indexOf(a.group) > -1).length;
+  if (nAct > 4) add('warn', 'Estrutura', nAct + ' anúncios ativos dividindo ' + n0(K.clk) + ' cliques. Com esse volume, cada anúncio tem poucos cliques para comparar. Considerar pausar os de menor prioridade.');
+  const paused = D.groups.filter(g => g.status !== 'active');
+  if (paused.length) add('info', 'Estrutura', 'Grupos pausados: ' + paused.map(g => esc(g.name)).join(', ') + '. Os anúncios deles estão aprovados e prontos para religar.');
+  const inRev = D.ads.filter(a => a.review !== 'approved');
+  if (inRev.length) add('warn', 'Revisão', inRev.map(a => esc(a.name)).join(', ') + ' em revisão. Anúncios em revisão podem não entregar.');
+  if (T === TODAY) add('info', 'Dados', 'O dia de hoje (' + fday(TODAY) + ') está parcial e puxa as médias para baixo. Para ler só dias completos, ajuste o período para terminar ontem.');
+  const icon = {ok:'✓', warn:'!', bad:'✕', info:'i'};
+  $('ins').innerHTML = out.map(o => '<li class="' + o[0] + '"><span class="ic">' + icon[o[0]] + '</span><span><span class="ins-cat">' + o[1] + '</span>' + o[2] + '</span></li>').join('');
+
+  first = false;
 }
-const photos = D.ads.filter(a => a.name.indexOf('A/B Photo') > -1);
-$('cmp').innerHTML = block('Foto', 'Mesmo texto do Office A, imagem diferente.', by('Office A'), photos)
-  + block('Destino', 'Mesmo texto e imagem do Office A, destino na home.', by('Office A'), [by('Office A (Home)')])
-  + block('Texto', 'Ângulos de texto, com a imagem de cada anúncio.', by('Office A'), [by('Office B'), by('Office D')]);
 
-// ---------- ALERTAS ----------
-const out = [];
-out.push([avgImp >= 20 ? 'ok' : 'bad', '<b>Entrega:</b> ' + n0(avgImp) + ' impressões por dia nos dias com entrega (meta: 20 por dia).']);
-out.push([T.ctr >= 0.01 ? 'ok' : 'warn', '<b>CTR:</b> ' + pct(T.ctr) + ' com ' + n0(T.clicks) + ' cliques. ' + (T.impressions < 1000 ? 'Com ' + n0(T.impressions) + ' impressões na campanha, o número ainda oscila a cada clique.' : 'Meta: acima de 1%.')]);
-if (T.clicks) out.push([T.cpc <= 5 ? 'ok' : 'bad', '<b>CPC médio:</b> ' + usd(T.cpc) + ' (teto de planejamento: US$ 5,00).']);
-out.push([T.spend >= 100 ? 'warn' : 'ok', '<b>Verba:</b> ' + usd(T.spend) + ' gastos (' + pct(T.spend/D.campaign.budget) + ' do teto). ' + (T.spend >= 100 ? 'Passou do checkpoint de US$ 100: hora da decisão de seguir, ajustar ou parar.' : 'Ainda antes do checkpoint de US$ 100.')]);
-out.push([T.conv ? 'ok' : 'warn', '<b>Conversões:</b> ' + n0(T.conv) + ' registradas (lead e clique no telefone). ' + (T.conv ? '' : 'Com ' + n0(T.clicks) + ' cliques ainda é cedo para esperar lead; conferir também o pixel no Ads Manager.')]);
-const nActive = D.ads.filter(a => a.status === 'active' && a.review === 'approved' && activeGroups.indexOf(a.group) > -1).length;
-if (nActive > 4) out.push(['warn', '<b>Anúncios ativos:</b> ' + nActive + ' anúncios dividindo ' + n0(T.clicks) + ' cliques. Com esse volume, cada anúncio tem poucos cliques para comparar. Considerar pausar os de menor prioridade.']);
-const inReview = D.ads.filter(a => a.review !== 'approved');
-if (inReview.length) out.push(['warn', '<b>Em revisão:</b> ' + inReview.map(a => esc(a.name)).join(', ') + '. Anúncios em revisão podem não entregar.']);
-const idle = D.ads.filter(a => a.status === 'active' && a.review === 'approved' && a.impressions === 0 && activeGroups.indexOf(a.group) > -1);
-if (idle.length) out.push(['warn', '<b>Sem entrega:</b> ' + idle.map(a => esc(a.name)).join(', ') + ' estão ativos e aprovados, mas ainda sem nenhuma impressão.']);
-const icon = {ok:'✓', warn:'!', bad:'✕'};
-$('ins').innerHTML = out.map(o => '<li class="' + o[0] + '"><span class="ic">' + icon[o[0]] + '</span><span>' + o[1] + '</span></li>').join('');
+// configuração (estática)
+$('cfg').innerHTML = D.groups.map(g => { const n = D.ads.filter(a => a.group === g.name), act = n.filter(a => a.status === 'active').length;
+  return '<div class="card cfg"><h3>' + esc(g.name) + ' <span class="pill ' + (g.status === 'active' ? 'p-on' : 'p-off') + '">' + (g.status === 'active' ? 'ativo' : 'pausado') + '</span></h3><div class="sec-sub">Lance máximo ' + usd(g.bid) + ' por clique · ' + n.length + ' anúncios (' + act + ' ativos)</div><div class="hints">' + g.hints.map(h => '<span>' + esc(h) + '</span>').join('') + '</div></div>'; }).join('');
 
+// cabeçalho fixo
+$('stamp').textContent = D.generated_at;
+if (D.campaign.status !== 'active') { $('live').classList.add('off'); $('live-t').textContent = 'Campanha ' + D.campaign.status; }
+$('lede').innerHTML = esc(D.campaign.name) + '. Objetivo <b>' + esc(D.campaign.objective) + '</b>, grupo ativo <b>' + esc(activeGroups.join(', ') || 'nenhum') + '</b>, com leitura diária de entrega, clique, custo e conversão.';
 $('foot').textContent = 'Dados da API do ChatGPT Ads (OpenAI), puxados em ' + D.generated_at + '. Painel interno V4 Company, fora do índice de buscadores.';
 
-// revelar seções ao rolar
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.08}) : null;
+// controles
+$('f-group').innerHTML = '<option value="all">Todos</option>' + groupNames.map(n => '<option value="' + esc(n) + '">' + esc(n) + (activeGroups.indexOf(n) < 0 ? ' (pausado)' : '') + '</option>').join('');
+$('f-from').min = $('f-to').min = START; $('f-from').max = $('f-to').max = TODAY;
+document.querySelectorAll('#f-range button').forEach(b => b.addEventListener('click', () => { S.r = b.dataset.v; render(); }));
+document.querySelectorAll('#f-status button').forEach(b => b.addEventListener('click', () => { S.s = b.dataset.v; render(); }));
+document.querySelectorAll('#f-rank button').forEach(b => b.addEventListener('click', () => { S.rank = b.dataset.v; render(); }));
+$('f-from').addEventListener('change', e => { if (e.target.value) { S.r = 'custom'; S.from = e.target.value; render(); } });
+$('f-to').addEventListener('change', e => { if (e.target.value) { S.r = 'custom'; S.to = e.target.value; render(); } });
+$('f-group').addEventListener('change', e => { S.g = e.target.value; render(); });
+$('f-cmp').addEventListener('change', e => { S.c = e.target.checked ? 1 : 0; render(); });
+$('f-reset').addEventListener('click', () => { S = Object.assign({}, DEF); render(); });
+render();
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.06}) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 </script>
 </body>
