@@ -878,6 +878,23 @@ details.more[open]{padding-bottom:18px} details.more .tbw{margin-top:6px} detail
 .okc h4{font:700 15px/1.25 var(--font-d);margin:8px 0 6px;color:var(--ink)}
 .okc>span{display:block;font-size:12.5px;color:var(--mute2);line-height:1.35}
 .toc-in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.toc-in::-webkit-scrollbar{display:none}
+.gsel{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--mute2)}
+.gsel label{display:flex;align-items:center;gap:8px;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
+.gsel select{font:600 14px/1.2 var(--font-d);color:var(--ink);background:var(--white);border:1px solid #D8D1BF;border-radius:10px;padding:9px 12px;text-transform:none;letter-spacing:0}
+.kt.k6{grid-template-columns:repeat(6,1fr);margin-top:16px}
+.kt.k6 b{font-size:28px}
+.bmg{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bmg>div{background:var(--paper);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.bmg em{font:600 10.5px/1 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
+.bmg b{font:800 28px/1 var(--font-d);color:var(--ink);letter-spacing:-.02em}
+.bmg span{font-size:12.5px;color:var(--mute2);line-height:1.35}
+.bmg .bm{align-self:flex-start;margin-top:auto;font:600 10.5px/1 'JetBrains Mono',monospace;font-style:normal;padding:5px 8px;border-radius:100px}
+.bm.up{background:var(--ok-bg);color:var(--ok)} .bm.dn{background:var(--bad-bg);color:var(--bad)} .bm.nt{background:var(--paper2);color:var(--mute2)}
+@media(max-width:980px){.kt.k6{grid-template-columns:repeat(3,1fr)}.bmg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.kt.k6{grid-template-columns:1fr 1fr}.bmg{grid-template-columns:1fr}}
+.note a,.card .note a{color:var(--gold-d);text-decoration:underline;text-underline-offset:2px}
+.dk .note a{color:var(--gold)}
+.kt.k6 em{font-size:10px}
 </style>
 
 </head>
@@ -1019,17 +1036,24 @@ details.more[open]{padding-bottom:18px} details.more .tbw{margin-top:6px} detail
   </details>
 
   <h2 class="h2 rv" style="margin-top:72px;font-size:clamp(28px,4vw,46px)">ChatGPT Ads: do piloto ao Ciclo 1</h2>
-  <div class="kt">
-    <div class="rv d1"><b>35</b><span>cliques no piloto (17/11 a 01/12)</span><em class="up">1 formulário + 1 ligação</em></div>
-    <div class="rv d2"><b>US$ 2,96</b><span>CPC do piloto · CTR 1,46%</span><em class="nt">US$ 103,63 no total</em></div>
-    <div class="rv d3"><b>53%</b><span>sessões engajadas no GA4</span><em class="nt">Bing: 52%</em></div>
-    <div class="rv d4"><b>3</b><span>públicos no Ciclo 1 · US$ 70 cada</span><em class="nt">teto US$ 388 de 400</em></div>
-  </div>
+  <p class="lead rv">Piloto de 17/11 a 01/12, semana a semana. O Ciclo 1 entra aqui a partir da leitura de 09/12.</p>
+  <div class="gsel rv"><label>Período<select id="gA"></select></label><span>comparado com</span><label><select id="gB"></select></label></div>
+  <div class="kt k6" id="gK"></div>
+  <p class="vmini" style="margin-top:10px">Conversão = formulário enviado (lead_created). O piloto também registrou 1 clique no telefone em 23/11, que não conta como conversão. Semanas de terça a segunda, no fuso de Nova York.</p>
   <div class="two">
     <div class="card rv d1"><span class="k">Aposta registrada antes dos dados</span><div class="flow"><span class="g">Hotelaria</span><i>&gt;</i><span>Pós-obra</span><i>&gt;</i><span>Office</span></div><p class="vmini" style="margin-top:12px">Um público com lead qualificado a até US$ 200 valida. Nenhum até 15/12 refuta.</p></div>
     <div class="card rv d2"><span class="k">Calendário de leitura</span><div class="cal"><span><b>04/12</b>saúde</span><span><b>07/12</b>1ª leitura</span><span class="hi"><b>09/12</b>reserva de US$ 63</span><span><b>11/12</b>qualificação</span><span><b>16/12</b>veredito</span></div></div>
   </div>
-  <details class="more"><summary>Ver as 3 hipóteses do Ciclo 1</summary>
+  <div class="card rv" style="margin-top:16px"><span class="k">Piloto contra o mercado · ChatGPT Ads</span>
+    <div class="bmg">
+      <div><em>CTR</em><b>1,46%</b><span>mercado: 0,68% na média, cerca de 1% no quartil superior</span><i class="bm up">acima do quartil superior</i></div>
+      <div><em>CPC</em><b>US$ 2,96</b><span>mercado: lance sugerido pela OpenAI de US$ 3 a 5; realizado de US$ 1,72 a 12 por setor</span><i class="bm up">abaixo do sugerido</i></div>
+      <div><em>CPM</em><b>US$ 43</b><span>mercado: US$ 25 a 60</span><i class="bm nt">dentro da faixa</i></div>
+      <div><em>Conversão por clique</em><b>2,9%</b><span>sem referência para ChatGPT Ads. No Google Search, limpeza converte 17,65%</span><i class="bm dn">abaixo da busca paga</i></div>
+    </div>
+    <p class="note">Fontes: Similarweb, painel de maio de 2026, citado por <a href="https://www.stratezik.com/blog/chatgpt-ads-benchmarks" target="_blank" rel="noopener">Stratezik</a> e <a href="https://nakora.ai/chatgpt-ads/conversion-rate-benchmarks" target="_blank" rel="noopener">Nakora</a> (CTR); <a href="https://trucommerce.ai/insights/chatgpt-ads-benchmarks-2026" target="_blank" rel="noopener">Tru Commerce</a> e <a href="https://www.tryfocal.com/blog/chatgpt-ads-cost" target="_blank" rel="noopener">Focal</a> (CPC e CPM); WordStream 2025, citado por <a href="https://www.webtonic.io/blog/cleaning-services-google-ads-statistics" target="_blank" rel="noopener">Webtonic</a> (Google Search, limpeza). A OpenAI ainda não publica benchmark oficial: são números de agências e testes independentes, para direção e não como meta. Com 35 cliques, o piloto também é amostra pequena.</p>
+  </div>
+  <details class="more" open><summary>As 3 hipóteses do Ciclo 1</summary>
     <div class="tbw"><table class="tb"><thead><tr><th>Hipótese</th><th>Valida se</th><th>Refuta se</th></tr></thead><tbody>
       <tr><td><b>Público</b><small>um dos 3 gera lead qualificado barato</small></td><td>Lead qualificado a até US$ 200 em um braço</td><td>Nenhum lead qualificado até 15/12</td></tr>
       <tr><td><b>Lance por conversão</b><small>o objetivo de formulário entrega com verba pequena</small></td><td>US$ 3,50 por dia ou mais e CPC até US$ 4,50</td><td>Abaixo de US$ 1,25 por dia</td></tr>
@@ -1037,7 +1061,39 @@ details.more[open]{padding-bottom:18px} details.more .tbw{margin-top:6px} detail
     </tbody></table></div>
     <p class="note">Bing: exports de 18/11 a 01/12. ChatGPT Ads: API da OpenAI, leitura de 01/12. Com 35 cliques, o piloto indica direção e não prova.</p>
   </details>
-</div></section>
+</div><script>
+(function(){
+  var P=[
+    {k:"s1",t:"Semana 1 · 17 a 24/11",i:1047,c:13,g:34.58,v:1},
+    {k:"s2",t:"Semana 2 · 25/11 a 01/12",i:1357,c:22,g:69.05,v:0},
+    {k:"pil",t:"Piloto inteiro · 17/11 a 01/12",i:2404,c:35,g:103.63,v:1}
+  ];
+  var A=document.getElementById("gA"),B=document.getElementById("gB"),K=document.getElementById("gK");
+  if(!A)return;
+  P.forEach(function(p){A.add(new Option(p.t,p.k));B.add(new Option(p.t,p.k));});
+  A.value="s2";B.value="s1";
+  function n(x,d){return x.toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function m(p){return{imp:p.i,clk:p.c,cpc:p.c?p.g/p.c:0,ctr:p.i?p.c/p.i*100:0,cost:p.g,conv:p.v};}
+  var F=[["imp","Impressões",function(x){return n(x)},1],["clk","Cliques",function(x){return n(x)},1],["cpc","CPC",function(x){return"US$ "+n(x,2)},-1],
+         ["ctr","CTR",function(x){return n(x,2)+"%"},1],["cost","Custo",function(x){return"US$ "+n(x,2)},0],["conv","Conversões",function(x){return n(x)},1]];
+  function g(k){for(var i=0;i<P.length;i++)if(P[i].k===k)return P[i];}
+  function r(){
+    var a=m(g(A.value)),b=m(g(B.value)),h="";
+    F.forEach(function(f){
+      var va=a[f[0]],vb=b[f[0]],d="",cl="nt";
+      if(A.value!==B.value){
+        if(vb===0){d=va===0?"igual":"novo";}
+        else{var pc=(va/vb-1)*100;d=(pc>0?"+":"")+n(pc,0)+"%";}
+        if(f[3]!==0&&va!==vb){cl=((va>vb)===(f[3]>0))?"up":"dn";}
+      }
+      h+='<div><b>'+f[2](va)+'</b><span>'+f[1]+'</span>'+(d?'<em class="'+cl+'">'+d+' vs '+f[2](vb)+'</em>':'')+'</div>';
+    });
+    K.innerHTML=h;
+  }
+  A.onchange=r;B.onchange=r;r();
+})();
+</script>
+</section>
 
 <!-- ============ MAPAS (copiado do planning, sem alteração) ============ -->
 <section class="band lt" id="local"><div class="wrap">
