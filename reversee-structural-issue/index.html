@@ -296,25 +296,25 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <div class="wrap">
     <img class="logo" src="assets/logo-v4-white-t.png" alt="V4 Company" width="178" height="46">
     <span class="kicker">Relatório de inviabilidade técnica · 02/12/2026</span>
-    <h1>O site não comporta<br><span class="gold">o projeto aprovado.</span></h1>
-    <p class="sub">O site da Reversee é uma SPA React/Vite entregue como shell vazio e publicada por FTP de build compilado. A arquitetura exige correção de código antes de qualquer trabalho de SEO, AIO ou GEO. O modelo de acesso impede essa correção. Este relatório mostra onde o site quebra, o que precisa ser corrigido e o que isso condiciona.</p>
+    <h1>Não falta tecnologia.<br><span class="gold">Falta ambiente.</span></h1>
+    <p class="sub">O site da Reversee é uma SPA React/Vite publicada por FTP de build compilado. A parte de React tem solução conhecida: prerender, SSR ou geração estática. O que não existe é o ambiente para executar qualquer uma delas. Sem repositório, sem staging, sem pipeline e sem acesso ao servidor, o projeto não tem onde acontecer.</p>
     <div class="cover-meta">
       <div><b>Cliente</b> · Reversee, Soluções em Tecnologia Reversa</div>
       <div><b>Projeto</b> · SEO + AIO + GEO · 345902</div>
       <div><b>Base</b> · auditoria de nov/2026 e medições de 02/12/2026</div>
     </div>
     <div class="kpis">
-      <div class="kpi"><div class="v">3</div><div class="l">bloqueios estruturais independentes: arquitetura, acesso e conteúdo</div></div>
+      <div class="kpi"><div class="v">0<small>/4</small></div><div class="l">camadas de engenharia disponíveis: repositório, build, staging e servidor</div></div>
       <div class="kpi bad"><div class="v">17<small>/18</small></div><div class="l">entregas do plano sem caminho técnico completo hoje</div></div>
       <div class="kpi"><div class="v">90 a 150<small> h</small></div><div class="l">de correção de base fora do escopo aprovado</div></div>
-      <div class="kpi"><div class="v">2.108<small> B</small></div><div class="l">de HTML entregue ao crawler em qualquer URL do site</div></div>
+      <div class="kpi"><div class="v">1<small> via</small></div><div class="l">de publicação: FTP manual de um build já compilado</div></div>
     </div>
   </div>
 </header>
 
 <nav class="toc"><div class="toc-in">
   <a href="#sumario">Sumário</a>
-  <a href="#arquitetura">Arquitetura</a>
+  <a href="#arquitetura">Dívida técnica</a>
   <a href="#acesso">Acesso</a>
   <a href="#naturezas">Naturezas</a>
   <a href="#matriz">Matriz</a>
@@ -326,19 +326,19 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <!-- ============ 01 SUMÁRIO ============ -->
 <section class="band lt" id="sumario"><div class="wrap">
   <div class="eyebrow rv"><b>01</b>Sumário executivo</div>
-  <h2 class="h2 rv">O projeto não é inviável. O site, como está, é.</h2>
-  <p class="lead rv">O plano de 90 dias foi aprovado com uma premissa implícita: existiria um ambiente onde aplicar as mudanças. A verificação de 02/12 mostra que esse ambiente não existe. A causa não é operacional, é estrutural, e se divide em três bloqueios independentes. Cada um sozinho já impede a execução.</p>
+  <h2 class="h2 rv">O projeto não é inviável. O ambiente, como está, é.</h2>
+  <p class="lead rv">O plano de 90 dias foi aprovado com uma premissa implícita: existiria um ambiente de engenharia onde aplicar as mudanças. A verificação de 02/12 mostra que ele não existe. React tem solução conhecida. O que falta é onde executar essa solução.</p>
 
   <div class="three">
     <div class="card rv d1">
-      <span class="k">Bloqueio 1 · Arquitetura</span>
-      <h3>Uma aplicação, não um site</h3>
-      <p>A SPA devolve o mesmo HTML de 2.108 bytes para todas as URLs. Nenhuma rota tem título, H1, conteúdo ou canonical próprios. Renderização, rotas e metadados vivem no navegador.</p>
+      <span class="k">Bloqueio 1 · Ambiente</span>
+      <h3>Sem repo, staging ou rollback</h3>
+      <p>A publicação é manual por FTP de um build compilado. Não há repositório, build reproduzível, staging, pipeline nem acesso ao IIS. É o bloqueio que impede todos os outros de serem resolvidos.</p>
     </div>
     <div class="card rv d2">
-      <span class="k">Bloqueio 2 · Acesso</span>
-      <h3>Build compilado por FTP</h3>
-      <p>Sem repositório, sem build reproduzível, sem staging, sem rollback. Só o artefato final é acessível, e ele é sobrescrito pelo próximo build do fornecedor.</p>
+      <span class="k">Bloqueio 2 · Arquitetura</span>
+      <h3>SPA com dívida conhecida</h3>
+      <p>O site devolve o mesmo HTML para todas as URLs. Tem solução de mercado, mas a solução é código, e código exige o ambiente acima.</p>
     </div>
     <div class="card rv d3">
       <span class="k">Bloqueio 3 · Conteúdo e medição</span>
@@ -347,13 +347,13 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     </div>
   </div>
 
-  <div class="warnbar rv"><b>O veredito em uma frase:</b> nenhuma das 18 entregas do plano pode ser aplicada sem corrigir antes a base técnica do site, e a base técnica não pode ser corrigida pelo único acesso disponível.</div>
+  <div class="warnbar rv"><b>O veredito em uma frase:</b> nenhuma das 18 entregas do plano pode ser aplicada sem um ambiente de engenharia, e esse ambiente não existe. Não é falta de acesso a um arquivo. É falta de acesso ao processo que produz o arquivo.</div>
 
   <div class="two">
     <div class="card rv d1">
       <span class="k">O que isso significa para o escopo</span>
       <h3>A correção de base não está no plano</h3>
-      <p>São 90 a 150 horas de engenharia que precisam de dono, prazo e verba antes da primeira entrega de SEO. Sem isso, o plano aprovado descreve um trabalho que o site não aceita.</p>
+      <p>São 90 a 150 horas de engenharia que precisam de dono, prazo e verba antes da primeira entrega de SEO. Sem isso, o plano aprovado descreve um trabalho que o ambiente não aceita.</p>
     </div>
     <div class="card rv d2">
       <span class="k">O que isso significa para o resultado</span>
@@ -367,9 +367,9 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
 <!-- ============ 02 ARQUITETURA ============ -->
 <section class="band dk" id="arquitetura"><div class="wrap">
-  <div class="eyebrow rv"><b>02</b>Arquitetura do site</div>
-  <h2 class="h2 rv">Antes de SEO, o site precisa ser um site.</h2>
-  <p class="lead rv">React e Vite não são o problema. O problema é o modelo de entrega escolhido: uma aplicação que renderiza tudo no cliente e devolve o mesmo documento para qualquer endereço. Para um navegador, funciona. Para um buscador, é uma página só. Para um crawler de IA, é uma página vazia.</p>
+  <div class="eyebrow rv"><b>02</b>A dívida técnica</div>
+  <h2 class="h2 rv">Sabemos o que corrigir.<br>O que falta é onde.</h2>
+  <p class="lead rv">Uma SPA React/Vite tem três caminhos conhecidos para SEO: prerender no build, SSR ou geração estática. Todos custam trabalho e todos são executáveis. O problema não é escolher o caminho. É que não existe o ambiente onde essa engenharia acontece.</p>
 
   <div class="stack">
     <div class="layer blocked rv d1"><div class="n">01</div><div><h4>Conteúdo</h4><p>Existe no plano editorial. Não existe no site: não há CMS nem repositório de conteúdo.</p></div><div class="st">Sem camada</div></div>
@@ -408,26 +408,27 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <div class="path rv d3"><div class="k">Caminho C</div><h4>Dynamic rendering</h4><p>Um serviço intermediário detecta o crawler e serve HTML pré-renderizado. É paliativo e adiciona um ponto de falha.</p><div class="req">Exige<b>Infraestrutura extra e manutenção contínua</b></div></div>
   </div>
 
-  <div class="insight rv"><b>Nenhum dos três caminhos é configuração.</b> Os três são mudança de código, e código exige repositório, build e deploy. É exatamente onde o acesso atual termina.</div>
+  <div class="insight rv"><b>Os três caminhos são engenharia conhecida</b>, executada em qualquer projeto React que precise de SEO. Todos exigem as mesmas quatro coisas: repositório, build, staging e deploy. Nenhuma delas existe hoje.</div>
 
-  <div class="warnbar rv"><b>Sem um desses três caminhos, SEO, AIO e GEO não têm onde acontecer.</b> O site pode receber arquivos, mas não pode ser lido.</div>
+  <div class="warnbar rv"><b>O problema não é React. É que não há onde corrigir React.</b> Sem os quatro itens acima, a dívida técnica não pode ser paga, independentemente de quantas horas o projeto tenha.</div>
 </div></section>
 
 <!-- ============ 03 ACESSO ============ -->
 <section class="band dk d2" id="acesso"><div class="wrap">
   <div class="eyebrow rv"><b>03</b>A via de acesso</div>
-  <h2 class="h2 rv">O único acesso disponível é o penúltimo passo do pipeline.</h2>
+  <h2 class="h2 rv">O único acesso disponível é um arquivo no meio do pipeline.</h2>
   <p class="lead rv">FTP é um protocolo de transferência de arquivos. Ele não versiona, não compila, não testa, não reverte e não configura servidor. Para um site estático, bastava. Para uma SPA em IIS que precisa de renderização por rota, não alcança nenhuma das camadas que importam.</p>
 
   <div class="stack">
     <div class="layer blocked rv d1"><div class="n">01</div><div><h4>Código-fonte</h4><p>React + Vite. Componentes, rotas, templates, metadados.</p></div><div class="st">Sem acesso</div></div>
     <div class="layer blocked rv d1"><div class="n">02</div><div><h4>Build</h4><p>Node, comandos, variáveis de ambiente. O que transforma código em site.</p></div><div class="st">Sem acesso</div></div>
-    <div class="layer target rv d2"><div class="n">03</div><div><h4>Artefato compilado</h4><p><span class="mono" style="font-size:12.5px">dist/</span>, com HTML, JS, CSS e imagens já processados.</p></div><div class="st">Único ponto do FTP</div></div>
-    <div class="layer blocked rv d3"><div class="n">04</div><div><h4>Servidor</h4><p>IIS: rewrite, 404, headers, cache, HTTP/2, compressão.</p></div><div class="st">Sem acesso</div></div>
-    <div class="layer blocked rv d3"><div class="n">05</div><div><h4>Borda</h4><p>DNS, TLS, redirects de host e HSTS.</p></div><div class="st">Sem acesso</div></div>
+    <div class="layer blocked rv d2"><div class="n">03</div><div><h4>Staging</h4><p>Onde a mudança é testada antes de chegar ao usuário. Não existe.</p></div><div class="st">Não existe</div></div>
+    <div class="layer target rv d2"><div class="n">04</div><div><h4>Artefato compilado</h4><p><span class="mono" style="font-size:12.5px">dist/</span>, com HTML, JS, CSS e imagens já processados.</p></div><div class="st">Único ponto do FTP</div></div>
+    <div class="layer blocked rv d3"><div class="n">05</div><div><h4>Servidor</h4><p>IIS: rewrite, 404, headers, cache, HTTP/2, compressão.</p></div><div class="st">Sem acesso</div></div>
+    <div class="layer blocked rv d3"><div class="n">06</div><div><h4>Borda</h4><p>DNS, TLS, redirects de host e HSTS.</p></div><div class="st">Sem acesso</div></div>
   </div>
 
-  <div class="insight rv"><b>O site não é uma pasta, é um pipeline.</b> O FTP entrega na penúltima etapa e cobra o preço de todas as anteriores: sem origem, sem teste, sem volta.</div>
+  <div class="insight rv"><b>O site não é uma pasta, é um pipeline.</b> O FTP entrega no meio do caminho e cobra o preço de todas as etapas anteriores: sem origem, sem teste, sem volta.</div>
 
   <div class="vs">
     <div class="box yes rv d1">
@@ -511,7 +512,7 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <section class="band dk" id="matriz"><div class="wrap">
   <div class="eyebrow rv"><b>05</b>Matriz de viabilidade</div>
   <h2 class="h2 rv">Entrega por entrega:<br>o que trava e por quê.</h2>
-  <p class="lead rv">Dezoito entregas previstas no plano de 90 dias, classificadas pelo que realmente exigem para existir. Bloqueada não significa difícil: significa que não há caminho técnico com a arquitetura e o acesso atuais.</p>
+  <p class="lead rv">Dezoito entregas previstas no plano de 90 dias, classificadas pelo que realmente exigem para existir. Bloqueada não significa difícil: significa que não há caminho técnico com o ambiente e o acesso atuais.</p>
 
   <div class="mxsum">
     <div class="mxs ok rv d1"><div class="v">1</div><div class="l">viável hoje</div></div>
@@ -722,7 +723,7 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <section class="band dk d2" id="correcoes"><div class="wrap">
   <div class="eyebrow rv"><b>07</b>Correção necessária</div>
   <h2 class="h2 rv">O que precisa ser corrigido no site.</h2>
-  <p class="lead rv">Oito correções de base. Nenhuma é SEO. Todas são pré-requisito para SEO, AIO e GEO existirem. A ordem importa: cada uma destrava a seguinte e, sem a primeira, as outras não têm onde acontecer.</p>
+  <p class="lead rv">Oito correções de base. Nenhuma é SEO e nenhuma é invenção: são tarefas de engenharia padrão em qualquer projeto React que precise de busca. A ordem importa, e as duas primeiras são as que tornam as outras seis possíveis.</p>
 
   <div class="fixes rv">
     <div class="fix">
@@ -772,7 +773,7 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     </div>
   </div>
 
-  <div class="insight rv"><b>A correção de base não é retrabalho do projeto de SEO.</b> É a condição de existência dele. Nenhuma agência aplica SEO em uma SPA sem acesso ao código, porque o máximo que consegue produzir é recomendação.</div>
+  <div class="insight rv"><b>As correções 01, 03 e 07 são de ambiente. As demais são de código.</b> Sem as primeiras, as segundas não podem ser executadas, mesmo sendo engenharia conhecida. É isso que separa uma dívida técnica de um bloqueio: a dívida tem solução, o bloqueio impede a solução.</div>
 
   <div class="tbw rv">
     <table class="tb">
@@ -794,20 +795,20 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <section class="band lt" id="condicoes"><div class="wrap">
   <div class="eyebrow rv"><b>08</b>Condições de início</div>
   <h2 class="h2 rv">Três condições. Sem elas, não existe data de início.</h2>
-  <p class="lead rv">O projeto pode começar assim que as três condições estiverem fechadas. Não é uma questão de prioridade ou de vontade: é uma questão de o site aceitar o trabalho.</p>
+  <p class="lead rv">O projeto pode começar assim que as três condições estiverem fechadas. Não é uma questão de prioridade ou de vontade: é uma questão de o ambiente aceitar o trabalho.</p>
 
   <div class="gates">
     <div class="gate rv d1">
       <div class="n">Condição 1</div>
-      <h3>Arquitetura</h3>
-      <p>Repositório acessível, build reproduzível e caminho de renderização definido, seja SSR ou prerender no build.</p>
-      <div class="d">Destrava<b>mudanças no app e publicação de conteúdo</b></div>
+      <h3>Ambiente</h3>
+      <p>Repositório acessível, build reproduzível, staging espelhando produção e deploy com rollback em menos de 15 minutos.</p>
+      <div class="d">Destrava<b>qualquer mudança de código, inclusive prerender e SSR</b></div>
     </div>
     <div class="gate rv d2">
       <div class="n">Condição 2</div>
       <h3>Servidor</h3>
-      <p>IIS com allowlist de rotas, 404 real, headers, cache configurados e um staging que espelhe produção.</p>
-      <div class="d">Destrava<b>arquivos estáticos e regras de servidor</b></div>
+      <p>IIS com allowlist de rotas, 404 real, headers, cache, Brotli, HTTP/2 e acesso ao DNS para os 301 de host.</p>
+      <div class="d">Destrava<b>arquivos estáticos e regras de infraestrutura</b></div>
     </div>
     <div class="gate rv d3">
       <div class="n">Condição 3</div>
@@ -852,8 +853,8 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
 
   <div class="cta rv">
-    <h3>SEO, AIO e GEO funcionam.<br>O que falta é um site onde eles possam existir.</h3>
-    <p>Enquanto a arquitetura for um shell vazio e o único acesso for FTP de build compilado, o projeto produz arquivos, não visibilidade. A decisão desta semana é sobre qual dos dois a Reversee vai receber.</p>
+    <h3>SEO, AIO e GEO funcionam.<br>React tem solução. O que falta é ambiente.</h3>
+    <p>Prerender, SSR e geração estática são engenharia conhecida. Nenhuma delas acontece sem repositório, build, staging e acesso ao servidor. A decisão desta semana é sobre criar esse ambiente ou renegociar o escopo.</p>
   </div>
 </div></section>
 
