@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Relatório técnico de ambiente | Reversee</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Ubuntu:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0E0E0C;--ink2:#1A1814;--ink3:#26221B;--line:#34302A;
+  --paper:#F6F3EC;--paper2:#ECE7DA;--white:#FFFFFF;
+  --gold:#C9A96E;--gold-d:#7A5C22;--gold-s:#F3ECDB;
+  --red:#E50914;--red-d:#B40710;
+  --ok:#1F7A4D;--ok-bg:#E5F4EC;--warn:#A1670A;--warn-bg:#FDF3E3;--bad:#A1121C;--bad-bg:#FBEAEC;
+  --mute:#A9A396;--mute2:#5E5A50;
+  --radius:20px;--shadow:0 1px 2px rgba(0,0,0,.05),0 18px 40px -22px rgba(0,0,0,.35);
+  --font-d:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Ubuntu',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.025em;line-height:1.05}
+.gold{color:var(--gold)}
+.mono{font-family:'JetBrains Mono',monospace}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--red));z-index:90}
+
+/* ---------- capa ---------- */
+.cover{position:relative;overflow:hidden;color:#fff;padding:84px 0 60px;background:radial-gradient(900px 420px at 82% -8%,rgba(201,169,110,.26),transparent 62%),radial-gradient(700px 380px at -5% 108%,rgba(229,9,20,.14),transparent 60%),linear-gradient(135deg,#0A0A09,#16130E 55%,#241E14)}
+.cover::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.cover .wrap{position:relative;z-index:1}
+.cover .logo{display:block;height:46px;width:auto;margin:0 0 30px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,.4);padding:9px 16px;border-radius:100px}
+.kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.cover h1{font-size:clamp(38px,6.2vw,78px);font-weight:800;line-height:.99;margin:28px 0 20px;max-width:1020px}
+.cover .sub{font-size:clamp(17px,1.8vw,21px);color:#CFC9BC;max-width:820px;font-weight:300}
+.cover-meta{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:26px;font-size:14px;color:#A9A396}
+.cover-meta b{color:#fff;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.kpi{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px 22px 20px;backdrop-filter:blur(8px)}
+.kpi .v{font:800 clamp(32px,4.2vw,48px)/1 var(--font-d);letter-spacing:-.04em;color:#fff}
+.kpi .v small{font-size:.42em;color:var(--gold);letter-spacing:0;margin-left:2px}
+.kpi .l{margin-top:10px;font-size:13.5px;color:#BDB7AA;line-height:1.38}
+.kpi.bad .v{color:#FF8C93}
+.kpi.bad .v small{color:#FF8C93}
+
+/* ---------- navegação ---------- */
+.toc{position:sticky;top:0;z-index:80;background:rgba(246,243,236,.94);backdrop-filter:blur(14px);border-bottom:1px solid #E4DFD2}
+.toc-in{max-width:1180px;margin:0 auto;padding:10px 28px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.toc-in::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:13px;font-weight:500;color:var(--mute2);text-decoration:none;padding:8px 13px;border-radius:9px;white-space:nowrap;transition:.2s}
+.toc a:hover{background:var(--paper2);color:var(--ink)}
+.toc a.on{background:var(--ink);color:#fff}
+
+/* ---------- seções ---------- */
+section.band{padding:88px 0}
+.dk{background:var(--ink);color:var(--paper)}
+.lt{background:var(--paper);color:var(--ink)}
+.dk.d2{background:linear-gradient(180deg,var(--ink),#15120D)}
+section.band.dk+section.band.dk{border-top:1px solid var(--line)}
+.eyebrow{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);display:flex;align-items:center;gap:12px}
+.dk .eyebrow{color:var(--gold)}
+.eyebrow b{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid currentColor;border-radius:9px;font-weight:500;letter-spacing:0}
+.h2{font-size:clamp(32px,4.5vw,56px);font-weight:800;margin:20px 0 14px;max-width:960px}
+.lead{font-size:clamp(17px,1.65vw,20px);color:var(--mute2);max-width:780px;font-weight:300}
+.dk .lead{color:#B9B3A6}
+.note{margin-top:22px;font-size:13px;color:var(--mute2);max-width:920px;line-height:1.5}
+.dk .note{color:#8F897C}
+
+/* ---------- blocos ---------- */
+.three{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.two{margin-top:38px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--white);border:1px solid #E4DFD2;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{font:800 20px/1.15 var(--font-d);letter-spacing:-.02em;margin-bottom:8px}
+.card p{font-size:14.5px;color:var(--mute2);line-height:1.5}
+.card .k{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold-d);text-transform:uppercase;display:block;margin-bottom:10px}
+.dk .card{background:var(--ink3);border-color:var(--line);box-shadow:none}
+.dk .card p{color:#B3AD9F}.dk .card .k{color:var(--gold)}
+.insight{margin-top:30px;border-left:4px solid var(--gold);background:var(--gold-s);border-radius:0 16px 16px 0;padding:20px 24px;font-size:16px;color:#3B3322;max-width:960px}
+.insight b{color:#1A1405}
+.dk .insight{background:rgba(201,169,110,.12);color:#E7DFC9}.dk .insight b{color:#fff}
+.warnbar{margin-top:22px;border-left:4px solid var(--red);background:var(--bad-bg);border-radius:0 16px 16px 0;padding:18px 22px;font-size:15.5px;color:#4A1A1E;max-width:960px}
+.dk .warnbar{background:rgba(229,9,20,.12);color:#F2C6C9;border-color:var(--red)}
+
+/* ---------- resumo destacado ---------- */
+.hl{margin-top:34px;border:1px solid #D9C79E;background:linear-gradient(135deg,#FBF6EA,#F3ECDB);border-radius:26px;padding:32px 34px;box-shadow:0 18px 40px -26px rgba(122,92,34,.45)}
+.hl .tag{display:inline-block;font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#7A5C22;border:1px solid #D9C79E;padding:7px 11px;border-radius:100px;margin-bottom:16px}
+.hl h3{font:800 clamp(22px,2.6vw,30px)/1.15 var(--font-d);letter-spacing:-.03em;color:#1A1405;max-width:900px}
+.hl p{margin-top:10px;font-size:16px;color:#3B3322;max-width:940px}
+.hl .fca{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.hl .fca div{background:rgba(255,255,255,.62);border:1px solid #E4D6B4;border-radius:16px;padding:16px}
+.hl .fca b{display:block;font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#7A5C22;margin-bottom:7px}
+.hl .fca span{font-size:14px;color:#3B3322;line-height:1.45}
+.hl .hl-foot{margin-top:20px;padding-top:16px;border-top:1px solid #E4D6B4;font-size:13px;color:#5E5A50}
+
+/* ---------- chips ---------- */
+.chipst{display:inline-block;font:600 10.5px/1 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:100px;white-space:nowrap}
+.s-ok{background:var(--ok-bg);color:var(--ok)}.s-wip{background:var(--gold-s);color:var(--gold-d)}.s-chk{background:var(--warn-bg);color:var(--warn)}.s-bad{background:var(--bad-bg);color:var(--bad)}
+.dk .s-ok{background:rgba(31,122,77,.28);color:#7EE0B0}.dk .s-wip{background:rgba(201,169,110,.2);color:var(--gold)}.dk .s-chk{background:rgba(224,160,40,.2);color:#F3C877}.dk .s-bad{background:rgba(229,9,20,.2);color:#FF8C93}
+
+/* ---------- tabelas claras ---------- */
+.tbw{margin-top:30px;overflow-x:auto;border-radius:var(--radius);border:1px solid #E4DFD2;background:var(--white);box-shadow:var(--shadow)}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+table.tb th{font:600 10.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:14px 16px;color:var(--gold-d);border-bottom:1px solid #E4DFD2;background:var(--paper)}
+table.tb td{padding:12px 16px;border-bottom:1px solid #EFEBDF;vertical-align:top;color:#3A362E;line-height:1.45}
+table.tb tr:last-child td{border-bottom:none}
+table.tb td b{color:var(--ink)}
+table.tb code{font:500 12.5px/1.4 'JetBrains Mono',monospace;background:var(--paper);padding:2px 6px;border-radius:5px;color:#3A362E}
+table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tb td.c{text-align:center}
+table.tb tr.total td{background:rgba(201,169,110,.12);font-weight:600;color:var(--ink)}
+table.tb td .sm{display:block;font-size:11.5px;color:#7A7568;margin-top:3px}
+
+/* ---------- tabelas escuras ---------- */
+.tbw-d{margin-top:30px;overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--ink2)}
+table.tbd{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+table.tbd th{font:600 10px/1.3 'JetBrains Mono',monospace;letter-spacing:.11em;text-transform:uppercase;text-align:left;padding:14px 16px;color:var(--gold);border-bottom:1px solid var(--line);background:#14110D}
+table.tbd td{padding:13px 16px;border-bottom:1px solid #2A251C;vertical-align:top;color:#D4CEC1;line-height:1.45}
+table.tbd tr:last-child td{border-bottom:none}
+table.tbd td b{color:#fff;font-weight:500}
+table.tbd td .sm{display:block;font-size:11.5px;color:#8F897C;margin-top:3px}
+
+/* ---------- cadeia ---------- */
+.chain{margin-top:34px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.chain .step{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,var(--ink2),#14110D)}
+.chain .step .n{font:700 11px/1 'JetBrains Mono',monospace;color:var(--gold);letter-spacing:.1em}
+.chain .step h4{font:700 14.5px/1.25 var(--font-d);color:#fff;margin-top:8px}
+.chain .step p{font-size:12.5px;color:#9F998C;line-height:1.4;margin-top:5px}
+.chain .step.bad{border-color:rgba(229,9,20,.28);background:linear-gradient(180deg,#241416,#1A1112)}
+.chain .step.bad .n{color:#FF8C93}
+
+/* ---------- correções ---------- */
+.fixes{margin-top:32px;border:1px solid #E4DFD2;border-radius:var(--radius);overflow:hidden;background:var(--white);box-shadow:var(--shadow)}
+.fix{display:grid;grid-template-columns:46px 1fr 132px;gap:6px 16px;padding:17px 22px;border-bottom:1px solid #EFEBDF;align-items:start}
+.fix:last-child{border-bottom:0}
+.fix .n{font:700 13px/1.5 'JetBrains Mono',monospace;color:var(--gold-d)}
+.fix h4{font:700 16.5px/1.25 var(--font-d);color:var(--ink)}
+.fix p{font-size:13.5px;color:var(--mute2);line-height:1.45;margin-top:3px;max-width:760px}
+.fix .meta{text-align:right}
+.fix .h{font:600 13px/1 'JetBrains Mono',monospace;color:var(--gold-d);white-space:nowrap}
+.fix .who{display:block;font-size:11.5px;color:#7A7568;margin-top:7px}
+.fix.total{background:rgba(201,169,110,.12)}
+.fix.total .n{color:var(--gold-d)}
+.fix.total .h{font:800 22px/1 var(--font-d);letter-spacing:-.02em;color:var(--ink)}
+
+/* ---------- decisão ---------- */
+.asks{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ask{background:var(--white);border:1px solid #E4DFD2;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.ask .d{font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+.ask h3{font:800 19px/1.2 var(--font-d);letter-spacing:-.02em}
+.ask p{font-size:14px;color:var(--mute2);line-height:1.45}
+.ask .who{margin-top:auto;padding-top:12px;border-top:1px solid #EFEBDF;font-size:12.5px;color:var(--mute2)}
+.cta{margin-top:44px;background:linear-gradient(135deg,#C9A96E,#E2C58D);color:#1A1405;border-radius:28px;padding:44px 42px}
+.cta h3{font:800 clamp(28px,4vw,48px)/1.05 var(--font-d);letter-spacing:-.035em;max-width:980px}
+.cta p{margin-top:16px;font-size:17px;max-width:760px}
+
+/* ---------- assinaturas ---------- */
+.sig{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sig .box{border:1px solid #D9D2C2;border-radius:16px;padding:20px;background:var(--white)}
+.sig .role{font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.sig .line{margin-top:34px;border-top:1px solid #BDB5A4;padding-top:8px;font-size:12.5px;color:var(--mute2)}
+.sig .name{font:700 14px/1.3 var(--font-d);color:var(--ink);margin-top:8px}
+
+/* ---------- anexo ---------- */
+.anx{margin-top:30px;border:1px solid #E4DFD2;border-radius:16px;background:var(--white);overflow:hidden}
+.anx summary{cursor:pointer;padding:16px 20px;font:700 15px/1.3 var(--font-d);color:var(--ink);background:var(--paper);border-bottom:1px solid #E4DFD2;list-style:none}
+.anx summary::-webkit-details-marker{display:none}
+.anx summary::after{content:'+';float:right;font:600 18px/1 'JetBrains Mono',monospace;color:var(--gold-d)}
+.anx[open] summary::after{content:'-'}
+.anx .body{padding:18px 20px}
+.anx .body p{font-size:14px;color:var(--mute2);line-height:1.5;margin-bottom:10px}
+.anx .body p:last-child{margin-bottom:0}
+.anx .body code{font:500 12.5px/1.4 'JetBrains Mono',monospace;background:var(--paper);padding:2px 6px;border-radius:5px}
+
+/* ---------- rodapé ---------- */
+.foot{padding:36px 0 54px;background:var(--ink);color:#8F897C;font-size:13px;border-top:1px solid #1F1B14}
+.foot b{color:#CFC9BC;font-weight:500}
+.foot a{color:#E2C58D;text-decoration:none}
+
+/* ---------- animações ---------- */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .d1{transition-delay:.06s}.js .d2{transition-delay:.12s}.js .d3{transition-delay:.18s}.js .d4{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:980px){
+  section.band{padding:68px 0}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .three,.two,.asks,.hl .fca{grid-template-columns:1fr 1fr}
+  .chain{grid-template-columns:1fr 1fr}
+  .fix{grid-template-columns:38px 1fr}
+  .fix .meta{grid-column:2;text-align:left;display:flex;gap:12px;align-items:baseline;margin-top:4px}
+  .fix .who{margin-top:0}
+  .sig{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  table.tb,table.tbd{min-width:0;display:block;width:100%}
+  table.tb thead,table.tbd thead{display:none}
+  table.tb tbody,table.tbd tbody,
+  table.tb tr,table.tbd tr,
+  table.tb td,table.tbd td{display:block;width:auto!important;text-align:left}
+  table.tb tr{padding:14px 16px;border-bottom:1px solid #EFEBDF}
+  table.tbd tr{padding:15px 16px;border-bottom:1px solid #2A251C}
+  table.tb tr:last-child,table.tbd tr:last-child{border-bottom:0}
+  table.tb td,table.tbd td{border:0;padding:0 0 8px}
+  table.tb td:last-child,table.tbd td:last-child{padding-bottom:0}
+  table.tb td::before,table.tbd td::before{content:attr(data-label);display:block;font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-bottom:5px}
+  table.tbd td::before{color:var(--gold)}
+  table.tb td.n{text-align:left}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .kicker{font-size:10px;letter-spacing:.12em;white-space:nowrap;padding:8px 13px}
+  .kpis,.three,.two,.asks,.hl .fca,.chain{grid-template-columns:1fr}
+  .cover{padding:58px 0 50px}
+  .cover .logo{height:38px}
+  .hl{padding:24px 20px}
+  .cta{padding:32px 24px}
+}
+@media print{
+  .toc,.progress{display:none}
+  body{background:#fff}
+  section.band{padding:28px 0;break-inside:avoid}
+  .cover{break-after:page}
+  .anx[open] summary::after{content:''}
+}
+</style>
+<style>
+/* ---------- controle do documento ---------- */
+.docmeta{margin-top:28px;overflow-x:auto;border-radius:var(--radius);border:1px solid #E4DFD2;background:var(--white);box-shadow:var(--shadow)}
+table.dm{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+table.dm td{padding:12px 18px;border-bottom:1px solid #EFEBDF;vertical-align:top;color:#3A362E;line-height:1.45}
+table.dm tr:last-child td{border-bottom:none}
+table.dm td:first-child{width:24%;font:600 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);background:var(--paper)}
+.nw{white-space:nowrap}
+@media (max-width:760px){
+  table.dm{min-width:0;display:block}
+  table.dm tbody,table.dm tr,table.dm td{display:block;width:auto}
+  table.dm tr{padding:12px 16px;border-bottom:1px solid #EFEBDF}
+  table.dm tr:last-child{border-bottom:0}
+  table.dm td{border:0;padding:0 0 6px}
+  table.dm td:first-child{background:none;padding:0 0 4px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+
+<!-- ============ CAPA ============ -->
+<header class="cover">
+  <div class="wrap">
+    <img class="logo" src="assets/logo-v4-white-t.png" alt="V4 Company" width="178" height="46">
+    <span class="kicker">Relatório técnico · 03/12/2026</span>
+    <h1>O ambiente atual não é operável.<br><span class="gold">É necessário mudar o ambiente.</span></h1>
+    <p class="sub">Avaliação técnica do ambiente de publicação do site da Reversee. O site é funcional no navegador, mas não pode ser versionado, construído, testado, publicado com rollback ou configurado no servidor com os acessos disponíveis. Este relatório documenta o estado atual, a causa raiz, o ambiente-alvo e o plano de correção.</p>
+    <div class="cover-meta">
+      <div><b>Cliente</b> · Reversee</div>
+      <div><b>Projeto</b> · SEO + AIO + GEO (90 dias) · 345902</div>
+      <div><b>Workspace</b> · Red culture · 143905</div>
+      <div><b>Autor</b> · Marcos Luciano · Tech Lead SEO, AIO e GEO</div>
+      <div><b>Versão</b> · 1.0</div>
+      <div><b>Classificação</b> · Interno</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi bad"><div class="v">0<small>/4</small></div><div class="l">camadas de engenharia disponíveis: repositório, build, staging e servidor</div></div>
+      <div class="kpi bad"><div class="v">9</div><div class="l">lacunas de ambiente identificadas na avaliação</div></div>
+      <div class="kpi"><div class="v">8</div><div class="l">correções de base necessárias, com esforço de 90 a 150 h</div></div>
+      <div class="kpi"><div class="v">17<small>/18</small></div><div class="l">entregas do plano sem caminho técnico completo hoje</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ NAVEGAÇÃO ============ -->
+<nav class="toc"><div class="toc-in">
+  <a href="#controle">Controle</a>
+  <a href="#sumario">1. Sumário</a>
+  <a href="#escopo">2. Escopo</a>
+  <a href="#estado">3. Estado atual</a>
+  <a href="#causa">4. Causa raiz</a>
+  <a href="#alvo">5. Ambiente-alvo</a>
+  <a href="#plano">6. Plano</a>
+  <a href="#riscos">7. Riscos</a>
+  <a href="#viabilidade">8. Viabilidade</a>
+  <a href="#decisao">9. Decisão</a>
+  <a href="#anexo">Anexos</a>
+</div></nav>
+
+<!-- ============ 00 CONTROLE ============ -->
+<section class="band lt" id="controle"><div class="wrap">
+  <div class="eyebrow rv"><b>00</b>Controle do documento</div>
+  <h2 class="h2 rv">Identificação e escopo do relatório.</h2>
+  <p class="lead rv">Documento técnico de avaliação de ambiente e plano de correção. Não refaz a auditoria de SEO, AIO e GEO. Usa os achados da auditoria, as medições de 02/12/2026 e os artefatos do projeto para determinar o que precisa mudar no ambiente.</p>
+
+  <div class="docmeta rv">
+    <table class="dm">
+      <tbody>
+        <tr><td>Título</td><td>Relatório técnico de avaliação de ambiente e plano de correção</td></tr>
+        <tr><td>Cliente</td><td>Reversee, Soluções em Tecnologia Reversa</td></tr>
+        <tr><td>Projeto</td><td>SEO + AIO + GEO, 90 dias, ID 345902</td></tr>
+        <tr><td>Workspace</td><td>REVERSEE - Red culture, ID 143905</td></tr>
+        <tr><td>Autor</td><td>Marcos Luciano, Tech Lead SEO, AIO e GEO</td></tr>
+        <tr><td>Data de emissão</td><td>03/12/2026</td></tr>
+        <tr><td>Versão</td><td>1.0</td></tr>
+        <tr><td>Classificação</td><td>Interno. Uso restrito à liderança, ao Account e ao time técnico.</td></tr>
+        <tr><td>Status</td><td>Emitido para decisão</td></tr>
+        <tr><td>Fontes</td><td>Auditoria de novembro/2026, medições HTTP de 02/12/2026, plano de 90 dias, plano de ação de 25 itens, pacote F1+F2 e registros do projeto 345902</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Critério de leitura:</b> este relatório trata de ambiente, não de produto. O site, o visual, as URLs e a tecnologia React/Vite não são objeto de mudança. O objeto é a camada de engenharia que permite operar, testar, publicar e manter o site.</div>
+</div></section>
+
+<!-- ============ 01 SUMÁRIO ============ -->
+<section class="band dk" id="sumario"><div class="wrap">
+  <div class="eyebrow rv"><b>01</b>Sumário executivo</div>
+  <h2 class="h2 rv">Conclusão: o ambiente precisa ser mudado.</h2>
+  <p class="lead rv">A avaliação conclui que o ambiente atual não atende aos requisitos mínimos para operar o site e executar o plano de 90 dias. A mudança necessária é de ambiente. Não é de redesign, de conteúdo ou de tecnologia.</p>
+
+  <div class="hl rv">
+    <span class="tag">Conclusão da avaliação</span>
+    <h3>O site pode manter a tecnologia e o visual. O ambiente de engenharia precisa ser criado e formalizado.</h3>
+    <p>O ambiente atual entrega o site como um artefato compilado, publicado por FTP, sem repositório acessível, sem build reproduzível, sem staging, sem rollback e sem acesso ao IIS ou ao DNS. Esse modelo impede alteração estrutural, teste, reversão e configuração de servidor. É a causa raiz do bloqueio.</p>
+    <div class="fca">
+      <div><b>Fato</b><span>0 de 4 camadas de engenharia estão disponíveis. 9 lacunas foram identificadas. O site responde o mesmo HTML de 2.108 bytes em qualquer URL.</span></div>
+      <div><b>Causa</b><span>O site foi entregue como artefato compilado, sem repositório, build, staging, deploy com rollback, acesso ao IIS e owner. React e Vite são condição, não causa.</span></div>
+      <div><b>Ação</b><span>Mudar o ambiente e executar as 8 correções de base, com owner nomeado até 04/12 e pacote de acessos até 09/12.</span></div>
+    </div>
+    <div class="hl-foot"><b>Decisão solicitada:</b> aprovar a mudança de ambiente e as 8 correções de base, nomear o responsável técnico até 04/12 e liberar o pacote de acessos até 09/12.</div>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">Resultado por dimensão</h3>
+  <p class="lead rv" style="margin-top:10px">As nove dimensões abaixo formam o inventário mínimo de ambiente. O veredito indica se a dimensão permite ou impede a execução do plano.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>Dimensão</th><th>Situação atual</th><th>Veredito</th></tr></thead>
+      <tbody>
+        <tr><td><b>Repositório</b></td><td>Sem acesso ao código versionado e sem permissão de PR.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+        <tr><td><b>Build</b></td><td>Parcial, executado pelo fornecedor e não documentado.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+        <tr><td><b>Staging</b></td><td>Inexistente. Toda validação ocorre em produção.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+        <tr><td><b>Deploy e rollback</b></td><td>FTP manual de build compilado, sem histórico e sem volta.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+        <tr><td><b>IIS e web.config</b></td><td>Sem acesso ao servidor e sem gestão do rewrite.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+        <tr><td><b>DNS e TLS</b></td><td>Sem acesso. Quatro variantes de host respondem 200 sem 301.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+        <tr><td><b>CMS ou admin</b></td><td>Capturado pelo rewrite. Não há onde publicar conteúdo.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+        <tr><td><b>Medição</b></td><td>Acesso de proprietário a Search Console, GA4, GTM e Bing a confirmar.</td><td><span class="chipst s-chk">Alto</span></td></tr>
+        <tr><td><b>Owner técnico</b></td><td>Não definido. Sem nome, autonomia e SLA.</td><td><span class="chipst s-bad">Crítico</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Leitura para decisão:</b> o problema não se resolve com mais esforço sobre o FTP. Resolve-se com a criação do ambiente ou com a renegociação formal do escopo. As tarefas vencidas são consequência documentada na seção 3.6.</div>
+</div></section>
+<!-- ============ 02 ESCOPO ============ -->
+<section class="band lt" id="escopo"><div class="wrap">
+  <div class="eyebrow rv"><b>02</b>Escopo e método</div>
+  <h2 class="h2 rv">O que foi avaliado e como.</h2>
+  <p class="lead rv">A avaliação foi conduzida sobre o ambiente de publicação e os artefatos disponíveis do projeto. O objetivo foi determinar se esse ambiente permite executar o plano e identificar as mudanças necessárias.</p>
+
+  <div class="two">
+    <div class="card rv d1">
+      <span class="k">Dentro do escopo</span>
+      <h3>Ambiente e operação</h3>
+      <p>Site reversee.com.br, publicação, repositório, build, staging, deploy, IIS, DNS, TLS, CMS, medição, ownership e os artefatos do pacote F1+F2.</p>
+    </div>
+    <div class="card rv d2">
+      <span class="k">Fora do escopo</span>
+      <h3>Produto e conteúdo</h3>
+      <p>Redesign, troca de tecnologia, reescrita de conteúdo, campanhas de mídia e decisões de marca. Esses itens não são necessários para destravar a execução.</p>
+    </div>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Método</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Etapa</th><th>Procedimento</th><th>Fonte</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Revisão documental</b></td><td>Auditoria de novembro, plano de 90 dias, plano de ação de 25 itens e memo de escalonamento.</td><td>Documentos do projeto</td></tr>
+        <tr><td><b>2. Medição externa</b></td><td>Requisições HTTP sem JavaScript, inspeção de headers, variantes de host e sitemap.</td><td>Medição de 02/12/2026</td></tr>
+        <tr><td><b>3. Inventário de acessos</b></td><td>Verificação das camadas de repositório, build, staging, deploy, IIS, DNS, CMS, medição e owner.</td><td>Projeto 345902</td></tr>
+        <tr><td><b>4. Validação de artefatos</b></td><td>Conferência do pacote F1+F2: 12 rotas, canonical, schema, OG, hero, 404 e sitemap.</td><td><span class="mono">entrega-f1-f2/</span></td></tr>
+        <tr><td><b>5. Registros de tarefas</b></td><td>Leitura das tarefas 1.2, 1.5 e 1.6 para documentar a consequência operacional.</td><td>Gestão de projetos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warnbar rv"><b>Limitação:</b> a avaliação externa não substitui a inspeção do servidor. Não houve acesso ao IIS, aos logs, ao repositório ou às ferramentas de analytics. As lacunas apontadas são as que impedem a execução com o acesso atual e serão confirmadas no pacote de acessos da seção 6.5.</div>
+</div></section>
+
+<!-- ============ 03 ESTADO ATUAL ============ -->
+<section class="band lt" id="estado"><div class="wrap">
+  <div class="eyebrow rv"><b>03</b>Estado atual</div>
+  <h2 class="h2 rv">O que o ambiente entrega hoje.</h2>
+  <p class="lead rv">O site é uma aplicação React/Vite publicada em IIS. O HTML entregue contém apenas o elemento raiz e o bundle JavaScript. O conteúdo é renderizado no cliente. A publicação é feita por FTP de um build compilado. O servidor aplica um rewrite catch-all que devolve o shell do SPA para qualquer caminho.</p>
+
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Componente</th><th>Situação observada</th><th>Implicação</th></tr></thead>
+      <tbody>
+        <tr><td><b>Front-end</b></td><td>SPA React/Vite com conteúdo renderizado no cliente.</td><td>O HTML entregue não tem H1, texto ou links para crawlers.</td></tr>
+        <tr><td><b>Build</b></td><td>Compilado pelo fornecedor e não reproduzível fora da máquina dele.</td><td>Sem origem, sem versão e sem rollback.</td></tr>
+        <tr><td><b>Publicação</b></td><td>FTP manual de artefato compilado.</td><td>Sem pipeline, sem histórico e sem validação.</td></tr>
+        <tr><td><b>Servidor</b></td><td>IIS com rewrite catch-all para o shell do SPA.</td><td>Qualquer URL retorna 200 com o mesmo documento.</td></tr>
+        <tr><td><b>Conteúdo</b></td><td>Depende de build e de publicação do fornecedor.</td><td>Publicação recorrente não é autônoma.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Evidência HTTP de 02/12/2026</h3>
+  <p class="lead rv" style="margin-top:10px">Requisições sem JavaScript em <span class="mono">reversee.com.br</span>. O objetivo foi separar o que o site mostra no navegador do que ele entrega ao crawler.</p>
+
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>URL</th><th>Status</th><th>Bytes</th><th>Palavras</th><th>H1</th><th>Links</th><th>Canonical</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+        <tr><td><code>/wp-admin/</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+        <tr><td><code>/wp-login.php</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+        <tr><td><code>/wp-json/</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+        <tr><td><code>/llms.txt</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+        <tr><td><code>/empresa</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+        <tr><td><code>/og/home.png</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+        <tr><td><code>/pagina-que-nao-existe-xyz123</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Achado principal:</b> todas as URLs retornam o mesmo documento de 2.108 bytes. O servidor não diferencia rota, arquivo ou erro. O crawler recebe uma página vazia em qualquer endereço.</div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Headers e variantes de host</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Item</th><th>Valor observado</th><th>Implicação</th></tr></thead>
+      <tbody>
+        <tr><td><b>Server</b></td><td><code>Microsoft-IIS/10.0</code></td><td>Infraestrutura identificada. As regras de borda dependem do host.</td></tr>
+        <tr><td><b>X-Powered-By</b></td><td><code>ASP.NET</code></td><td>Stack exposta sem necessidade.</td></tr>
+        <tr><td><b>ARRAffinity</b></td><td>Presente</td><td>Indica afinidade de carga no ambiente de hospedagem.</td></tr>
+        <tr><td><b>Strict-Transport-Security</b></td><td>Ausente</td><td>HSTS não está habilitado.</td></tr>
+        <tr><td><b>Cache-Control</b></td><td>Ausente</td><td>Não há política de cache definida.</td></tr>
+        <tr><td><b>Protocolo</b></td><td><code>HTTP/1.1</code></td><td>HTTP/2 não está ativo.</td></tr>
+        <tr><td><b>Variantes de host</b></td><td>4 variantes com 200, sem <code>Location</code></td><td>Não há 301 de host. A duplicidade segue aberta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Sitemap e bundle</h3>
+  <div class="two">
+    <div class="card rv d1">
+      <span class="k">Sitemap</span>
+      <h3>10 URLs, todas canônicas para a home</h3>
+      <p>O arquivo tem 799 bytes e 10 URLs. Nenhuma aponta para uma página com conteúdo próprio. O sitemap confirma o comportamento do catch-all.</p>
+    </div>
+    <div class="card rv d2">
+      <span class="k">Bundle</span>
+      <h3>O fornecedor publica builds</h3>
+      <p>O arquivo mudou de <span class="mono">index-CE3DJ_H6.js</span> para <span class="mono">index-B3noc6nq.js</span> entre a auditoria e a medição. A capacidade de publicar existe. O acesso da V4, não.</p>
+    </div>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Inventário de acessos</h3>
+  <p class="lead rv" style="margin-top:10px">As nove camadas abaixo são o mínimo para operar o site. O status indica o que existe hoje, com evidência e impacto direto na execução.</p>
+
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Camada</th><th>Situação</th><th>Evidência</th><th>Impacto</th></tr></thead>
+      <tbody>
+        <tr><td><b>Repositório</b></td><td><span class="chipst s-bad">Ausente</span></td><td>Sem permissão de PR ou acesso ao código.</td><td>1.2 e 1.6 não têm onde ser alteradas.</td></tr>
+        <tr><td><b>Build</b></td><td><span class="chipst s-chk">Parcial</span></td><td>Build do fornecedor, sem documentação.</td><td>Não é reproduzível em outra máquina.</td></tr>
+        <tr><td><b>Staging</b></td><td><span class="chipst s-bad">Ausente</span></td><td>Sem URL de teste com paridade de produção.</td><td>Toda validação acontece em produção.</td></tr>
+        <tr><td><b>Deploy e rollback</b></td><td><span class="chipst s-bad">Ausente</span></td><td>FTP manual de build compilado.</td><td>Sem histórico e sem volta em caso de erro.</td></tr>
+        <tr><td><b>IIS e web.config</b></td><td><span class="chipst s-bad">Ausente</span></td><td>Sem acesso ao servidor e ao rewrite.</td><td>1.4 e 1.5 continuam bloqueadas.</td></tr>
+        <tr><td><b>DNS e TLS</b></td><td><span class="chipst s-bad">Ausente</span></td><td>Quatro variantes respondem 200 sem 301.</td><td>301 de host e HSTS não podem ser aplicados.</td></tr>
+        <tr><td><b>CMS ou admin</b></td><td><span class="chipst s-bad">Ausente</span></td><td><code>/wp-admin/</code> devolve o shell do SPA.</td><td>A Fase 3 não tem onde publicar.</td></tr>
+        <tr><td><b>Medição</b></td><td><span class="chipst s-chk">A confirmar</span></td><td>Sem acesso de proprietário confirmado.</td><td>Sem baseline, o fechamento perde a prova.</td></tr>
+        <tr><td><b>Owner técnico</b></td><td><span class="chipst s-bad">Não definido</span></td><td>Sem nome, autonomia e SLA.</td><td>Não há quem aprove uma mudança em tempo hábil.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Consequência operacional</h3>
+  <p class="lead rv" style="margin-top:10px">As tarefas 1.2, 1.5 e 1.6 estão vencidas. Elas são registradas aqui como consequência do ambiente, não como causa. Cada uma depende de uma camada que o acesso atual não alcança.</p>
+
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Tarefa</th><th>ID</th><th>Vencimento original</th><th>Vencimento de fase</th><th>Vencimento atual</th><th>Dependência</th><th>Situação</th></tr></thead>
+      <tbody>
+        <tr><td><b>1.2 Prerender/SSG das 11 rotas</b></td><td>11020970</td><td>24/11/2026</td><td>03/12/2026</td><td>03/12/2026</td><td>Repositório e build</td><td><span class="chipst s-chk">Ativa</span></td></tr>
+        <tr><td><b>1.5 301 de host + HSTS e headers básicos</b></td><td>11020973</td><td>27/11/2026</td><td>02/12/2026</td><td>04/12/2026</td><td>IIS, DNS e certificado</td><td><span class="chipst s-bad">Ativa</span></td></tr>
+        <tr><td><b>1.6 Hero em WebP/AVIF + sitemap gerado no build</b></td><td>11020976</td><td>30/11/2026</td><td>02/12/2026</td><td>04/12/2026</td><td>Repositório, build e app</td><td><span class="chipst s-bad">Ativa</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Relação causa e consequência:</b> o ambiente não é operável. As tarefas não fecham porque dependem dele. Tratar apenas as tarefas, sem mudar o ambiente, produz correção temporária que o próximo build do fornecedor sobrescreve.</div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Entregas do plano</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Veredito</th><th>Quantidade</th><th>Leitura</th></tr></thead>
+      <tbody>
+        <tr><td><b>Viável hoje</b></td><td class="n">1</td><td>Monitoramento e leitura de painel, sem dependência de deploy.</td></tr>
+        <tr><td><b>Risco alto</b></td><td class="n">5</td><td>Entregas que dependem de publicação ou de configuração de servidor.</td></tr>
+        <tr><td><b>Bloqueada</b></td><td class="n">11</td><td>Prerender, idioma por URL, schema por rota, CMS e performance.</td></tr>
+        <tr><td><b>Pendente de acesso</b></td><td class="n">1</td><td>Baseline de Search Console, GA4 e Bing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note rv">A matriz completa das 18 entregas está no relatório de inviabilidade técnica. A leitura é convergente: o ambiente atual não sustenta a execução do plano.</p>
+</div></section>
+<!-- ============ 04 CAUSA RAIZ ============ -->
+<section class="band dk" id="causa"><div class="wrap">
+  <div class="eyebrow rv"><b>04</b>Causa raiz</div>
+  <h2 class="h2 rv">A causa é a ausência de ambiente de engenharia.</h2>
+  <p class="lead rv">O site foi entregue como artefato compilado. O código, o build e o pipeline permanecem com o fornecedor. O cliente e a V4 recebem apenas FTP. Essa configuração impede alteração estrutural, teste, reversão e configuração de servidor. É a causa raiz do bloqueio.</p>
+
+  <div class="chain rv">
+    <div class="step bad"><div class="n">01</div><h4>Sem repositório</h4><p>Não há onde alterar o app nem reverter.</p></div>
+    <div class="step bad"><div class="n">02</div><h4>Sem build</h4><p>Não há artefato reproduzível fora da máquina do fornecedor.</p></div>
+    <div class="step bad"><div class="n">03</div><h4>Sem staging</h4><p>Não há onde validar antes de expor o usuário.</p></div>
+    <div class="step bad"><div class="n">04</div><h4>Sem deploy</h4><p>Não há publicação com rollback. Só FTP manual.</p></div>
+    <div class="step bad"><div class="n">05</div><h4>Correção não fecha</h4><p>O trabalho vira recomendação, e recomendação não conclui tarefa.</p></div>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">Fatores descartados como causa raiz</h3>
+  <p class="lead rv" style="margin-top:10px">A avaliação testou as hipóteses mais prováveis. Nenhuma delas explica o bloqueio sozinha. A causa permanece no ambiente.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>Fator</th><th>Avaliação</th><th>Justificativa</th></tr></thead>
+      <tbody>
+        <tr><td><b>React e Vite</b></td><td><span class="chipst s-chk">Condição</span></td><td>Dívida técnica conhecida, com três caminhos de solução: prerender no build, SSR ou geração estática.</td></tr>
+        <tr><td><b>Conteúdo</b></td><td><span class="chipst s-ok">Não é causa</span></td><td>100 conteúdos mapeados no plano. O conteúdo existe ou está planejado.</td></tr>
+        <tr><td><b>Estratégia</b></td><td><span class="chipst s-ok">Não é causa</span></td><td>25 ações priorizadas, com esforço, prazo, dono e critério de aceite.</td></tr>
+        <tr><td><b>Capacidade técnica</b></td><td><span class="chipst s-ok">Não é causa</span></td><td>52,3 h executadas e validadas no pacote F1+F2.</td></tr>
+        <tr><td><b>Verba</b></td><td><span class="chipst s-ok">Não é causa</span></td><td>O escopo aprovado cobre o plano. O que falta é o ambiente para executá-lo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">FTP não é ambiente de engenharia</h3>
+  <p class="lead rv" style="margin-top:10px">O FTP permite substituir arquivos do build. Ele não permite alterar o app, rodar o build, testar em staging, reverter uma publicação ou aplicar regras no IIS. São permissões diferentes, e o projeto precisa das duas.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>Capacidade</th><th>FTP atual</th><th>Ambiente necessário</th></tr></thead>
+      <tbody>
+        <tr><td><b>Alterar código</b></td><td><span class="chipst s-bad">Não</span></td><td><span class="chipst s-ok">Sim</span> via repositório e PR</td></tr>
+        <tr><td><b>Rodar build</b></td><td><span class="chipst s-bad">Não</span></td><td><span class="chipst s-ok">Sim</span> em ambiente limpo</td></tr>
+        <tr><td><b>Testar antes de publicar</b></td><td><span class="chipst s-bad">Não</span></td><td><span class="chipst s-ok">Sim</span> em staging</td></tr>
+        <tr><td><b>Reverter publicação</b></td><td><span class="chipst s-bad">Não</span></td><td><span class="chipst s-ok">Sim</span> com rollback em menos de 15 minutos</td></tr>
+        <tr><td><b>Configurar IIS</b></td><td><span class="chipst s-bad">Não</span></td><td><span class="chipst s-ok">Sim</span> com web.config versionado</td></tr>
+        <tr><td><b>Publicar conteúdo</b></td><td><span class="chipst s-bad">Não</span></td><td><span class="chipst s-ok">Sim</span> com CMS ou MDX</td></tr>
+        <tr><td><b>Auditar mudanças</b></td><td><span class="chipst s-bad">Não</span></td><td><span class="chipst s-ok">Sim</span> com histórico e logs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Conclusão da causa:</b> o site foi entregue como caixa-preta. Falta a engenharia em volta dele, não a tecnologia dentro dele. O React tem solução conhecida. O ambiente é que não existe.</div>
+</div></section>
+
+<!-- ============ 05 AMBIENTE-ALVO ============ -->
+<section class="band lt" id="alvo"><div class="wrap">
+  <div class="eyebrow rv"><b>05</b>Ambiente-alvo</div>
+  <h2 class="h2 rv">O ambiente que precisa existir.</h2>
+  <p class="lead rv">A mudança de ambiente deve seguir um padrão de mercado: versionado, reproduzível, testável, reversível, observável e com owner. A tabela abaixo define o mínimo exigido para cada camada.</p>
+
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Camada</th><th>Requisito mínimo</th><th>Critério de aceite</th></tr></thead>
+      <tbody>
+        <tr><td><b>Repositório</b></td><td>Git com PR, branch protection e code owners.</td><td>A V4 abre um PR e o cliente consegue mergear. O histórico é reversível.</td></tr>
+        <tr><td><b>Build</b></td><td>Node, <code>npm ci</code>, <code>npm run build</code> e variáveis documentadas.</td><td>Build em ambiente limpo, sem depender de máquina pessoal.</td></tr>
+        <tr><td><b>Staging</b></td><td>URL de teste com o mesmo runtime de produção.</td><td>12 rotas 200, canonical correto, 404 real e headers aplicados.</td></tr>
+        <tr><td><b>Deploy e rollback</b></td><td>Pipeline com aprovação e rollback.</td><td>Deploy em um comando e rollback em menos de 15 minutos.</td></tr>
+        <tr><td><b>IIS e web.config</b></td><td>Allowlist, 404 real, 301, HSTS, cache, Brotli e HTTP/2.</td><td>URL aleatória retorna 404. Quatro variantes retornam 301. Headers presentes.</td></tr>
+        <tr><td><b>DNS e TLS</b></td><td>Host canônico e certificado válido.</td><td>301 em uma etapa para a URL canônica. HSTS ativo. Certificado válido.</td></tr>
+        <tr><td><b>CMS ou admin</b></td><td>Publicação sem build manual.</td><td>Conteúdo publicado sem depender do fornecedor.</td></tr>
+        <tr><td><b>Medição</b></td><td>GSC, GA4, GTM e Bing com owner.</td><td>Baseline registrado antes da primeira publicação.</td></tr>
+        <tr><td><b>Owner técnico</b></td><td>Nome, autonomia e SLA.</td><td>Resposta em até 3 dias úteis para aprovar e executar mudanças.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">O que muda e o que permanece</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Item</th><th>Decisão</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td><b>Visual e layout</b></td><td><span class="chipst s-ok">Permanece</span></td><td>Nenhum redesign é necessário para destravar a execução.</td></tr>
+        <tr><td><b>Conteúdo publicado</b></td><td><span class="chipst s-ok">Permanece</span></td><td>O conteúdo existente não é reescrito por causa do ambiente.</td></tr>
+        <tr><td><b>URLs e rotas</b></td><td><span class="chipst s-ok">Permanece</span></td><td>As rotas atuais são preservadas na migração.</td></tr>
+        <tr><td><b>Tecnologia React/Vite</b></td><td><span class="chipst s-ok">Permanece</span></td><td>A dívida é tratada com prerender ou SSR, sem troca obrigatória de framework.</td></tr>
+        <tr><td><b>Hospedagem IIS</b></td><td><span class="chipst s-ok">Permanece</span></td><td>O IIS continua, com configuração versionada e acessível.</td></tr>
+        <tr><td><b>Repositório e build</b></td><td><span class="chipst s-bad">Muda</span></td><td>Código versionado, build reproduzível e permissão de PR.</td></tr>
+        <tr><td><b>Staging e deploy</b></td><td><span class="chipst s-bad">Muda</span></td><td>Ambiente de teste, pipeline e rollback.</td></tr>
+        <tr><td><b>Configuração do IIS</b></td><td><span class="chipst s-bad">Muda</span></td><td>Allowlist, 404, 301, HSTS, cache, Brotli e HTTP/2.</td></tr>
+        <tr><td><b>DNS e TLS</b></td><td><span class="chipst s-bad">Muda</span></td><td>Acesso para aplicar host canônico e HSTS.</td></tr>
+        <tr><td><b>CMS e medição</b></td><td><span class="chipst s-bad">Muda</span></td><td>Camada de conteúdo e ownership de analytics.</td></tr>
+        <tr><td><b>Ownership</b></td><td><span class="chipst s-bad">Muda</span></td><td>Responsável técnico nomeado, com autonomia e SLA.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Definição de pronto do ambiente</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>#</th><th>Critério</th><th>Evidência exigida</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Build reproduzível em ambiente limpo.</td><td>Log de <code>npm ci</code> e <code>npm run build</code>.</td></tr>
+        <tr><td>2</td><td>PR aberto, revisado e mergeado.</td><td>Link do PR e histórico de merge.</td></tr>
+        <tr><td>3</td><td>Staging com paridade de produção.</td><td>URL de staging e checklist de validação.</td></tr>
+        <tr><td>4</td><td>Deploy e rollback testados.</td><td>Registro de execução e tempo de rollback.</td></tr>
+        <tr><td>5</td><td>404 real e allowlist de rotas.</td><td><code>curl</code> em URL aleatória retornando 404.</td></tr>
+        <tr><td>6</td><td>301 de host e HSTS.</td><td><code>curl</code> nas quatro variantes com 301 e header HSTS.</td></tr>
+        <tr><td>7</td><td>CMS publicando sem build manual.</td><td>Publicação de teste no ar.</td></tr>
+        <tr><td>8</td><td>Baseline de medição registrado.</td><td>Acessos de proprietário e captura inicial.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Padrão de mercado:</b> o ambiente precisa ser versionado, reproduzível, testável, reversível e observável. Sem esses cinco atributos, a operação depende de uma pessoa e de um fornecedor, não de um processo.</div>
+</div></section>
+
+<!-- ============ 06 PLANO ============ -->
+<section class="band dk d2" id="plano"><div class="wrap">
+  <div class="eyebrow rv"><b>06</b>Plano de correção</div>
+  <h2 class="h2 rv">Plano para mudar o ambiente.</h2>
+  <p class="lead rv">O plano está organizado em cinco frentes. As frentes A e C são de ambiente e devem começar primeiro. As frentes B, D e E dependem delas.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>Frente</th><th>Objetivo</th><th>Entregáveis</th><th>Dono</th></tr></thead>
+      <tbody>
+        <tr><td><b>A. Ambiente e acessos</b></td><td>Criar a base de engenharia.</td><td>Repositório, build, staging, pipeline e owner.</td><td>Cliente, host e V4</td></tr>
+        <tr><td><b>B. Build e deploy</b></td><td>Tornar a publicação reproduzível.</td><td>CI, CD, aprovação e rollback.</td><td>Desenvolvimento</td></tr>
+        <tr><td><b>C. IIS e borda</b></td><td>Corrigir roteamento e borda.</td><td><span class="mono">web.config</span>, 404, 301, HSTS, cache e Brotli.</td><td>Host</td></tr>
+        <tr><td><b>D. Conteúdo e metadados</b></td><td>Permitir publicação e metadados por rota.</td><td>CMS ou MDX, prerender, schema e Open Graph.</td><td>Desenvolvimento</td></tr>
+        <tr><td><b>E. Medição e ownership</b></td><td>Medir e manter o resultado.</td><td>GSC, GA4, GTM, Bing e SLA.</td><td>Cliente e V4</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">As 8 correções de base</h3>
+  <p class="lead rv" style="margin-top:10px">Nenhuma correção é de SEO. Todas são pré-requisito para SEO, AIO e GEO existirem. As correções C1, C3 e C7 são de ambiente. As demais são de código e dependem das primeiras.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>ID</th><th>Correção</th><th>Como</th><th>Esforço</th><th>Dono</th><th>Critério de aceite</th></tr></thead>
+      <tbody>
+        <tr><td><b>C1</b></td><td><b>Repositório e build reproduzível</b></td><td>Git, <code>npm ci</code>, <code>npm run build</code> e variáveis documentadas.</td><td>8 a 16 h</td><td>Fornecedor ou cliente</td><td>Build limpo, sem máquina pessoal.</td></tr>
+        <tr><td><b>C2</b></td><td><b>Prerender ou SSR</b></td><td><code>vite-plugin-prerender</code>, <code>@prerenderer/rollup-plugin</code>, Vike, Astro ou SSR com Node.</td><td>24 a 40 h</td><td>Desenvolvimento</td><td><code>curl</code> sem JS retorna H1, texto e links.</td></tr>
+        <tr><td><b>C3</b></td><td><b>Rewrite do IIS com allowlist e 404</b></td><td>Lista fechada de rotas e <code>httpErrors</code> para o 404.</td><td>4 a 8 h</td><td>Host</td><td>URL aleatória retorna 404.</td></tr>
+        <tr><td><b>C4</b></td><td><b>Metadados por rota</b></td><td>Título, description, canonical, Open Graph e JSON-LD gerados por página.</td><td>12 a 20 h</td><td>Desenvolvimento</td><td>12 de 12 rotas com canonical próprio.</td></tr>
+        <tr><td><b>C5</b></td><td><b>Idioma por URL</b></td><td><span class="mono">/pt/</span> e <span class="mono">/en/</span>, conteúdo real e hreflang recíproco.</td><td>16 a 24 h</td><td>Desenvolvimento</td><td>Hreflang recíproco e conteúdo em cada URL.</td></tr>
+        <tr><td><b>C6</b></td><td><b>Camada de conteúdo</b></td><td>CMS headless ou MDX no repositório, com build automático.</td><td>20 a 32 h</td><td>Desenvolvimento</td><td>Publicação sem build manual.</td></tr>
+        <tr><td><b>C7</b></td><td><b>Borda e performance</b></td><td>301 de host, HSTS, cache, Brotli e HTTP/2 no IIS e no DNS.</td><td>4 a 8 h</td><td>Host</td><td>Quatro variantes com 301 e headers ativos.</td></tr>
+        <tr><td><b>C8</b></td><td><b>Medição com owner</b></td><td>GSC, GA4, GTM e Bing com acesso de proprietário.</td><td>2 a 4 h</td><td>Cliente</td><td>Baseline registrado antes da publicação.</td></tr>
+        <tr class="total"><td><b>Σ</b></td><td><b>Correção de base</b></td><td>Fora do escopo aprovado.</td><td class="nw"><b>90 a 150 h</b></td><td><b>4 responsáveis</b></td><td><b>Ambiente pronto para operar.</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">Cronograma</h3>
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>Data</th><th>Marco</th><th>Dono</th><th>Critério de conclusão</th></tr></thead>
+      <tbody>
+        <tr><td><b>03/12</b></td><td>Aprovar o relatório e a mudança de ambiente.</td><td>Liderança</td><td>Decisão registrada. Nenhuma nova tentativa de FTP manual sem staging.</td></tr>
+        <tr><td><b>04/12</b></td><td>Call técnica e owner nomeado.</td><td>Tech Lead e Account</td><td>Ata com nomes, acessos, prazos e responsabilidades.</td></tr>
+        <tr><td><b>09/12</b></td><td>Pacote de acessos completo.</td><td>Cliente e host</td><td>Checklist de 9 itens com todos os críticos em pronto.</td></tr>
+        <tr><td><b>10 a 11/12</b></td><td>Staging e validação das 12 rotas.</td><td>Tech Lead e host</td><td>12 rotas 200, canonical correto, 404 real e headers aplicados.</td></tr>
+        <tr><td><b>12/12</b></td><td>Produção e verificação.</td><td>Tech Lead e host</td><td><code>curl</code> sem JS retorna HTML com H1, texto e links.</td></tr>
+        <tr><td><b>14/12</b></td><td>CK1 re-baseline com evidência.</td><td>Account e Tech Lead</td><td>Check-in com antes e depois e novo cronograma.</td></tr>
+        <tr><td><b>10/12, se falhar</b></td><td>Change order e pausa da fase técnica.</td><td>Liderança e Account</td><td>Documento assinado e cliente ciente.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">Esforço e escopo</h3>
+  <p class="lead rv" style="margin-top:10px">As 8 correções somam de 90 a 150 h, o equivalente a 39% a 65% das aproximadamente 230 h restantes do projeto. O esforço está fora do escopo aprovado e precisa de decisão de liderança.</p>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">Pacote de acessos</h3>
+  <p class="lead rv" style="margin-top:10px">O prazo de 09/12 é para o pacote completo. O owner técnico precisa estar nomeado até 04/12 para participar da call técnica e assumir o SLA.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>#</th><th>Acesso ou responsabilidade</th><th>Para quê</th><th>Dono</th><th>Prazo</th><th>Critério de pronto</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Repositório</b> com permissão de PR</td><td>Alterar, revisar e reverter o app</td><td>Cliente ou host</td><td>09/12</td><td>A V4 abre um PR e o cliente consegue mergear.</td></tr>
+        <tr><td>2</td><td><b>Build documentado</b></td><td>Reproduzir o build em qualquer máquina</td><td>Cliente ou host</td><td>09/12</td><td><code>npm ci &amp;&amp; npm run build</code> funciona em ambiente limpo.</td></tr>
+        <tr><td>3</td><td><b>Staging</b></td><td>Validar antes de publicar</td><td>Cliente ou host</td><td>09/12</td><td>URL acessível, com as mesmas rotas e dados de produção.</td></tr>
+        <tr><td>4</td><td><b>Deploy e rollback</b></td><td>Publicar sem depender de uma pessoa</td><td>Cliente ou host</td><td>09/12</td><td>Deploy em um comando ou pipeline. Rollback em menos de 15 minutos.</td></tr>
+        <tr><td>5</td><td><b>IIS e web.config</b></td><td>404, 301, HSTS, cache, Brotli e HTTP/2</td><td>Host</td><td>09/12</td><td>Regra aplicada com backup e site validado.</td></tr>
+        <tr><td>6</td><td><b>CMS ou admin</b></td><td>Publicar conteúdo sem build manual</td><td>Cliente ou host</td><td>09/12</td><td><code>/wp-admin/</code> acessível ou confirmação de que não há WordPress.</td></tr>
+        <tr><td>7</td><td><b>DNS e SSL</b></td><td>301 de host e HSTS</td><td>Cliente ou host</td><td>09/12</td><td>As 4 variantes redirecionam em uma etapa para a URL canônica.</td></tr>
+        <tr><td>8</td><td><b>GSC, GA4, GTM e Bing</b></td><td>Medir baseline e resultado</td><td>Cliente</td><td>09/12</td><td>Acesso de proprietário confirmado nas quatro ferramentas.</td></tr>
+        <tr><td>9</td><td><b>Owner técnico com SLA</b></td><td>Aprovar e executar mudanças</td><td>Cliente</td><td>04/12</td><td>Nome, e-mail e SLA de 3 dias úteis confirmados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Regra de execução:</b> nenhuma hora adicional de workaround sem decisão de liderança. Se o pacote não fechar até 09/12, o fallback é change order com pausa da fase técnica.</div>
+</div></section>
+<!-- ============ 07 RISCOS ============ -->
+<section class="band lt" id="riscos"><div class="wrap">
+  <div class="eyebrow rv"><b>07</b>Riscos e mitigações</div>
+  <h2 class="h2 rv">Riscos da mudança e da não mudança.</h2>
+  <p class="lead rv">A mudança de ambiente tem riscos controláveis. A não mudança tem risco maior: o projeto segue produzindo artefatos que não podem ser publicados. O registro abaixo cobre os dois cenários.</p>
+
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>ID</th><th>Risco</th><th>Probabilidade</th><th>Impacto</th><th>Mitigação</th><th>Dono</th></tr></thead>
+      <tbody>
+        <tr><td><b>R1</b></td><td>Acessos não são entregues até 09/12.</td><td><span class="chipst s-bad">Alta</span></td><td><span class="chipst s-bad">Alto</span></td><td>Escalonar, change order e pausa da fase técnica.</td><td>Liderança</td></tr>
+        <tr><td><b>R2</b></td><td>O fornecedor sobrescreve alterações manuais.</td><td><span class="chipst s-bad">Alta</span></td><td><span class="chipst s-bad">Alto</span></td><td>Repositório e pipeline antes de qualquer publicação.</td><td>Tech Lead</td></tr>
+        <tr><td><b>R3</b></td><td>Regressão de SEO durante a migração.</td><td><span class="chipst s-chk">Média</span></td><td><span class="chipst s-bad">Alto</span></td><td>Staging, validação 12/12 e rollback testado.</td><td>Tech Lead</td></tr>
+        <tr><td><b>R4</b></td><td>Exposição de admin e catch-all.</td><td><span class="chipst s-chk">Média</span></td><td><span class="chipst s-bad">Alto</span></td><td>Allowlist, 404 real, headers e WAF.</td><td>Host</td></tr>
+        <tr><td><b>R5</b></td><td>Atraso no CK1 de 07/12.</td><td><span class="chipst s-bad">Alta</span></td><td><span class="chipst s-bad">Alto</span></td><td>Re-baseline em 14/12 com evidência e novo cronograma.</td><td>Account</td></tr>
+        <tr><td><b>R6</b></td><td>Perda de histórico de medição.</td><td><span class="chipst s-chk">Média</span></td><td><span class="chipst s-chk">Médio</span></td><td>Ownership de GSC e GA4 e baseline antes da publicação.</td><td>Cliente</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Contingência</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Cenário</th><th>Quando aplicar</th><th>Consequência</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pacote completo até 09/12</b></td><td>Caminho recomendado.</td><td>Staging em 10 e 11/12, produção em 12/12 e CK1 re-baseline em 14/12.</td></tr>
+        <tr><td><b>Pacote parcial</b></td><td>Se apenas parte dos acessos for entregue.</td><td>Executar o que depende do acesso disponível e replanejar o restante com data.</td></tr>
+        <tr><td><b>Pacote não entregue</b></td><td>Se o prazo de 09/12 falhar.</td><td>Change order, pausa da fase técnica e novo cronograma aprovado pela liderança.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warnbar rv"><b>Risco de percepção:</b> se o CK1 de 07/12 chegar sem entrega e sem explicação, a leitura será "a V4 não entregou", não "o ambiente não foi liberado". Por isso este relatório precisa circular antes do check-in.</div>
+</div></section>
+
+<!-- ============ 08 VIABILIDADE ============ -->
+<section class="band dk" id="viabilidade"><div class="wrap">
+  <div class="eyebrow rv"><b>08</b>Viabilidade técnica</div>
+  <h2 class="h2 rv">A correção é tecnicamente viável.</h2>
+  <p class="lead rv">O pacote F1+F2 foi construído e validado localmente. Ele demonstra que as correções funcionam. O que falta é o ambiente para aplicar e manter.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>Item</th><th>Resultado validado</th><th>Evidência</th></tr></thead>
+      <tbody>
+        <tr><td><b>Rotas prerenderizadas</b></td><td>12 rotas com 19 a 50 KB e 110 a 735 palavras por página.</td><td><span class="mono">reports/validacao.json</span></td></tr>
+        <tr><td><b>Canonical</b></td><td>12 de 12 rotas com canonical auto-referente.</td><td><span class="mono">reports/validacao.json</span></td></tr>
+        <tr><td><b>Schema JSON-LD</b></td><td>Organization, ProfessionalService, WebSite, WebPage, 5 Service e BreadcrumbList, com JSON válido em 12 de 12.</td><td><span class="mono">src/schema.mjs</span> e <span class="mono">dist/</span></td></tr>
+        <tr><td><b>Open Graph</b></td><td>12 imagens 1200x630 e Twitter Card completo em 12 de 12.</td><td><span class="mono">dist/og/</span></td></tr>
+        <tr><td><b>Hero</b></td><td>1.005 KB para 21 KB em WebP, redução de 97,9%.</td><td><span class="mono">tools/hero.py</span></td></tr>
+        <tr><td><b>404 e web.config</b></td><td>Allowlist das 12 rotas, 301 de host, HSTS, headers e cache.</td><td><span class="mono">web.config</span></td></tr>
+        <tr><td><b>Sitemap e robots</b></td><td>12 URLs no sitemap e 8 crawlers de IA liberados.</td><td><span class="mono">dist/sitemap.xml</span></td></tr>
+        <tr class="total"><td><b>Total executado</b></td><td><b>52,3 h prontas, sem deploy.</b></td><td><span class="mono">MANIFEST.json</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);color:#fff;margin-top:52px">O que será validado em staging</h3>
+  <p class="lead rv" style="margin-top:10px">A validação local cobre o artefato. O staging cobre o ambiente. Nenhum item abaixo é pesquisa ou aposta: todos são engenharia padrão, com ferramenta conhecida e critério objetivo.</p>
+
+  <div class="tbw-d rv">
+    <table class="tbd">
+      <thead><tr><th>Item</th><th>Como validar</th><th>Critério</th></tr></thead>
+      <tbody>
+        <tr><td><b>Rewrite no IIS</b></td><td><code>curl</code> em URL aleatória.</td><td>404 real, sem shell do SPA.</td></tr>
+        <tr><td><b>301 e HSTS</b></td><td><code>curl</code> nas quatro variantes de host.</td><td>301 em uma etapa e header HSTS presente.</td></tr>
+        <tr><td><b>Cache e Brotli</b></td><td>Inspeção de headers e teste de compressão.</td><td>Headers presentes e compressão ativa.</td></tr>
+        <tr><td><b>HTTP/2</b></td><td>Negociação TLS e inspeção do protocolo.</td><td>HTTP/2 ativo.</td></tr>
+        <tr><td><b>DNS e TLS</b></td><td><code>dig</code> e SSL Labs.</td><td>Registro correto e certificado válido.</td></tr>
+        <tr><td><b>CMS</b></td><td>Publicação de teste.</td><td>Conteúdo no ar sem build manual.</td></tr>
+        <tr><td><b>Analytics</b></td><td>Acesso e evento de teste.</td><td>Baseline e evento registrados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight rv"><b>Conclusão da viabilidade:</b> não há incerteza técnica. As correções são engenharia padrão, com ferramenta conhecida e validação objetiva. O que falta é o ambiente.</div>
+
+  <div class="warnbar rv"><b>Por que não resolver por FTP:</b> o FTP publica arquivos, mas não cria repositório, build, staging, rollback nem regra de servidor. O próximo build do fornecedor sobrescreve o artefato. Publicar não é entregar, e entregar não é manter.</div>
+</div></section>
+<!-- ============ 09 DECISÃO ============ -->
+<section class="band lt" id="decisao"><div class="wrap">
+  <div class="eyebrow rv"><b>09</b>Decisão e aprovação</div>
+  <h2 class="h2 rv">Decisão solicitada.</h2>
+  <p class="lead rv">A decisão é autorizar a mudança de ambiente e o plano de correção, com owner e prazos definidos. A decisão não é técnica. É de prioridade e de autorização.</p>
+
+  <div class="hl rv">
+    <span class="tag">Decisão</span>
+    <h3>Aprovar a mudança de ambiente e as 8 correções de base, mantendo o site como está.</h3>
+    <p>Com owner nomeado até 04/12, pacote de acessos até 09/12 e CK1 re-baseline em 14/12. Se o pacote não fechar até 09/12, o fallback é change order com pausa da fase técnica, para não produzir conteúdo que não pode ser publicado.</p>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Caminhos para a mudança</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Caminho</th><th>O que é</th><th>Prós</th><th>Contras</th><th>Quando usar</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>A. Ambiente padrão do cliente</b><span class="sm">Recomendado</span></td>
+          <td>O cliente entrega repositório, staging, pipeline, IIS, DNS e owner. A V4 especifica, valida e cobra.</td>
+          <td>Preserva escopo, papéis e margem. Destrava em 1 a 2 semanas.</td>
+          <td>Depende do fornecedor atual e de um SLA cumprido.</td>
+          <td>Se o cliente quer manter o time técnico atual.</td>
+        </tr>
+        <tr>
+          <td><b>B. Takeover V4</b></td>
+          <td>A V4 assume front-end, deploy e manutenção, com novo SOW.</td>
+          <td>Controle total, velocidade e qualidade.</td>
+          <td>Novo escopo, responsabilidade operacional e necessidade de DevOps.</td>
+          <td>Se o cliente quer transferir a operação.</td>
+        </tr>
+        <tr>
+          <td><b>C. Bridge estático</b></td>
+          <td>A V4 publica uma versão estática das páginas de marketing à frente do SPA.</td>
+          <td>Destrava SEO em dias, sem depender do repositório.</td>
+          <td>Duas fontes de verdade, manutenção frágil e não resolve Fase 2 ou 4.</td>
+          <td>Só como ponte de 60 dias, com risco aceito e aprovado.</td>
+        </tr>
+        <tr>
+          <td><b>D. Pausa e change order</b></td>
+          <td>Congela a fase técnica, mantém conteúdo em draft e re-baselineia o cronograma.</td>
+          <td>Protege margem e time. É honesto com o cliente.</td>
+          <td>Atrasa resultado e pressiona a relação.</td>
+          <td>Se o acesso não sair até 09/12.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Checklist de aprovação</h3>
+  <div class="tbw rv">
+    <table class="tb">
+      <thead><tr><th>Item</th><th>Descrição</th><th>Prazo</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Diagnóstico</b></td><td>Reconhecer que o bloqueio é de ambiente, não de execução. As tarefas 1.2, 1.5 e 1.6 são consequência.</td><td>03/12</td></tr>
+        <tr><td><b>2. Autorização</b></td><td>Autorizar a mudança de ambiente, mantendo o site como está.</td><td>03/12</td></tr>
+        <tr><td><b>3. Owner</b></td><td>Nomear o responsável técnico com autonomia e SLA de 3 dias úteis.</td><td>04/12</td></tr>
+        <tr><td><b>4. Acessos</b></td><td>Entregar o pacote de 9 itens, com repositório, staging, IIS, DNS e medição.</td><td>09/12</td></tr>
+        <tr><td><b>5. Correção de base</b></td><td>Aprovar as 8 correções, de 90 a 150 h, ou autorizar a renegociação do escopo.</td><td>09/12</td></tr>
+        <tr><td><b>6. Re-baseline</b></td><td>Aprovar o CK1 de 14/12 se os acessos chegarem até 09/12.</td><td>09/12</td></tr>
+        <tr><td><b>7. Fallback</b></td><td>Se os acessos não saírem, autorizar change order com pausa da fase técnica.</td><td>10/12</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font:800 24px/1.2 var(--font-d);margin-top:52px">Registro de aprovação</h3>
+  <div class="sig">
+    <div class="box">
+      <div class="role">Liderança V4</div>
+      <div class="name">Nome:</div>
+      <div class="line">Cargo · Data · Assinatura</div>
+    </div>
+    <div class="box">
+      <div class="role">Account Lead</div>
+      <div class="name">Nome:</div>
+      <div class="line">Cargo · Data · Assinatura</div>
+    </div>
+    <div class="box">
+      <div class="role">Tech Lead SEO, AIO e GEO</div>
+      <div class="name">Marcos Luciano</div>
+      <div class="line">Data · Assinatura</div>
+    </div>
+    <div class="box">
+      <div class="role">Cliente · Sponsor</div>
+      <div class="name">Nome:</div>
+      <div class="line">Cargo · Data · Assinatura</div>
+    </div>
+  </div>
+
+  <div class="cta rv">
+    <h3>É necessário mudar o ambiente.<br>O site permanece como está.</h3>
+    <p>As 52,3 h já executadas provam que a correção é possível. O que falta é o caminho até produção: repositório, build, staging, deploy com rollback e acesso ao IIS. A decisão desta semana é autorizar essa mudança ou renegociar o escopo.</p>
+  </div>
+</div></section>
+
+<!-- ============ ANEXOS ============ -->
+<section class="band dk d2" id="anexo"><div class="wrap">
+  <div class="eyebrow rv"><b>Anexos</b>Evidências e fontes</div>
+  <h2 class="h2 rv">Dados que sustentam o relatório.</h2>
+  <p class="lead rv">Tudo o que está neste documento tem origem em medição, tarefa ou arquivo do projeto. Nada foi estimado sem indicar a fonte.</p>
+
+  <details class="anx rv" open>
+    <summary>A. Medições HTTP de 02/12/2026</summary>
+    <div class="body">
+      <p><b>Método:</b> requisição sem JavaScript, com <span class="mono">curl</span>, em <span class="mono">reversee.com.br</span>. Foram verificados status, bytes, palavras, H1, links, canonical e headers.</p>
+      <div class="tbw" style="margin-top:12px">
+        <table class="tb">
+          <thead><tr><th>URL</th><th>Status</th><th>Bytes</th><th>Palavras</th><th>H1</th><th>Links</th><th>Canonical</th></tr></thead>
+          <tbody>
+            <tr><td><code>/</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+            <tr><td><code>/wp-admin/</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+            <tr><td><code>/wp-login.php</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+            <tr><td><code>/wp-json/</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+            <tr><td><code>/llms.txt</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+            <tr><td><code>/empresa</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+            <tr><td><code>/og/home.png</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+            <tr><td><code>/pagina-que-nao-existe-xyz123</code></td><td>200</td><td class="n">2.108</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>Home</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px"><b>Leitura:</b> todas as URLs devolvem o mesmo documento. O servidor não diferencia rota, arquivo ou erro. O crawler recebe uma página vazia em qualquer endereço.</p>
+    </div>
+  </details>
+
+  <details class="anx rv">
+    <summary>B. Headers e variantes de host</summary>
+    <div class="body">
+      <p><b>Headers observados:</b> <span class="mono">Server: Microsoft-IIS/10.0</span>, <span class="mono">X-Powered-By: ASP.NET</span>, <span class="mono">ARRAffinity</span>, sem <span class="mono">Strict-Transport-Security</span>, sem <span class="mono">Cache-Control</span> e resposta em HTTP/1.1.</p>
+      <p><b>Variantes testadas:</b> <span class="mono">http://reversee.com.br</span>, <span class="mono">https://reversee.com.br</span>, <span class="mono">http://www.reversee.com.br</span> e <span class="mono">https://www.reversee.com.br</span>. As quatro retornaram 200, sem header <span class="mono">Location</span>. Não há 301 de host.</p>
+      <p><b>Consequência:</b> a tarefa 1.5 não pode ser concluída sem acesso ao IIS e ao DNS. O pacote tem a regra pronta, mas só o host aplica.</p>
+    </div>
+  </details>
+
+  <details class="anx rv">
+    <summary>C. Sitemap e bundle</summary>
+    <div class="body">
+      <p><b>Sitemap atual:</b> 200, 799 bytes, 10 URLs. Todas as 10 declaram canonical para a home. O sitemap não aponta para páginas com conteúdo próprio.</p>
+      <p><b>Bundle:</b> o arquivo mudou de <span class="mono">index-CE3DJ_H6.js</span> para <span class="mono">index-B3noc6nq.js</span> entre a auditoria e a medição. Isso prova que o fornecedor publica builds. A V4 não tem a mesma via.</p>
+    </div>
+  </details>
+
+  <details class="anx rv">
+    <summary>D. Registros de tarefas (consequência)</summary>
+    <div class="body">
+      <div class="tbw" style="margin-top:12px">
+        <table class="tb">
+          <thead><tr><th>Tarefa</th><th>ID</th><th>Vencimento original</th><th>Vencimento de fase</th><th>Vencimento atual</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr><td><b>1.2 Prerender/SSG das 11 rotas</b></td><td>11020970</td><td>24/11/2026</td><td>03/12/2026</td><td>03/12/2026</td><td>Ativa</td></tr>
+            <tr><td><b>1.5 301 de host + HSTS e headers básicos</b></td><td>11020973</td><td>27/11/2026</td><td>02/12/2026</td><td>04/12/2026</td><td>Ativa</td></tr>
+            <tr><td><b>1.6 Hero em WebP/AVIF + sitemap gerado no build</b></td><td>11020976</td><td>30/11/2026</td><td>02/12/2026</td><td>04/12/2026</td><td>Ativa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px"><b>Observação:</b> as tarefas são registradas como consequência do ambiente, não como causa. O vencimento atual foi replanejado para 04/12, mas o vencimento original e o de fase já passaram.</p>
+    </div>
+  </details>
+
+  <details class="anx rv">
+    <summary>E. Pacote F1+F2: 12 rotas validadas</summary>
+    <div class="body">
+      <div class="tbw" style="margin-top:12px">
+        <table class="tb">
+          <thead><tr><th>Rota</th><th>Bytes</th><th>Palavras</th><th>Canonical</th></tr></thead>
+          <tbody>
+            <tr><td><code>/</code></td><td class="n">33.185</td><td class="n">543</td><td>OK</td></tr>
+            <tr><td><code>/solucoes-itad</code></td><td class="n">32.003</td><td class="n">438</td><td>OK</td></tr>
+            <tr><td><code>/solucoes-datawipe</code></td><td class="n">29.031</td><td class="n">427</td><td>OK</td></tr>
+            <tr><td><code>/solucoes-destruicaofisica</code></td><td class="n">23.900</td><td class="n">292</td><td>OK</td></tr>
+            <tr><td><code>/solucoes-reciclagem</code></td><td class="n">27.147</td><td class="n">217</td><td>OK</td></tr>
+            <tr><td><code>/solucoes-consultoria</code></td><td class="n">26.348</td><td class="n">239</td><td>OK</td></tr>
+            <tr><td><code>/empresa</code></td><td class="n">19.393</td><td class="n">452</td><td>OK</td></tr>
+            <tr><td><code>/artigoseconteudos</code></td><td class="n">25.794</td><td class="n">256</td><td>OK</td></tr>
+            <tr><td><code>/autodiagnostico/</code></td><td class="n">49.848</td><td class="n">174</td><td>OK</td></tr>
+            <tr><td><code>/politica-integrada</code></td><td class="n">24.379</td><td class="n">305</td><td>OK</td></tr>
+            <tr><td><code>/politica-de-privacidade</code></td><td class="n">27.720</td><td class="n">735</td><td>OK</td></tr>
+            <tr><td><code>/contato</code></td><td class="n">23.143</td><td class="n">110</td><td>OK</td></tr>
+            <tr class="total"><td><b>Total</b></td><td class="n"><b>12/12</b></td><td class="n"><b>110 a 735</b></td><td><b>12/12</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px"><b>Fonte:</b> <span class="mono">entrega-f1-f2/reports/validacao.json</span>, gerado em 28/11/2026. O pacote tem 52,3 h e está pronto localmente, sem deploy.</p>
+    </div>
+  </details>
+
+  <details class="anx rv">
+    <summary>F. Referências e documentos</summary>
+    <div class="body">
+      <p><b>Auditoria SEO + AIO + GEO:</b> <a href="https://marcoslrvusa.github.io/v4perettoco/reversee-seo-audit/" target="_blank" rel="noopener">marcoslrvusa.github.io/v4perettoco/reversee-seo-audit/</a>. Este relatório não refaz a auditoria; usa os achados e as medições.</p>
+      <p><b>Plano de 90 dias:</b> <span class="mono">reversee-seo-planejamento.html</span>. A dependência crítica da semana 1 está na seção "O que precisamos de vocês".</p>
+      <p><b>Plano de ação:</b> <span class="mono">plano-de-acao-reversee.csv</span>, com 25 ações priorizadas, esforço, prazo, dono e critério de aceite.</p>
+      <p><b>Pacote F1+F2:</b> <span class="mono">entrega-f1-f2/MANIFEST.json</span>, <span class="mono">reports/validacao.json</span> e <span class="mono">reports/antes-depois.csv</span>.</p>
+      <p><b>Memo interno:</b> <span class="mono">docs/escalacao-ambiente-reversee-2026-12.md</span>. <b>Relatório narrativo:</b> <span class="mono">inviabilidade-tecnica-reversee.html</span>. Versão publicada: <a href="https://marcoslrvusa.github.io/v4perettoco/reversee-structural-issue/" target="_blank" rel="noopener">marcoslrvusa.github.io/v4perettoco/reversee-structural-issue/</a>.</p>
+      <p><b>Medições:</b> 02/12/2026, sem JavaScript, em <span class="mono">reversee.com.br</span>.</p>
+    </div>
+  </details>
+
+  <p class="note rv" style="margin-top:26px">Documento interno da V4 Company. Elaborado por Marcos Luciano, Tech Lead SEO, AIO e GEO. Data: 03/12/2026. Uso restrito à liderança, ao Account e ao time técnico. A versão para o cliente deve ser revisada pelo Account Lead antes de circular.</p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <b>Relatório técnico de ambiente · Reversee</b> · V4 Company · Tech Lead SEO, AIO e GEO · 03/12/2026<br>
+  Fontes: auditoria de novembro/2026, medições HTTP de 02/12/2026, plano de 90 dias, plano de ação de 25 itens, pacote F1+F2 e dados do projeto 345902.<br>
+  Este documento complementa o relatório narrativo <span class="mono">inviabilidade-tecnica-reversee.html</span> e o memo <span class="mono">docs/escalacao-ambiente-reversee-2026-12.md</span>.
+</div></footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function on(){
+    var y=window.scrollY+140,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    document.getElementById('pg').style.width=(h>0?window.scrollY/h*100:0)+'%';
+    var act=links[cur];if(act&&window.innerWidth<980){act.parentNode.scrollLeft=act.offsetLeft-20}
+  }
+  window.addEventListener('scroll',on,{passive:true});on();
+
+  document.querySelectorAll('table').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim()});
+    if(!hs.length)return;
+    t.querySelectorAll('tbody tr').forEach(function(r){
+      if(r.querySelector('td[colspan]'))return;
+      [].forEach.call(r.children,function(c,i){if(hs[i])c.setAttribute('data-label',hs[i])});
+    });
+  });
+})();
+</script>
+</body>
+</html>
