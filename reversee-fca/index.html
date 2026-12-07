@@ -133,6 +133,7 @@ tbody tr:hover{background:#fafbfc}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.mono,th.mono{font-family:var(--mono);font-size:12px}
 .table-note{font-size:12px;color:var(--muted);margin:-12px 0 20px}
+tr.grp td{background:var(--bg-soft);font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 12px}
 
 /* key-value */
 .kv{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:16px 0;max-width:860px}
@@ -210,9 +211,9 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     <div class="topbar-meta">
       <span class="hide-sm">V4-REV-AMB-2026-12-01</span>
       <span class="sep hide-sm">&middot;</span>
-      <span>v2.0</span>
+      <span>v2.1</span>
       <span class="sep hide-sm">&middot;</span>
-      <span class="hide-sm">03/12/2026</span>
+      <span class="hide-sm">07/12/2026</span>
       <span class="pill dark">Interno</span>
     </div>
   </div>
@@ -243,6 +244,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       SEO + AIO + GEO<br>
       Reversee<br>
       Emissão 03/12/2026
+      <br>Revisão 07/12/2026
     </div>
   </div>
 </aside>
@@ -255,8 +257,9 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
 
   <dl class="doc-meta">
     <div><dt>Status</dt><dd><span class="pill info">Emitido para decisão</span></dd></div>
-    <div><dt>Versão</dt><dd>2.0</dd></div>
+    <div><dt>Versão</dt><dd>2.1</dd></div>
     <div><dt>Emissão</dt><dd>03/12/2026</dd></div>
+    <div><dt>Revisão</dt><dd>07/12/2026</dd></div>
     <div><dt>Classificação</dt><dd>Interno</dd></div>
     <div><dt>Autor</dt><dd>Marcos Luciano</dd></div>
     <div><dt>Cliente</dt><dd>Reversee</dd></div>
@@ -267,7 +270,8 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
   <div class="abstract">
     <h2>Conclusão</h2>
     <p>O ambiente atual não atende aos requisitos mínimos para operar o site. Ele não oferece repositório acessível, build reproduzível, staging, deploy com rollback, acesso ao IIS, CMS, medição com owner e responsável técnico nomeado. O site funciona no navegador, mas a camada de engenharia que permite alterar, testar, publicar e manter o site não existe.</p>
-    <p>A mudança necessária é de ambiente, não de produto. O site permanece como está: React/Vite, IIS, mesmo visual, mesmo conteúdo e mesmas URLs. O que muda é a camada de engenharia em volta dele.</p>
+    <p>O domínio também carrega uma instalação WordPress não utilizada. As rotas de WordPress são capturadas pelo mesmo rewrite que devolve o shell do SPA. O WordPress é o sintoma mais visível da ausência de arquitetura e de owner, não a causa do bloqueio.</p>
+    <p>A mudança necessária é de ambiente, não de produto. O site permanece como está: React/Vite, IIS, mesmo visual, mesmo conteúdo e mesmas URLs. O WordPress sai da raiz. Se houver necessidade editorial, ele volta apenas como CMS headless em subdomínio separado, sem servir o site. O que muda é a camada de engenharia em volta do site.</p>
   </div>
 
   <!-- 00 CONTROLE -->
@@ -279,16 +283,17 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     <dl class="kv">
       <dt>Título</dt><dd>Ambiente de engenharia do site da Reversee</dd>
       <dt>Identificador</dt><dd><span class="mono">V4-REV-AMB-2026-12-01</span></dd>
-      <dt>Versão</dt><dd>2.0</dd>
+      <dt>Versão</dt><dd>2.1</dd>
       <dt>Status</dt><dd>Emitido para decisão</dd>
       <dt>Data de emissão</dt><dd>03/12/2026</dd>
+      <dt>Data de revisão</dt><dd>07/12/2026</dd>
       <dt>Autor</dt><dd>Marcos Luciano, Tech Lead SEO, AIO e GEO</dd>
       <dt>Cliente</dt><dd>Reversee, Soluções em Tecnologia Reversa</dd>
       <dt>Projeto</dt><dd>SEO + AIO + GEO, 90 dias, ID 345902</dd>
       <dt>Workspace</dt><dd>REVERSEE - Red culture, ID 143905</dd>
       <dt>Classificação</dt><dd>Interno. Uso restrito à liderança, ao Account e ao time técnico.</dd>
       <dt>Aprovação</dt><dd>Liderança V4, Account Lead e cliente sponsor</dd>
-      <dt>Fontes</dt><dd>Auditoria de novembro/2026, medições HTTP de 02/12/2026, plano de 90 dias, plano de ação de 25 itens, pacote F1+F2 e registros do projeto 345902</dd>
+      <dt>Fontes</dt><dd>Auditoria de novembro/2026, medições HTTP de 02/12/2026, sondagem de rotas de WordPress de 07/12/2026, plano de 90 dias, plano de ação de 25 itens, pacote F1+F2 e registros do projeto 345902</dd>
     </dl>
 
     <h3>0.2 Histórico de revisões</h3>
@@ -298,6 +303,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
         <tbody>
           <tr><td>1.0</td><td>03/12/2026</td><td>Emissão inicial em formato FCA.</td><td>Marcos Luciano</td></tr>
           <tr><td>2.0</td><td>03/12/2026</td><td>Reescrita como documentação técnica de ambiente, com evidências, requisitos, plano e critérios de aceite.</td><td>Marcos Luciano</td></tr>
+          <tr><td>2.1</td><td>07/12/2026</td><td>Revisão com a camada WordPress residual, os 15 erros estruturais, o ambiente ideal com preservação de React/Vite e a correção C0.</td><td>Marcos Luciano</td></tr>
         </tbody>
       </table>
     </div>
@@ -324,6 +330,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       <li>Não refaz a auditoria de SEO, AIO e GEO. Usa os achados e as medições já registrados.</li>
       <li>Não propõe redesign, troca de framework ou reescrita de conteúdo.</li>
       <li>O site permanece como está: React/Vite, IIS, visual, conteúdo e URLs.</li>
+      <li>O WordPress residual sai da raiz. Se houver necessidade editorial, ele é isolado como CMS headless em subdomínio próprio.</li>
       <li>O objeto da mudança é a camada de engenharia que permite operar o site.</li>
     </ul>
     <div class="callout neutral">
@@ -350,6 +357,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td>Correções de base</td><td><span class="pill warn">8</span></td><td>Esforço de 90 a 150 h, fora do escopo aprovado.</td></tr>
           <tr><td>Entregas sem caminho técnico completo</td><td><span class="pill bad">17 de 18</span></td><td>1 viável, 5 com risco alto, 11 bloqueadas e 1 pendente de acesso.</td></tr>
           <tr><td>Horas executadas e validadas</td><td><span class="pill ok">52,3 h</span></td><td>Pacote F1+F2 pronto localmente, sem deploy.</td></tr>
+          <tr><td>WordPress residual</td><td><span class="pill warn">13 rotas capturadas</span></td><td>Instalação sem owner atrás do catch-all. Sintoma, não causa.</td></tr>
         </tbody>
       </table>
     </div>
@@ -366,12 +374,13 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td>4</td><td>Sem rollback, toda publicação é irreversível.</td><td>Não há pipeline nem histórico de artefato.</td><td>O custo de erro é alto e a correção fica refém do fornecedor.</td></tr>
           <tr><td>5</td><td>Sem owner, não há quem aprove ou execute mudanças em prazo.</td><td>Não há nome, autonomia e SLA definidos.</td><td>O bloqueio se repete a cada ciclo.</td></tr>
           <tr><td>6</td><td>O problema não é de execução.</td><td>52,3 h executadas e validadas no pacote F1+F2.</td><td>O problema é de ambiente.</td></tr>
+          <tr><td>7</td><td>O WordPress residual é sintoma, não causa.</td><td>13 rotas de WordPress capturadas pelo SPA; instalação sem owner.</td><td>Remover o WordPress é necessário, mas não substitui o ambiente.</td></tr>
         </tbody>
       </table>
     </div>
     <div class="callout ok">
       <span class="label">Conclusão da avaliação</span>
-      <p>O site pode permanecer como está. O ambiente de engenharia precisa ser criado e formalizado.</p>
+      <p>O site pode permanecer como está. O ambiente de engenharia precisa ser criado e formalizado. O WordPress residual precisa sair da raiz.</p>
     </div>
 
     <h3>1.4 Resultado por dimensão</h3>
@@ -386,7 +395,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td><b>Deploy e rollback</b></td><td>FTP manual de build compilado, sem histórico e sem volta.</td><td><span class="pill bad">Crítico</span></td></tr>
           <tr><td><b>IIS e web.config</b></td><td>Sem acesso ao servidor e sem gestão do rewrite.</td><td><span class="pill bad">Crítico</span></td></tr>
           <tr><td><b>DNS e TLS</b></td><td>Sem acesso. Quatro variantes de host respondem 200 sem 301.</td><td><span class="pill bad">Crítico</span></td></tr>
-          <tr><td><b>CMS ou admin</b></td><td>Capturado pelo rewrite. Não há onde publicar conteúdo.</td><td><span class="pill bad">Crítico</span></td></tr>
+          <tr><td><b>CMS ou admin</b></td><td>WordPress instalado e inutilizado. 13 rotas devolvem o shell do SPA. Não há onde publicar conteúdo.</td><td><span class="pill bad">Crítico</span></td></tr>
           <tr><td><b>Medição</b></td><td>Acesso de proprietário a Search Console, GA4, GTM e Bing a confirmar.</td><td><span class="pill warn">Alto</span></td></tr>
           <tr><td><b>Owner técnico</b></td><td>Não definido. Sem nome, autonomia e SLA.</td><td><span class="pill bad">Crítico</span></td></tr>
         </tbody>
@@ -399,7 +408,8 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
         <thead><tr><th>Indicador</th><th class="num">Valor</th><th>Leitura</th></tr></thead>
         <tbody>
           <tr><td>Camadas de engenharia completas</td><td class="num">0 de 4</td><td>Repositório, build, staging e servidor.</td></tr>
-          <tr><td>Lacunas de ambiente</td><td class="num">9</td><td>Inventário da seção 3.7.</td></tr>
+          <tr><td>Lacunas de ambiente</td><td class="num">9</td><td>Inventário da seção 3.9.</td></tr>
+          <tr><td>Rotas de WordPress capturadas</td><td class="num">13 de 13</td><td>Sondagem de 07/12/2026. Nenhuma função de CMS responde.</td></tr>
           <tr><td>Correções de base</td><td class="num">8</td><td>Plano da seção 7.2.</td></tr>
           <tr><td>Esforço de correção</td><td class="num">90 a 150 h</td><td>39% a 65% das aproximadamente 230 h restantes.</td></tr>
           <tr><td>Entregas sem caminho técnico completo</td><td class="num">17 de 18</td><td>1 viável, 5 com risco alto, 11 bloqueadas e 1 pendente.</td></tr>
@@ -413,7 +423,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     </div>
 
     <h3>1.6 Decisão solicitada</h3>
-    <p>Aprovar a mudança de ambiente e as 8 correções de base, manter o site como está, nomear o responsável técnico até 04/12 e fechar o pacote de acessos até 09/12. Se o pacote não fechar até 09/12, o fallback é change order com pausa da fase técnica.</p>
+    <p>Aprovar a mudança de ambiente e as 8 correções de base, manter o site como está, remover o WordPress residual da raiz, nomear o responsável técnico até 04/12 e fechar o pacote de acessos até 09/12. Se o pacote não fechar até 09/12, o fallback é change order com pausa da fase técnica.</p>
     <div class="callout">
       <span class="label">O que não está sendo pedido</span>
       <p>Não se pede redesign, troca de framework, reescrita de conteúdo ou aumento de verba. Pede-se autorização para criar a camada de engenharia que falta e impedir que o próximo ciclo repita o mesmo bloqueio.</p>
@@ -513,7 +523,74 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     <p>O site é uma aplicação <strong>React/Vite</strong> publicada em <strong>IIS</strong>. O HTML entregue contém apenas o elemento raiz e o bundle JavaScript. O conteúdo é renderizado no cliente. A publicação é feita por <strong>FTP manual</strong> de um build compilado. O servidor aplica um <strong>rewrite catch-all</strong> que devolve o shell do SPA para qualquer caminho.</p>
     <p>Essa arquitetura explica o comportamento observado, mas não é a causa raiz. React e Vite são uma condição conhecida, com três caminhos de solução: prerender no build, SSR ou geração estática. A causa está na ausência das camadas de engenharia em volta do site.</p>
 
-    <h3>3.2 Fluxo de publicação atual</h3>
+    <h3>3.2 O WordPress residual</h3>
+    <p>O cliente informa que o site está dentro de uma instalação WordPress não utilizada. A sondagem de 07/12/2026 confirma o efeito: as rotas de WordPress não chegam ao WordPress. Elas são capturadas pelo rewrite e devolvem o shell do SPA, com os mesmos 2.108 bytes da home.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rota testada</th><th>Status</th><th class="num">Bytes</th><th>Content-Type</th><th>Leitura</th></tr></thead>
+        <tbody>
+          <tr><td><code>/</code></td><td>200</td><td class="num">2.108</td><td><code>text/html</code></td><td>Shell do SPA.</td></tr>
+          <tr><td><code>/wp-admin/</code></td><td>200</td><td class="num">2.108</td><td><code>text/html</code></td><td>O admin do WordPress não responde. O SPA responde no lugar.</td></tr>
+          <tr><td><code>/wp-login.php</code></td><td>200</td><td class="num">2.108</td><td><code>text/html</code></td><td>O login do WordPress não responde.</td></tr>
+          <tr><td><code>/wp-json/wp/v2/types</code></td><td>200</td><td class="num">2.108</td><td><code>text/html</code></td><td>A API REST não responde. Não há conteúdo servido por API.</td></tr>
+          <tr><td><code>/xmlrpc.php</code></td><td>200</td><td class="num">2.108</td><td><code>text/html</code></td><td>O endpoint XML-RPC não responde.</td></tr>
+          <tr><td><code>/wp-sitemap.xml</code></td><td>200</td><td class="num">2.108</td><td><code>text/html</code></td><td>O sitemap do WordPress não é servido. O sitemap real é estático, com 10 URLs.</td></tr>
+          <tr><td><code>/robots.txt</code></td><td>200</td><td class="num">89</td><td><code>text/plain</code></td><td>Único arquivo real observado na sondagem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Sondagem de 07/12/2026. As 13 rotas testadas estão no Anexo A. Todas as rotas de WordPress retornaram 200 com 2.108 bytes de HTML do SPA. O <code>robots.txt</code> foi o único arquivo servido como arquivo, com 89 bytes.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nível de evidência</th><th>Informação</th><th>Fonte</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill neutral">Documentado</span></td><td>Existe uma instalação WordPress não utilizada no ambiente do site.</td><td>Informação do cliente.</td></tr>
+          <tr><td><span class="pill info">Medido</span></td><td>As rotas de WordPress são capturadas pelo SPA e não oferecem admin, login, API, feed ou sitemap.</td><td>Sondagem de 07/12/2026.</td></tr>
+          <tr><td><span class="pill warn">A confirmar</span></td><td>Versão do WordPress, plugins, tema, usuários, banco de dados e localização exata dos arquivos.</td><td>Acesso ao IIS e ao painel de hospedagem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout danger">
+      <span class="label">Leitura</span>
+      <p>O WordPress não é a causa do bloqueio. É o sintoma mais visível de um ambiente sem arquitetura e sem owner: uma pilha que não serve o site, permanece no servidor e ninguém sabe quem deveria removê-la ou operá-la.</p>
+    </div>
+
+    <h3>3.3 Erros estruturais da arquitetura atual</h3>
+    <p>Os quinze erros abaixo não são falhas de SEO nem de React. São falhas de arquitetura, de operação e de ownership. Eles se somam: cada um aumenta o custo de corrigir o próximo.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Erro estrutural</th><th>Evidência</th><th>Consequência</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Engenharia e publicação</td></tr>
+          <tr><td>1</td><td><b>Sem repositório acessível</b></td><td>Código e build permanecem com o fornecedor. A V4 não tem permissão de PR.</td><td>Não há onde alterar, revisar ou reverter o app.</td></tr>
+          <tr><td>2</td><td><b>Build não reproduzível</b></td><td>Compilado na máquina do fornecedor, sem documentação.</td><td>Sem origem, sem versão e sem artefato confiável.</td></tr>
+          <tr><td>3</td><td><b>Publicação por FTP manual</b></td><td>Substituição de arquivos compilados, sem pipeline.</td><td>Sem histórico, sem aprovação e sem auditoria.</td></tr>
+          <tr><td>4</td><td><b>Sem staging</b></td><td>Nenhuma URL de teste com paridade de produção.</td><td>Toda validação acontece em produção.</td></tr>
+          <tr><td>5</td><td><b>Sem rollback</b></td><td>Nenhum histórico de artefato ou procedimento de volta.</td><td>O erro fica no ar e a recuperação depende do fornecedor.</td></tr>
+
+          <tr class="grp"><td colspan="4">Servidor e roteamento</td></tr>
+          <tr><td>6</td><td><b>Catch-all sem allowlist</b></td><td>Qualquer URL retorna 200 com o shell do SPA.</td><td>Não existe 404, rota inválida ou controle de superfície.</td></tr>
+          <tr><td>7</td><td><b>Soft 404 universal</b></td><td><code>/pagina-que-nao-existe-xyz123</code> retorna 200.</td><td>O buscador trata erro como página válida.</td></tr>
+          <tr><td>8</td><td><b>Canonical fixo para a home</b></td><td>O shell declara a home em todas as rotas. As 10 URLs do sitemap apontam para a home.</td><td>Nenhuma página reivindica a própria URL.</td></tr>
+          <tr><td>9</td><td><b>SPA sem renderização por rota</b></td><td>2.108 bytes, 0 palavras, 0 H1 e 0 links no HTML entregue.</td><td>Crawler e IA recebem uma div vazia.</td></tr>
+          <tr><td>10</td><td><b>Configuração do IIS fora do versionamento</b></td><td><code>web.config</code> sem histórico e sem acesso ao servidor.</td><td>Regra crítica sem revisão, sem backup e sem rollback.</td></tr>
+
+          <tr class="grp"><td colspan="4">Conteúdo, borda e ownership</td></tr>
+          <tr><td>11</td><td><b>WordPress residual sem owner</b></td><td>Instalação não utilizada. 13 rotas de WordPress capturadas pelo SPA.</td><td>Superfície e custo sem função. Ninguém sabe quem remove ou opera.</td></tr>
+          <tr><td>12</td><td><b>Duas pilhas no mesmo domínio</b></td><td>React/IIS serve o site. WordPress permanece no ambiente.</td><td>Ambiguidade de fonte de verdade e de responsabilidade.</td></tr>
+          <tr><td>13</td><td><b>Sitemap contra a arquitetura</b></td><td>10 URLs declaradas, 0 com conteúdo próprio.</td><td>O sitemap promete páginas que o servidor não entrega.</td></tr>
+          <tr><td>14</td><td><b>Borda incompleta</b></td><td>4 variantes de host com 200 e sem 301. Sem HSTS, sem cache, HTTP/1.1 e stack exposta.</td><td>Duplicidade, TLS incompleto e performance frágil.</td></tr>
+          <tr><td>15</td><td><b>Conteúdo e medição sem owner</b></td><td>Sem CMS operável, sem owner em GSC, GA4, GTM e Bing, sem SLA.</td><td>Publicação recorrente e prova de resultado não existem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <span class="label">Quinze erros, uma causa</span>
+      <p>Nenhum dos quinze se resolve com uma tarefa de SEO. Todos dependem da mesma decisão: criar o ambiente e nomear quem responde por ele. O WordPress é o erro mais visível porque está no servidor, mas é apenas um dos quinze.</p>
+    </div>
+
+    <h3>3.4 Fluxo de publicação atual</h3>
     <p>O fluxo abaixo representa o caminho que existe hoje. Ele vai do build local do fornecedor até o navegador do usuário, sem passar por repositório, staging, pipeline ou rollback.</p>
     <div class="pipeline">
       <div class="pstep"><span class="pn">01</span><b>Build local</b><small>máquina do fornecedor</small></div>
@@ -524,7 +601,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       <div class="parrow">&rarr;</div>
       <div class="pstep"><span class="pn">04</span><b>Navegador</b><small>render no cliente</small></div>
     </div>
-    <p class="small">Camadas ausentes no fluxo: repositório, staging, pipeline, rollback, configuração versionada do IIS, CMS e medição com owner.</p>
+    <p class="small">Camadas ausentes no fluxo: repositório, staging, pipeline, rollback, configuração versionada do IIS, CMS e medição com owner. O WordPress também não aparece no fluxo porque não participa dele: está no ambiente, mas não serve o site.</p>
     <div class="pipeline">
       <div class="pstep missing"><span class="pn">A</span><b>Repositório</b><small>sem acesso</small></div>
       <div class="pstep missing"><span class="pn">B</span><b>Staging</b><small>inexistente</small></div>
@@ -533,7 +610,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       <div class="pstep missing"><span class="pn">E</span><b>CMS e medição</b><small>sem owner</small></div>
     </div>
 
-    <h3>3.3 Componentes e responsabilidades</h3>
+    <h3>3.5 Componentes e responsabilidades</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Componente</th><th>Situação observada</th><th>Responsável atual</th><th>Implicação</th></tr></thead>
@@ -543,12 +620,13 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td><b>Publicação</b></td><td>FTP manual de artefato compilado.</td><td>Fornecedor</td><td>Sem pipeline, sem histórico e sem validação.</td></tr>
           <tr><td><b>Servidor</b></td><td>IIS com rewrite catch-all para o shell do SPA.</td><td>Host e fornecedor</td><td>Qualquer URL retorna 200 com o mesmo documento.</td></tr>
           <tr><td><b>Conteúdo</b></td><td>Depende de build e de publicação do fornecedor.</td><td>Fornecedor</td><td>Publicação recorrente não é autônoma.</td></tr>
+          <tr><td><b>WordPress</b></td><td>Instalação não utilizada, capturada pelo rewrite.</td><td>Nenhum responsável definido</td><td>Pilha sem função, sem admin e sem owner.</td></tr>
           <tr><td><b>Medição</b></td><td>Acesso de proprietário a confirmar.</td><td>Cliente e V4</td><td>Sem baseline, o fechamento perde a prova.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>3.4 Comportamento HTTP observado</h3>
+    <h3>3.6 Comportamento HTTP observado</h3>
     <p>Requisições sem JavaScript em <span class="mono">reversee.com.br</span>, em 02/12/2026. O objetivo foi separar o que o site mostra no navegador do que ele entrega ao crawler.</p>
     <div class="table-wrap">
       <table>
@@ -562,13 +640,13 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
         </tbody>
       </table>
     </div>
-    <p class="table-note">A tabela completa com as 8 URLs medidas está na seção 4.2.</p>
+    <p class="table-note">A tabela completa com as 8 URLs medidas está na seção 4.2. A sondagem de 07/12 estendeu a medição a 13 rotas de WordPress. Todas devolveram o mesmo shell. O detalhe está na seção 3.2.</p>
     <div class="callout danger">
       <span class="label">Achado principal</span>
       <p>Todas as URLs retornam o mesmo documento de 2.108 bytes. O servidor não diferencia rota, arquivo ou erro. O crawler recebe uma página vazia em qualquer endereço.</p>
     </div>
 
-    <h3>3.5 Headers e variantes de host</h3>
+    <h3>3.7 Headers e variantes de host</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Item</th><th>Valor observado</th><th>Implicação</th></tr></thead>
@@ -585,7 +663,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     </div>
     <p>As quatro variantes testadas foram <span class="mono">http://reversee.com.br</span>, <span class="mono">https://reversee.com.br</span>, <span class="mono">http://www.reversee.com.br</span> e <span class="mono">https://www.reversee.com.br</span>. Todas retornaram 200, sem header <code>Location</code>. A verificação completa está na seção 4.4.</p>
 
-    <h3>3.6 Sitemap e bundle</h3>
+    <h3>3.8 Sitemap e bundle</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Item</th><th>Valor observado</th><th>Leitura</th></tr></thead>
@@ -596,7 +674,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       </table>
     </div>
 
-    <h3>3.7 Inventário de acessos</h3>
+    <h3>3.9 Inventário de acessos</h3>
     <p>As nove camadas abaixo são o mínimo para operar o site. O status indica o que existe hoje, com evidência e impacto direto na execução.</p>
     <div class="table-wrap">
       <table>
@@ -608,14 +686,14 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td><b>Deploy e rollback</b></td><td><span class="pill bad">Ausente</span></td><td>FTP manual de build compilado.</td><td>Sem histórico e sem volta em caso de erro.</td></tr>
           <tr><td><b>IIS e web.config</b></td><td><span class="pill bad">Ausente</span></td><td>Sem acesso ao servidor e ao rewrite.</td><td>1.4 e 1.5 continuam bloqueadas.</td></tr>
           <tr><td><b>DNS e TLS</b></td><td><span class="pill bad">Ausente</span></td><td>Quatro variantes respondem 200 sem 301.</td><td>301 de host e HSTS não podem ser aplicados.</td></tr>
-          <tr><td><b>CMS ou admin</b></td><td><span class="pill bad">Ausente</span></td><td><code>/wp-admin/</code> devolve o shell do SPA.</td><td>A Fase 3 não tem onde publicar.</td></tr>
+          <tr><td><b>CMS ou admin</b></td><td><span class="pill bad">Ausente</span></td><td>WordPress instalado e inutilizado. <code>/wp-admin/</code>, <code>/wp-login.php</code> e <code>/wp-json/</code> devolvem o shell do SPA.</td><td>A Fase 3 não tem onde publicar. O WordPress precisa sair da raiz ou virar CMS headless.</td></tr>
           <tr><td><b>Medição</b></td><td><span class="pill warn">A confirmar</span></td><td>Sem acesso de proprietário confirmado.</td><td>Sem baseline, o fechamento perde a prova.</td></tr>
           <tr><td><b>Owner técnico</b></td><td><span class="pill bad">Não definido</span></td><td>Sem nome, autonomia e SLA.</td><td>Não há quem aprove uma mudança em tempo hábil.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3>3.8 Consequência operacional</h3>
+    <h3>3.10 Consequência operacional</h3>
     <p>As tarefas 1.2, 1.5 e 1.6 estão vencidas. Elas são registradas aqui como consequência do ambiente, não como causa. Cada uma depende de uma camada que o acesso atual não alcança.</p>
     <div class="table-wrap">
       <table>
@@ -632,7 +710,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       <p>O ambiente não é operável. As tarefas não fecham porque dependem dele. Tratar apenas as tarefas, sem mudar o ambiente, produz correção temporária que o próximo build do fornecedor sobrescreve.</p>
     </div>
 
-    <h3>3.9 Entregas do plano</h3>
+    <h3>3.11 Entregas do plano</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Veredito</th><th class="num">Quantidade</th><th>Leitura</th></tr></thead>
@@ -660,6 +738,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       <li>Headers de resposta, incluindo segurança, cache e protocolo.</li>
       <li>Quatro variantes de host, com e sem <span class="mono">www</span>, em HTTP e HTTPS.</li>
       <li>Sitemap e nome do bundle JavaScript publicado.</li>
+      <li>13 rotas de WordPress, em 07/12/2026, para verificar o que o servidor entrega em admin, login, API, feed e sitemap do CMS.</li>
     </ul>
     <p>Os comandos de reprodução estão no Anexo A. A medição é externa e não substitui a inspeção do servidor.</p>
 
@@ -680,6 +759,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       </table>
     </div>
     <p class="table-note">Todas as URLs retornam o mesmo documento. O servidor não diferencia rota, arquivo ou erro.</p>
+    <p>Em 07/12/2026, a medição foi estendida a 13 rotas de WordPress. As 13 retornaram 200 com 2.108 bytes de HTML do SPA. O <code>robots.txt</code>, testado à parte, retornou 89 bytes de texto. A conclusão é a mesma da medição de 02/12: o rewrite responde antes de qualquer aplicação. A tabela está na seção 3.2.</p>
     <div class="callout danger">
       <span class="label">Leitura técnica</span>
       <p>O catch-all não tem allowlist e não tem 404 real. Uma URL inexistente, um arquivo de imagem e uma rota de aplicação recebem a mesma resposta 200 com o shell do SPA. Isso invalida indexação por rota, canonical por página e tratamento correto de erro.</p>
@@ -778,6 +858,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       <li>A medição externa prova o comportamento observado, não a configuração interna do servidor.</li>
       <li>A validação do F1+F2 é local. Ela não substitui a validação em staging com paridade de produção.</li>
       <li>As lacunas serão confirmadas no pacote de acessos. Se alguma camada já existir, o esforço de correção será ajustado.</li>
+      <li>A existência e o estado da instalação WordPress são informação do cliente. A sondagem externa prova o comportamento das rotas, não a versão, os plugins, o tema ou o banco de dados.</li>
     </ul>
   </section>
 
@@ -808,7 +889,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
         <tbody>
           <tr><td>1</td><td>Por que as tarefas 1.2, 1.5 e 1.6 não fecham?</td><td>Porque dependem de alteração de código, build e configuração de servidor.</td><td>Registros das tarefas e dependências.</td></tr>
           <tr><td>2</td><td>Por que essas alterações não podem ser feitas?</td><td>Porque o acesso atual é FTP de artefato compilado.</td><td>Modelo de publicação observado.</td></tr>
-          <tr><td>3</td><td>Por que o acesso é apenas FTP?</td><td>Porque o código, o build e o pipeline permanecem com o fornecedor.</td><td>Inventário de acessos da seção 3.7.</td></tr>
+          <tr><td>3</td><td>Por que o acesso é apenas FTP?</td><td>Porque o código, o build e o pipeline permanecem com o fornecedor.</td><td>Inventário de acessos da seção 3.9.</td></tr>
           <tr><td>4</td><td>Por que o fornecedor mantém essas camadas?</td><td>Porque o contrato de entrega não previu a transferência do ambiente.</td><td><span class="pill warn">A confirmar</span> com contrato e fornecedor.</td></tr>
           <tr><td>5</td><td>Por que o contrato não previu?</td><td>Porque a camada de engenharia não foi especificada como entregável.</td><td><span class="pill warn">A confirmar</span> com escopo e contrato.</td></tr>
         </tbody>
@@ -830,6 +911,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td><b>Estratégia</b></td><td><span class="pill ok">Não é causa</span></td><td>25 ações priorizadas, com esforço, prazo, dono e critério de aceite.</td></tr>
           <tr><td><b>Capacidade técnica</b></td><td><span class="pill ok">Não é causa</span></td><td>52,3 h executadas e validadas no pacote F1+F2.</td></tr>
           <tr><td><b>Verba</b></td><td><span class="pill ok">Não é causa</span></td><td>O escopo aprovado cobre o plano. O que falta é o ambiente para executá-lo.</td></tr>
+          <tr><td><b>WordPress residual</b></td><td><span class="pill warn">Sintoma</span></td><td>Instalação sem owner, capturada pelo rewrite. Não explica o bloqueio. Evidencia a falta de arquitetura e de responsável.</td></tr>
         </tbody>
       </table>
     </div>
@@ -852,10 +934,10 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     </div>
 
     <h3>5.5 Conclusão da causa raiz</h3>
-    <p>O site foi entregue como caixa-preta. Falta a engenharia em volta dele, não a tecnologia dentro dele. O React tem solução conhecida. O ambiente é que não existe.</p>
+    <p>O site foi entregue como caixa-preta. Falta a engenharia em volta dele, não a tecnologia dentro dele. O React tem solução conhecida. O ambiente é que não existe. O WordPress residual é o sintoma mais visível: uma pilha inteira que ficou no servidor sem dono, sem função e sem remoção.</p>
     <div class="callout ok">
       <span class="label">Conclusão</span>
-      <p>A causa raiz é a ausência de ambiente de engenharia e de ownership técnico. A consequência é o bloqueio das tarefas que dependem de código, build, staging, deploy e IIS.</p>
+      <p>A causa raiz é a ausência de ambiente de engenharia e de ownership técnico. A consequência é o bloqueio das tarefas que dependem de código, build, staging, deploy e IIS. O WordPress não muda a causa. Ele confirma o padrão: camadas foram acumuladas sem que ninguém respondesse pela arquitetura.</p>
     </div>
 
     <h3>5.6 Por que não basta corrigir as tarefas</h3>
@@ -873,6 +955,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
         </tbody>
       </table>
     </div>
+    <p>Remover o WordPress sem tratar o ambiente é outro workaround. A limpeza resolve a aparência do servidor, mas não cria repositório, build, staging, rollback ou owner. A causa continua no lugar, e o próximo ciclo repete o bloqueio com outro nome.</p>
     <div class="callout danger">
       <span class="label">Conclusão operacional</span>
       <p>A correção precisa ser estrutural. Primeiro se muda o ambiente: repositório, build, staging, deploy com rollback, IIS, DNS, CMS, medição e owner. Depois se executam as tarefas. Inverter a ordem produz trabalho que não se sustenta.</p>
@@ -900,7 +983,27 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     </div>
 
     <h3>6.2 Arquitetura alvo</h3>
-    <p>O site continua em React/Vite e IIS. O que entra é a camada de engenharia em volta dele: repositório, integração contínua, staging, aprovação, produção e rollback.</p>
+    <p>O site continua em React/Vite e IIS. O que entra é a camada de engenharia em volta dele: repositório, integração contínua, staging, aprovação, produção e rollback. O WordPress não faz parte do site e precisa de uma decisão explícita.</p>
+
+    <h4>6.2.1 O que fazer com o WordPress</h4>
+    <p>O WordPress não serve o site e não tem owner. A decisão precisa ser explícita, com três caminhos possíveis e um recomendado.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Caminho</th><th>O que é</th><th>Esforço</th><th>Critério de aceite</th><th>Decisão</th></tr></thead>
+        <tbody>
+          <tr><td><b>A. Remover da raiz</b></td><td>Mover os arquivos para backup fora do document root, remover a aplicação do IIS e garantir 404 real para as rotas de WordPress.</td><td>2 a 4 h, absorvidas em C1 e C3.</td><td><code>/wp-admin/</code>, <code>/wp-login.php</code>, <code>/wp-json/</code> e <code>/xmlrpc.php</code> retornam 404 real. Nenhum arquivo WordPress no document root.</td><td><span class="pill ok">Recomendado</span></td></tr>
+          <tr><td><b>B. CMS headless em subdomínio</b></td><td>Se houver necessidade editorial, manter uma instância WordPress separada em <span class="mono">cms.reversee.com.br</span>, consumida por API no build. O WordPress não serve o site.</td><td>Dentro de C6, 20 a 32 h.</td><td>CMS fora do domínio principal. O build consome o conteúdo. Nenhuma rota do site depende de PHP.</td><td><span class="pill info">Condicional</span></td></tr>
+          <tr><td><b>C. Manter WordPress servindo o site</b></td><td>Voltar a usar WordPress como CMS e site, descartando React/Vite ou criando uma segunda versão.</td><td>Fora do escopo.</td><td>Duas pilhas, dois donos e rewrite conflitante. Não atende ao plano de 90 dias.</td><td><span class="pill bad">Rejeitado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout neutral">
+      <span class="label">Regra</span>
+      <p>Um domínio tem uma pilha servindo o site. O CMS é backoffice, não é o site. O WordPress só permanece se estiver isolado em subdomínio próprio e sem função de front-end. Se o cliente quiser WordPress como site, isso é outro projeto, com outra arquitetura e outro escopo.</p>
+    </div>
+
+    <h4>6.2.2 Arquitetura recomendada</h4>
+    <p>O fluxo abaixo preserva React/Vite, IIS, visual, conteúdo e URLs. O que entra é a camada de engenharia e a separação entre site e CMS.</p>
     <div class="pipeline">
       <div class="pstep target"><span class="pn">01</span><b>Repositório</b><small>Git, PR e code owners</small></div>
       <div class="parrow">&rarr;</div>
@@ -914,7 +1017,27 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
       <div class="parrow">&rarr;</div>
       <div class="pstep target"><span class="pn">06</span><b>Rollback</b><small>volta em menos de 15 min</small></div>
     </div>
-    <p class="small">Camadas de suporte: <code>web.config</code> versionado, CMS ou MDX, Search Console, GA4, GTM, Bing e owner técnico com SLA.</p>
+    <p class="small">Camadas de suporte: <code>web.config</code> versionado, CMS headless ou MDX, Search Console, GA4, GTM, Bing e owner técnico com SLA. O CMS, quando existir, fica em <span class="mono">cms.reversee.com.br</span> e alimenta o build. Ele não serve o site.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Componente</th><th>Decisão</th><th>Papel na arquitetura</th></tr></thead>
+        <tbody>
+          <tr><td><b>React/Vite</b></td><td><span class="pill ok">Permanece</span></td><td>Front-end do site, com prerender ou geração estática no build.</td></tr>
+          <tr><td><b>IIS</b></td><td><span class="pill ok">Permanece</span></td><td>Servidor do site, com allowlist, 404 real, 301, HSTS, cache e HTTP/2.</td></tr>
+          <tr><td><b>Visual, conteúdo e URLs</b></td><td><span class="pill ok">Permanecem</span></td><td>Nada é redesenhado ou reescrito por causa do ambiente.</td></tr>
+          <tr><td><b>WordPress</b></td><td><span class="pill bad">Sai da raiz</span></td><td>Backoffice headless em subdomínio, se houver edição. Nunca serve o site.</td></tr>
+          <tr><td><b>Repositório</b></td><td><span class="pill warn">Entra</span></td><td>Git com PR, revisão, histórico e code owners.</td></tr>
+          <tr><td><b>CI e staging</b></td><td><span class="pill warn">Entra</span></td><td>Build reproduzível e validação antes de produção.</td></tr>
+          <tr><td><b>Deploy e rollback</b></td><td><span class="pill warn">Entra</span></td><td>Publicação aprovada e volta em menos de 15 minutos.</td></tr>
+          <tr><td><b>Medição e owner</b></td><td><span class="pill warn">Entra</span></td><td>Baseline, SLA e responsável nomeado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout ok">
+      <span class="label">Resultado</span>
+      <p>O site continua o mesmo para o visitante. O que muda é a capacidade de alterar, testar, publicar e manter sem depender de uma pessoa ou de um ZIP por FTP. O WordPress deixa de ser uma segunda pilha escondida e passa a ser, no máximo, um backoffice separado.</p>
+    </div>
 
     <h3>6.3 Requisitos por camada</h3>
     <div class="table-wrap">
@@ -975,7 +1098,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     </div>
 
     <h3>6.6 Definição de pronto</h3>
-    <p>O ambiente é considerado pronto quando os oito critérios abaixo têm evidência registrada. Sem evidência, o critério não é considerado atendido.</p>
+    <p>O ambiente é considerado pronto quando os nove critérios abaixo têm evidência registrada. Sem evidência, o critério não é considerado atendido.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>#</th><th>Critério</th><th>Evidência exigida</th></tr></thead>
@@ -988,6 +1111,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td>6</td><td>301 de host e HSTS.</td><td><code>curl</code> nas quatro variantes com 301 e header HSTS.</td></tr>
           <tr><td>7</td><td>CMS publicando sem build manual.</td><td>Publicação de teste no ar.</td></tr>
           <tr><td>8</td><td>Baseline de medição registrado.</td><td>Acessos de proprietário e captura inicial.</td></tr>
+          <tr><td>9</td><td>WordPress fora da raiz ou isolado em subdomínio headless.</td><td><code>curl</code> nas rotas de WordPress com 404 real e nenhum arquivo WordPress no document root.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1026,11 +1150,12 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     </div>
 
     <h3>7.2 Correções de base</h3>
-    <p>Nenhuma correção é de SEO. Todas são pré-requisito para SEO, AIO e GEO existirem. As correções C1, C3 e C7 são de ambiente. As demais são de código e dependem das primeiras.</p>
+    <p>Nenhuma correção é de SEO. Todas são pré-requisito para SEO, AIO e GEO existirem. As correções C0, C1, C3 e C7 são de ambiente. As demais são de código e dependem das primeiras. A C0 é uma limpeza de higiene, absorvida em C1 e C3, e não altera o total.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>ID</th><th>Correção</th><th>Como</th><th>Esforço</th><th>Dono</th><th>Critério de aceite</th></tr></thead>
         <tbody>
+          <tr><td><b>C0</b></td><td><b>Limpeza do WordPress residual</b></td><td>Backup dos arquivos, remoção do document root, remoção da aplicação no IIS e 404 real para as rotas de WordPress. Se houver CMS, separar em subdomínio headless.</td><td>2 a 4 h, absorvidas em C1 e C3</td><td>Host e cliente</td><td>Rotas <code>/wp-*</code> com 404 real. Nenhum arquivo WordPress na raiz.</td></tr>
           <tr><td><b>C1</b></td><td><b>Repositório e build reproduzível</b></td><td>Git, <code>npm ci</code>, <code>npm run build</code> e variáveis documentadas.</td><td>8 a 16 h</td><td>Fornecedor ou cliente</td><td>Build limpo, sem máquina pessoal.</td></tr>
           <tr><td><b>C2</b></td><td><b>Prerender ou SSR</b></td><td><code>vite-plugin-prerender</code>, <code>@prerenderer/rollup-plugin</code>, Vike, Astro ou SSR com Node.</td><td>24 a 40 h</td><td>Desenvolvimento</td><td><code>curl</code> sem JS retorna H1, texto e links.</td></tr>
           <tr><td><b>C3</b></td><td><b>Rewrite do IIS com allowlist e 404</b></td><td>Lista fechada de rotas e <code>httpErrors</code> para o 404.</td><td>4 a 8 h</td><td>Host</td><td>URL aleatória retorna 404.</td></tr>
@@ -1039,16 +1164,19 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td><b>C6</b></td><td><b>Camada de conteúdo</b></td><td>CMS headless ou MDX no repositório, com build automático.</td><td>20 a 32 h</td><td>Desenvolvimento</td><td>Publicação sem build manual.</td></tr>
           <tr><td><b>C7</b></td><td><b>Borda e performance</b></td><td>301 de host, HSTS, cache, Brotli e HTTP/2 no IIS e no DNS.</td><td>4 a 8 h</td><td>Host</td><td>Quatro variantes com 301 e headers ativos.</td></tr>
           <tr><td><b>C8</b></td><td><b>Medição com owner</b></td><td>GSC, GA4, GTM e Bing com acesso de proprietário.</td><td>2 a 4 h</td><td>Cliente</td><td>Baseline registrado antes da publicação.</td></tr>
-          <tr><td><b>&Sigma;</b></td><td><b>Correção de base</b></td><td>Fora do escopo aprovado.</td><td><b>90 a 150 h</b></td><td><b>4 responsáveis</b></td><td><b>Ambiente pronto para operar.</b></td></tr>
+          <tr><td><b>&Sigma;</b></td><td><b>Correção de base (C1 a C8)</b></td><td>Fora do escopo aprovado. A C0 está absorvida em C1 e C3.</td><td><b>90 a 150 h</b></td><td><b>4 responsáveis</b></td><td><b>Ambiente pronto para operar.</b></td></tr>
         </tbody>
       </table>
     </div>
+
+    <p class="table-note">A limpeza C0 não altera o total de 90 a 150 h. As 2 a 4 h são absorvidas em C1, no backup e na remoção dos arquivos, e em C3, na allowlist e no 404 real.</p>
 
     <h3>7.3 Dependências e sequência</h3>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Correção</th><th>Depende de</th><th>Início</th><th>Critério de liberação</th></tr></thead>
         <tbody>
+          <tr><td><b>C0</b></td><td>Acesso ao IIS, executada junto de C1 e C3.</td><td>09/12/2026</td><td>Backup dos arquivos e confirmação do document root.</td></tr>
           <tr><td><b>C1</b></td><td>Pacote de acessos, item 1.</td><td>09/12/2026</td><td>Acesso ao repositório e permissão de PR confirmados.</td></tr>
           <tr><td><b>C3</b></td><td>C1 e acesso ao IIS.</td><td>09/12/2026</td><td><code>web.config</code> atual versionado e backup disponível.</td></tr>
           <tr><td><b>C7</b></td><td>C3 e acesso ao DNS.</td><td>09/12/2026</td><td>Registro canônico e certificado válido confirmados.</td></tr>
@@ -1069,7 +1197,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td><b>03/12</b></td><td>Aprovar o relatório e a mudança de ambiente.</td><td>Liderança</td><td>Decisão registrada. Nenhuma nova tentativa de FTP manual sem staging.</td></tr>
           <tr><td><b>04/12</b></td><td>Call técnica e owner nomeado.</td><td>Tech Lead e Account</td><td>Ata com nomes, acessos, prazos e responsabilidades.</td></tr>
           <tr><td><b>09/12</b></td><td>Pacote de acessos completo.</td><td>Cliente e host</td><td>Checklist de 9 itens com todos os críticos em pronto.</td></tr>
-          <tr><td><b>10 a 11/12</b></td><td>Staging e validação das 12 rotas.</td><td>Tech Lead e host</td><td>12 rotas 200, canonical correto, 404 real e headers aplicados.</td></tr>
+          <tr><td><b>10 a 11/12</b></td><td>Staging, limpeza do WordPress e validação das 12 rotas.</td><td>Tech Lead e host</td><td>12 rotas 200, canonical correto, 404 real, headers aplicados e rotas <code>/wp-*</code> fora do ar.</td></tr>
           <tr><td><b>12/12</b></td><td>Produção e verificação.</td><td>Tech Lead e host</td><td><code>curl</code> sem JS retorna HTML com H1, texto e links.</td></tr>
           <tr><td><b>14/12</b></td><td>CK1 re-baseline com evidência.</td><td>Account e Tech Lead</td><td>Check-in com antes e depois e novo cronograma.</td></tr>
           <tr><td><b>10/12, se falhar</b></td><td>Change order e pausa da fase técnica.</td><td>Liderança e Account</td><td>Documento assinado e cliente ciente.</td></tr>
@@ -1088,7 +1216,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
           <tr><td>3</td><td><b>Staging</b></td><td>Validar antes de publicar</td><td>Cliente ou host</td><td>09/12</td><td>URL acessível, com as mesmas rotas e dados de produção.</td></tr>
           <tr><td>4</td><td><b>Deploy e rollback</b></td><td>Publicar sem depender de uma pessoa</td><td>Cliente ou host</td><td>09/12</td><td>Deploy em um comando ou pipeline. Rollback em menos de 15 minutos.</td></tr>
           <tr><td>5</td><td><b>IIS e web.config</b></td><td>404, 301, HSTS, cache, Brotli e HTTP/2</td><td>Host</td><td>09/12</td><td>Regra aplicada com backup e site validado.</td></tr>
-          <tr><td>6</td><td><b>CMS ou admin</b></td><td>Publicar conteúdo sem build manual</td><td>Cliente ou host</td><td>09/12</td><td><code>/wp-admin/</code> acessível ou confirmação de que não há WordPress.</td></tr>
+          <tr><td>6</td><td><b>CMS ou admin, e destino do WordPress</b></td><td>Publicar conteúdo sem build manual e remover a pilha sem função</td><td>Cliente ou host</td><td>09/12</td><td>WordPress fora da raiz ou headless em subdomínio. <code>/wp-admin/</code> com 404 real.</td></tr>
           <tr><td>7</td><td><b>DNS e SSL</b></td><td>301 de host e HSTS</td><td>Cliente ou host</td><td>09/12</td><td>As 4 variantes redirecionam em uma etapa para a URL canônica.</td></tr>
           <tr><td>8</td><td><b>GSC, GA4, GTM e Bing</b></td><td>Medir baseline e resultado</td><td>Cliente</td><td>09/12</td><td>Acesso de proprietário confirmado nas quatro ferramentas.</td></tr>
           <tr><td>9</td><td><b>Owner técnico com SLA</b></td><td>Aprovar e executar mudanças</td><td>Cliente</td><td>04/12</td><td>Nome, e-mail e SLA de 3 dias úteis confirmados.</td></tr>
@@ -1097,7 +1225,7 @@ td.mono,th.mono{font-family:var(--mono);font-size:12px}
     </div>
 
     <h3>7.6 Esforço e escopo</h3>
-    <p>As 8 correções somam de <strong>90 a 150 h</strong>, o equivalente a <strong>39% a 65%</strong> das aproximadamente 230 h restantes do projeto. O esforço está fora do escopo aprovado e precisa de decisão de liderança.</p>
+    <p>As 8 correções somam de <strong>90 a 150 h</strong>, o equivalente a <strong>39% a 65%</strong> das aproximadamente 230 h restantes do projeto. O esforço está fora do escopo aprovado e precisa de decisão de liderança. A C0 não adiciona horas: ela é absorvida em C1 e C3.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Item</th><th class="num">Valor</th><th>Leitura</th></tr></thead>
@@ -1167,6 +1295,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
           <tr><td><b>R4</b></td><td>Exposição de admin e catch-all.</td><td><span class="pill warn">Média</span></td><td><span class="pill bad">Alto</span></td><td>Allowlist, 404 real, headers e WAF.</td><td>Host</td></tr>
           <tr><td><b>R5</b></td><td>Atraso no CK1 de 07/12.</td><td><span class="pill bad">Alta</span></td><td><span class="pill bad">Alto</span></td><td>Re-baseline em 14/12 com evidência e novo cronograma.</td><td>Account</td></tr>
           <tr><td><b>R6</b></td><td>Perda de histórico de medição.</td><td><span class="pill warn">Média</span></td><td><span class="pill warn">Médio</span></td><td>Ownership de GSC e GA4 e baseline antes da publicação.</td><td>Cliente</td></tr>
+          <tr><td><b>R7</b></td><td>WordPress residual exposto ou mal removido.</td><td><span class="pill warn">Média</span></td><td><span class="pill warn">Médio</span></td><td>C0 com backup, remoção do document root, 404 real e varredura de arquivos após a limpeza.</td><td>Host e Tech Lead</td></tr>
         </tbody>
       </table>
     </div>
@@ -1176,7 +1305,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
       <table>
         <thead><tr><th>Cenário</th><th>Quando aplicar</th><th>Consequência</th></tr></thead>
         <tbody>
-          <tr><td><b>Pacote completo até 09/12</b></td><td>Caminho recomendado.</td><td>Staging em 10 e 11/12, produção em 12/12 e CK1 re-baseline em 14/12.</td></tr>
+          <tr><td><b>Pacote completo até 09/12</b></td><td>Caminho recomendado.</td><td>Staging e C0 em 10 e 11/12, produção em 12/12 e CK1 re-baseline em 14/12.</td></tr>
           <tr><td><b>Pacote parcial</b></td><td>Se apenas parte dos acessos for entregue.</td><td>Executar o que depende do acesso disponível e replanejar o restante com data.</td></tr>
           <tr><td><b>Pacote não entregue</b></td><td>Se o prazo de 09/12 falhar.</td><td>Change order, pausa da fase técnica e novo cronograma aprovado pela liderança.</td></tr>
         </tbody>
@@ -1190,6 +1319,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
       <li>O CK1 de 07/12 chega sem evidência de entrega.</li>
       <li>O próximo build do fornecedor sobrescreve qualquer correção manual.</li>
       <li>O projeto produz artefatos que não se sustentam em produção.</li>
+      <li>O WordPress residual segue no ambiente, sem dono e sem função, como passivo de segurança e de manutenção.</li>
       <li>O custo de não mudar é maior do que o custo de criar o ambiente.</li>
     </ul>
 
@@ -1219,6 +1349,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
           <tr><td>6</td><td>301 de host e HSTS.</td><td><code>curl</code> nas quatro variantes com 301 e HSTS.</td><td>Host</td><td><span class="pill warn">Pendente</span></td></tr>
           <tr><td>7</td><td>CMS publicando sem build manual.</td><td>Publicação de teste no ar.</td><td>Desenvolvimento</td><td><span class="pill warn">Pendente</span></td></tr>
           <tr><td>8</td><td>Baseline de medição registrado.</td><td>Acessos de proprietário e captura inicial.</td><td>Cliente e V4</td><td><span class="pill warn">Pendente</span></td></tr>
+          <tr><td>9</td><td>WordPress fora da raiz ou isolado em subdomínio headless.</td><td><code>curl</code> nas rotas de WordPress com 404 real e nenhum arquivo WordPress no document root.</td><td>Host e Tech Lead</td><td><span class="pill warn">Pendente</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1228,6 +1359,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
       <table>
         <thead><tr><th>ID</th><th>Correção</th><th>Evidência de aceite</th><th>Responsável</th></tr></thead>
         <tbody>
+          <tr><td><b>C0</b></td><td>Limpeza do WordPress residual</td><td>Rotas <code>/wp-*</code> com 404 real e nenhum arquivo WordPress na raiz.</td><td>Host e cliente</td></tr>
           <tr><td><b>C1</b></td><td>Repositório e build reproduzível</td><td>PR mergeado e log de build limpo.</td><td>Fornecedor ou cliente</td></tr>
           <tr><td><b>C2</b></td><td>Prerender ou SSR</td><td><code>curl</code> sem JS retorna H1, texto e links nas 12 rotas.</td><td>Desenvolvimento</td></tr>
           <tr><td><b>C3</b></td><td>Rewrite do IIS com allowlist e 404</td><td>URL aleatória retorna 404 real.</td><td>Host</td></tr>
@@ -1250,6 +1382,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
       <li>Publicação de teste no CMS.</li>
       <li>Baseline de Search Console, GA4, GTM e Bing.</li>
       <li>Checklist de acessos assinado pelo cliente e pelo host.</li>
+      <li>Saída de <code>curl</code> nas rotas de WordPress com 404 real e varredura sem arquivos WordPress na raiz.</li>
     </ul>
 
     <h3>9.4 Critérios de rejeição</h3>
@@ -1264,10 +1397,11 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
       <li>A publicação de conteúdo depende de build manual.</li>
       <li>Não há owner nomeado com SLA.</li>
       <li>Não há baseline de medição antes da primeira publicação.</li>
+      <li>O WordPress continua na raiz, servindo o site ou capturado pelo catch-all.</li>
     </ul>
     <div class="callout danger">
       <span class="label">Regra de aceite</span>
-      <p>Sem evidência, o critério não é considerado atendido. Sem os oito critérios, o ambiente não é considerado pronto para produção.</p>
+      <p>Sem evidência, o critério não é considerado atendido. Sem os nove critérios, o ambiente não é considerado pronto para produção.</p>
     </div>
   </section>
 
@@ -1276,10 +1410,10 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
     <h2><span class="sec">10</span>Decisão e aprovação</h2>
 
     <h3>10.1 Decisão solicitada</h3>
-    <p>Aprovar a mudança de ambiente e as 8 correções de base, manter o site como está, nomear o responsável técnico até 04/12 e fechar o pacote de acessos até 09/12.</p>
+    <p>Aprovar a mudança de ambiente e as 8 correções de base, manter o site como está, remover o WordPress da raiz, nomear o responsável técnico até 04/12 e fechar o pacote de acessos até 09/12.</p>
     <div class="callout ok">
       <span class="label">Decisão</span>
-      <p>Aprovar a mudança de ambiente e as 8 correções de base, com owner nomeado até 04/12, pacote de acessos até 09/12 e CK1 re-baseline em 14/12. Se o pacote não fechar até 09/12, o fallback é change order com pausa da fase técnica.</p>
+      <p>Aprovar a mudança de ambiente e as 8 correções de base, com o WordPress fora da raiz, owner nomeado até 04/12, pacote de acessos até 09/12 e CK1 re-baseline em 14/12. Se o pacote não fechar até 09/12, o fallback é change order com pausa da fase técnica.</p>
     </div>
 
     <h3>10.2 Alternativas</h3>
@@ -1289,7 +1423,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
         <tbody>
           <tr>
             <td><b>A. Ambiente padrão do cliente</b><br><span class="small">Recomendado</span></td>
-            <td>O cliente entrega repositório, staging, pipeline, IIS, DNS e owner. A V4 especifica, valida e cobra.</td>
+            <td>O cliente entrega repositório, staging, pipeline, IIS, DNS e owner, e remove o WordPress residual da raiz. A V4 especifica, valida e cobra.</td>
             <td>Preserva escopo, papéis e margem. Destrava em 1 a 2 semanas.</td>
             <td>Depende do fornecedor atual e de um SLA cumprido.</td>
             <td>Se o cliente quer manter o time técnico atual.</td>
@@ -1327,7 +1461,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
           <tr><td><b>1. Diagnóstico</b></td><td>Reconhecer que o bloqueio é de ambiente, não de execução. As tarefas 1.2, 1.5 e 1.6 são consequência.</td><td>03/12</td></tr>
           <tr><td><b>2. Autorização</b></td><td>Autorizar a mudança de ambiente, mantendo o site como está.</td><td>03/12</td></tr>
           <tr><td><b>3. Owner</b></td><td>Nomear o responsável técnico com autonomia e SLA de 3 dias úteis.</td><td>04/12</td></tr>
-          <tr><td><b>4. Acessos</b></td><td>Entregar o pacote de 9 itens, com repositório, staging, IIS, DNS e medição.</td><td>09/12</td></tr>
+          <tr><td><b>4. Acessos</b></td><td>Entregar o pacote de 9 itens, com repositório, staging, IIS, DNS, medição e destino do WordPress.</td><td>09/12</td></tr>
           <tr><td><b>5. Correção de base</b></td><td>Aprovar as 8 correções, de 90 a 150 h, ou autorizar a renegociação do escopo.</td><td>09/12</td></tr>
           <tr><td><b>6. Re-baseline</b></td><td>Aprovar o CK1 de 14/12 se os acessos chegarem até 09/12.</td><td>09/12</td></tr>
           <tr><td><b>7. Fallback</b></td><td>Se os acessos não saírem, autorizar change order com pausa da fase técnica.</td><td>10/12</td></tr>
@@ -1366,7 +1500,7 @@ curl -sS -o /dev/null -w "%{http_code} %{redirect_url}\n" http://www.reversee.co
 
     <div class="callout neutral">
       <span class="label">Declaração de conclusão</span>
-      <p>O ambiente atual não é operável. A mudança necessária é de ambiente, não de produto. O site permanece como está. A decisão solicitada é autorizar a criação da camada de engenharia que falta, com owner e prazos definidos.</p>
+      <p>O ambiente atual não é operável. A mudança necessária é de ambiente, não de produto. O site permanece como está, com React/Vite e IIS, e o WordPress residual sai da raiz. A decisão solicitada é autorizar a criação da camada de engenharia que falta, com owner e prazos definidos.</p>
     </div>
   </section>
 
@@ -1398,8 +1532,13 @@ done
 curl -sS https://reversee.com.br/sitemap.xml | grep -o "&lt;loc&gt;" | wc -l
 
 # Bundle publicado
-curl -sS https://reversee.com.br/ | grep -o "index-[A-Za-z0-9_-]*\.js" | head -1</code></pre>
-    <p class="small">A medição de 02/12/2026 retornou 200, 2.108 bytes, 0 H1, 0 links, 10 URLs no sitemap e o bundle <span class="mono">index-B3noc6nq.js</span>.</p>
+curl -sS https://reversee.com.br/ | grep -o "index-[A-Za-z0-9_-]*\.js" | head -1
+
+# Sondagem de rotas de WordPress
+for p in wp-admin/ wp-login.php wp-json/ wp-json/wp/v2/types wp-content/ wp-content/uploads/ wp-includes/js/wp-emoji-release.min.js wp-includes/css/dashicons.min.css xmlrpc.php readme.html wp-sitemap.xml feed/ license.txt robots.txt; do
+  curl -sS -o /dev/null -w "%{http_code} %{size_download} %{content_type} /$p\n" "https://reversee.com.br/$p"
+done</code></pre>
+    <p class="small">A medição de 02/12/2026 retornou 200, 2.108 bytes, 0 H1, 0 links, 10 URLs no sitemap e o bundle <span class="mono">index-B3noc6nq.js</span>. A sondagem de 07/12/2026 repetiu o resultado nas 13 rotas de WordPress. O <span class="mono">robots.txt</span>, testado à parte, retornou 89 bytes de texto.</p>
 
     <h3>Anexo B. Estrutura do pacote F1+F2</h3>
     <p>O pacote está pronto localmente e não foi publicado. A estrutura abaixo é a referência para a validação em staging.</p>
@@ -1444,6 +1583,10 @@ curl -sS https://reversee.com.br/ | grep -o "index-[A-Za-z0-9_-]*\.js" | head -1
           <tr><td><b>SSG</b></td><td>Static Site Generation. Geração do HTML estático no momento do build.</td></tr>
           <tr><td><b>Prerender</b></td><td>Geração de HTML no build para rotas conhecidas, sem depender de execução no cliente.</td></tr>
           <tr><td><b>Catch-all</b></td><td>Regra de rewrite que captura qualquer rota e devolve o mesmo documento.</td></tr>
+          <tr><td><b>Rewrite</b></td><td>Regra do servidor que reescreve a URL recebida antes de entregar a resposta.</td></tr>
+          <tr><td><b>Document root</b></td><td>Pasta do servidor que é servida publicamente pelo domínio.</td></tr>
+          <tr><td><b>Soft 404</b></td><td>URL inexistente que responde 200 com uma página válida, em vez de 404.</td></tr>
+          <tr><td><b>CMS headless</b></td><td>Sistema de gestão de conteúdo que entrega dados por API e não renderiza o site. O front-end consome o conteúdo no build.</td></tr>
           <tr><td><b>Allowlist</b></td><td>Lista fechada de rotas permitidas. Rotas fora da lista retornam 404.</td></tr>
           <tr><td><b>404 real</b></td><td>Resposta de erro para rota inexistente, sem devolver o shell do SPA.</td></tr>
           <tr><td><b>301</b></td><td>Redirecionamento permanente de uma URL para outra.</td></tr>
@@ -1480,6 +1623,7 @@ curl -sS https://reversee.com.br/ | grep -o "index-[A-Za-z0-9_-]*\.js" | head -1
           <tr><td><b>Antes e depois</b></td><td>Comparativo de performance e hero.</td><td><span class="mono">entrega-f1-f2/reports/antes-depois.csv</span></td></tr>
           <tr><td><b>Memo de escalonamento</b></td><td>Opções, riscos e decisão.</td><td><span class="mono">docs/escalacao-ambiente-reversee-2026-12.md</span></td></tr>
           <tr><td><b>Medições</b></td><td>HTTP sem JS em 02/12/2026.</td><td><span class="mono">reversee.com.br</span></td></tr>
+          <tr><td><b>Sondagem de WordPress</b></td><td>13 rotas de CMS testadas em 07/12/2026.</td><td><span class="mono">reversee.com.br</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1495,7 +1639,8 @@ curl -sS https://reversee.com.br/ | grep -o "index-[A-Za-z0-9_-]*\.js" | head -1
           <tr><td><b>Staging</b></td><td>C1 e C2</td><td>Validação das 12 rotas</td><td>URL de staging e checklist.</td></tr>
           <tr><td><b>IIS e web.config</b></td><td>C3 e C7</td><td>1.5</td><td><code>curl</code> com 404, 301 e HSTS.</td></tr>
           <tr><td><b>DNS e TLS</b></td><td>C7</td><td>1.5</td><td>Quatro variantes com 301 em uma etapa.</td></tr>
-          <tr><td><b>CMS ou admin</b></td><td>C6</td><td>Fase 3</td><td>Publicação de teste no ar.</td></tr>
+          <tr><td><b>WordPress residual</b></td><td>C0</td><td>Acesso e Fase 3</td><td>Rotas <code>/wp-*</code> com 404 real e nenhum arquivo na raiz.</td></tr>
+          <tr><td><b>CMS ou admin</b></td><td>C0 e C6</td><td>Fase 3</td><td>WordPress fora da raiz ou headless. Publicação de teste no ar.</td></tr>
           <tr><td><b>Medição</b></td><td>C8</td><td>Baseline do projeto</td><td>Acesso de proprietário e captura inicial.</td></tr>
           <tr><td><b>Owner técnico</b></td><td>C1 a C8</td><td>Todas as entregas</td><td>Nome, e-mail, SLA e ata.</td></tr>
           <tr><td><b>Conteúdo e metadados</b></td><td>C2, C4 e C5</td><td>1.2, schema e idioma por URL</td><td><code>curl</code> sem JS, canonical e hreflang.</td></tr>
@@ -1523,9 +1668,9 @@ curl -sS https://reversee.com.br/ | grep -o "index-[A-Za-z0-9_-]*\.js" | head -1
 
 <footer class="foot" style="border-top:1px solid var(--border);background:var(--bg-soft)">
   <div style="max-width:980px;margin:0 auto;padding:24px 48px;font-size:12.5px;line-height:1.7;color:var(--muted)">
-    <b style="color:var(--text-soft)">Ambiente de engenharia do site da Reversee</b> &middot; V4 Company &middot; Tech Lead SEO, AIO e GEO &middot; 03/12/2026<br>
+    <b style="color:var(--text-soft)">Ambiente de engenharia do site da Reversee</b> &middot; V4 Company &middot; Tech Lead SEO, AIO e GEO &middot; 03/12/2026, revisão 07/12/2026<br>
     Documento interno. Classificação: Interno. Uso restrito à liderança, ao Account e ao time técnico.<br>
-    Este documento complementa a auditoria de novembro/2026 e o relatório narrativo de inviabilidade técnica.
+    Este documento complementa a auditoria de novembro/2026, o relatório narrativo de inviabilidade técnica e a sondagem de rotas de WordPress de 07/12/2026.
   </div>
 </footer>
 

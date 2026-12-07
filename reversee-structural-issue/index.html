@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <title>Inviabilidade técnica | Reversee</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Ubuntu:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -224,6 +225,54 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .foot{padding:36px 0 54px;background:var(--ink);color:#8F897C;font-size:13px;border-top:1px solid #1F1B14}
 .foot b{color:#CFC9BC;font-weight:500}
 
+/* ---------- improviso ---------- */
+.probe{margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg,var(--ink2),#120F0B)}
+.probe-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);font:600 10px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.probe-head span:last-child{color:#8F897C;letter-spacing:.08em;text-align:right}
+.probe-row{display:grid;grid-template-columns:1.35fr .45fr .55fr .8fr;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid #2A251C;font:500 12.5px/1.4 'JetBrains Mono',monospace;color:#D4CEC1}
+.probe-row:last-of-type{border-bottom:0}
+.probe-row .u{color:#fff;overflow-wrap:anywhere}
+.probe-row .s{color:#7EE0B0}
+.probe-row .b{color:#B9B3A6}
+.probe-row .t{color:#8F897C}
+.probe-row.bad .s{color:#FF8C93}
+.probe-foot{padding:12px 20px;border-top:1px solid var(--line);font-size:12.5px;color:#8F897C;line-height:1.45}
+
+/* ---------- ambiente ideal ---------- */
+.flow{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fstep{position:relative;border:1px solid rgba(201,169,110,.32);border-radius:16px;padding:18px 18px 16px;background:linear-gradient(180deg,rgba(201,169,110,.12),rgba(201,169,110,.03))}
+.fstep .n{font:600 9.5px/1 'JetBrains Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.fstep h4{font:800 17px/1.18 var(--font-d);color:#fff;margin:9px 0 6px}
+.fstep p{font-size:12.5px;color:#A9A396;line-height:1.42}
+.fstep::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:14px;z-index:2}
+.fstep:last-child::after{display:none}
+
+.ticks{list-style:none;display:grid;gap:9px;margin-top:14px}
+.ticks li{position:relative;padding-left:20px;font-size:14px;line-height:1.42;color:#B3AD9F}
+.ticks li::before{content:'✓';position:absolute;left:0;top:0;color:#7EE0B0;font-weight:700}
+.ticks.x li::before{content:'✕';color:#FF8C93}
+.keeps{margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.keep{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:linear-gradient(180deg,var(--ink2),#14110D)}
+.keep h3{font:800 20px/1.15 var(--font-d);letter-spacing:-.02em;color:#fff;margin-bottom:4px}
+.keep .ksub{font-size:13px;color:#8F897C;margin-bottom:14px}
+.dk .card .ticks li{color:#B3AD9F}
+
+.verdict{margin-top:42px;background:var(--paper);color:var(--ink);border-radius:28px;padding:34px;box-shadow:0 34px 90px -46px rgba(0,0,0,.9)}
+.verdict .vk{font:600 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-d)}
+.verdict h3{font:800 clamp(26px,3.6vw,40px)/1.08 var(--font-d);letter-spacing:-.03em;margin:16px 0 8px;max-width:840px}
+.verdict .vlead{font-size:15px;color:var(--mute2);max-width:760px;line-height:1.5}
+.v3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.vcol{border:1px solid #E4DFD2;border-radius:18px;padding:20px;background:#fff}
+.vcol .t{display:block;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+.vcol.ok{border-top:3px solid var(--ok)}.vcol.ok .t{color:var(--ok)}
+.vcol.bad{border-top:3px solid var(--bad)}.vcol.bad .t{color:var(--bad)}
+.vcol.chg{border-top:3px solid var(--gold-d)}.vcol.chg .t{color:var(--gold-d)}
+.vcol ul{list-style:none;display:grid;gap:9px}
+.vcol li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.42;color:var(--mute2)}
+.vcol li::before{content:'';position:absolute;left:0;top:.58em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
+.verdict .vf{margin-top:22px;padding-top:18px;border-top:1px solid #E4DFD2;font-size:14.5px;color:var(--mute2);max-width:900px}
+.verdict .vf b{color:var(--ink)}
+
 /* ---------- animações ---------- */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -234,7 +283,8 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 @media (max-width:980px){
   section.band{padding:70px 0}
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .three,.two,.vs,.paths,.gates,.mxsum,.asks{grid-template-columns:1fr 1fr}
+  .three,.two,.vs,.paths,.gates,.mxsum,.asks,.flow,.v3,.keeps{grid-template-columns:1fr 1fr}
+  .fstep::after{display:none}
   .nat-head{display:none}
   .nat-row{grid-template-columns:44px 1fr;gap:6px 12px;padding:16px 18px}
   .nat-name{grid-column:2}
@@ -273,12 +323,16 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 }
 @media (max-width:640px){
   .wrap{padding:0 20px}
-  .kicker{font-size:10px;letter-spacing:.12em;white-space:nowrap;padding:8px 13px}
-  .kpis,.three,.two,.vs,.paths,.gates,.mxsum,.asks{grid-template-columns:1fr}
+  .kicker{font-size:9.5px;letter-spacing:.1em;white-space:normal;line-height:1.5;padding:8px 13px;border-radius:14px}
+  .kpis,.three,.two,.vs,.paths,.gates,.mxsum,.asks,.flow,.v3,.keeps{grid-template-columns:1fr}
   .cover{padding:60px 0 52px}
   .cover .logo{height:38px}
   .layer{grid-template-columns:38px 1fr;gap:10px}
   .layer .st{grid-column:2;justify-self:start}
+  .probe-row{grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 16px}
+  .probe-row .u{grid-column:1/-1}
+  .probe-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .verdict{padding:24px 20px;border-radius:22px}
 }
 @media print{
   .toc,.progress{display:none}
@@ -295,19 +349,19 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <header class="cover">
   <div class="wrap">
     <img class="logo" src="assets/logo-v4-white-t.png" alt="V4 Company" width="178" height="46">
-    <span class="kicker">Relatório de inviabilidade técnica · 02/12/2026</span>
+    <span class="kicker">Relatório de inviabilidade técnica · revisão 07/12/2026</span>
     <h1>Não falta tecnologia.<br><span class="gold">Falta ambiente.</span></h1>
-    <p class="sub">O site da Reversee é uma SPA React/Vite publicada por FTP de build compilado. A parte de React tem solução conhecida: prerender, SSR ou geração estática. O que não existe é o ambiente para executar qualquer uma delas. Sem repositório, sem staging, sem pipeline e sem acesso ao servidor, o projeto não tem onde acontecer.</p>
+    <p class="sub">O site da Reversee é uma SPA React/Vite publicada por FTP de build compilado. No mesmo ambiente há uma instalação WordPress que não serve o site e não tem dono. A parte de React tem solução conhecida: prerender, SSR ou geração estática. O que não existe é o ambiente para executar qualquer uma delas. Sem repositório, sem staging, sem pipeline e sem acesso ao servidor, o projeto não tem onde acontecer.</p>
     <div class="cover-meta">
       <div><b>Cliente</b> · Reversee, Soluções em Tecnologia Reversa</div>
       <div><b>Projeto</b> · SEO + AIO + GEO · 345902</div>
-      <div><b>Base</b> · auditoria de nov/2026 e medições de 02/12/2026</div>
+      <div><b>Base</b> · auditoria de nov/2026, medições de 02/12 e sondagem de 07/12/2026</div>
     </div>
     <div class="kpis">
       <div class="kpi"><div class="v">0<small>/4</small></div><div class="l">camadas de engenharia disponíveis: repositório, build, staging e servidor</div></div>
       <div class="kpi bad"><div class="v">17<small>/18</small></div><div class="l">entregas do plano sem caminho técnico completo hoje</div></div>
       <div class="kpi"><div class="v">90 a 150<small> h</small></div><div class="l">de correção de base fora do escopo aprovado</div></div>
-      <div class="kpi"><div class="v">1<small> via</small></div><div class="l">de publicação: FTP manual de um build já compilado</div></div>
+      <div class="kpi bad"><div class="v">13<small>/13</small></div><div class="l">rotas de WordPress capturadas pelo mesmo shell do SPA</div></div>
     </div>
   </div>
 </header>
@@ -316,9 +370,11 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <a href="#sumario">Sumário</a>
   <a href="#arquitetura">Dívida técnica</a>
   <a href="#acesso">Acesso</a>
+  <a href="#improviso">Improviso</a>
   <a href="#naturezas">Naturezas</a>
   <a href="#matriz">Matriz</a>
   <a href="#evidencias">Evidências</a>
+  <a href="#ambiente">Ambiente ideal</a>
   <a href="#correcoes">Correções</a>
   <a href="#condicoes">Condições</a>
 </div></nav>
@@ -342,12 +398,12 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     </div>
     <div class="card rv d3">
       <span class="k">Bloqueio 3 · Conteúdo e medição</span>
-      <h3>Sem CMS e sem owner</h3>
-      <p>O <span class="mono">/wp-admin/</span> devolve o shell do SPA, então não há CMS operável. Não há owner definido em GSC, GA4, GTM ou Bing.</p>
+      <h3>Um WordPress morto e sem owner</h3>
+      <p>O <span class="mono">/wp-admin/</span> devolve o shell do SPA. Há uma instalação WordPress no ambiente, mas ela não serve o site e não tem dono. Também não há owner em GSC, GA4, GTM ou Bing.</p>
     </div>
   </div>
 
-  <div class="warnbar rv"><b>O veredito em uma frase:</b> nenhuma das 18 entregas do plano pode ser aplicada sem um ambiente de engenharia, e esse ambiente não existe. Não é falta de acesso a um arquivo. É falta de acesso ao processo que produz o arquivo.</div>
+  <div class="warnbar rv"><b>O veredito em uma frase:</b> nenhuma das 18 entregas do plano pode ser aplicada sem um ambiente de engenharia, e esse ambiente não existe. Há até um WordPress no servidor, mas ele não é o site. Não é falta de acesso a um arquivo. É falta de acesso ao processo que produz o arquivo.</div>
 
   <div class="two">
     <div class="card rv d1">
@@ -362,7 +418,7 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     </div>
   </div>
 
-  <p class="note rv">Fonte: plano de 90 dias aprovado em 23/11/2026, checklist de acessos do kickoff, auditoria de novembro e medições técnicas de 02/12/2026. Horas do pacote conforme <span class="mono">entrega-f1-f2/MANIFEST.json</span>.</p>
+  <p class="note rv">Fonte: plano de 90 dias aprovado em 23/11/2026, checklist de acessos do kickoff, auditoria de novembro, medições técnicas de 02/12/2026 e sondagem de rotas de WordPress de 07/12/2026. Horas do pacote conforme <span class="mono">entrega-f1-f2/MANIFEST.json</span>.</p>
 </div></section>
 
 <!-- ============ 02 ARQUITETURA ============ -->
@@ -458,9 +514,55 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <p class="note rv">O <span class="mono">web.config</span> é o caso limite: o arquivo até sobe por FTP, mas depende de o IIS permitir override de seção. Um erro nele derruba o site inteiro e não há backup para voltar.</p>
 </div></section>
 
-<!-- ============ 04 NATUREZAS ============ -->
+<!-- ============ 04 IMPROVISO ============ -->
+<section class="band dk d2" id="improviso"><div class="wrap">
+  <div class="eyebrow rv"><b>04</b>O improviso</div>
+  <h2 class="h2 rv">O WordPress ficou.<br>Não é o site.</h2>
+  <p class="lead rv">Uma instalação WordPress ficou no ambiente depois que o site passou a ser React. Ninguém a removeu, ninguém a opera e ninguém responde por ela. As rotas de WordPress nem chegam ao WordPress: o rewrite do IIS devolve o shell do SPA antes.</p>
+
+  <div class="probe rv">
+    <div class="probe-head">
+      <span>Sondagem de rotas · 07/12/2026</span>
+      <span>reversee.com.br · sem JavaScript</span>
+    </div>
+    <div class="probe-row"><span class="u">/</span><span class="s">200</span><span class="b">2.108 B</span><span class="t">text/html · shell do SPA</span></div>
+    <div class="probe-row bad"><span class="u">/wp-admin/</span><span class="s">200</span><span class="b">2.108 B</span><span class="t">text/html · o admin não responde</span></div>
+    <div class="probe-row bad"><span class="u">/wp-login.php</span><span class="s">200</span><span class="b">2.108 B</span><span class="t">text/html · o login não responde</span></div>
+    <div class="probe-row bad"><span class="u">/wp-json/wp/v2/types</span><span class="s">200</span><span class="b">2.108 B</span><span class="t">text/html · a API não responde</span></div>
+    <div class="probe-row bad"><span class="u">/xmlrpc.php</span><span class="s">200</span><span class="b">2.108 B</span><span class="t">text/html · o endpoint não responde</span></div>
+    <div class="probe-row bad"><span class="u">/wp-sitemap.xml</span><span class="s">200</span><span class="b">2.108 B</span><span class="t">text/html · o sitemap do CMS não existe</span></div>
+    <div class="probe-row"><span class="u">/robots.txt</span><span class="s">200</span><span class="b">89 B</span><span class="t">text/plain · único arquivo real</span></div>
+    <div class="probe-foot">13 rotas de WordPress testadas. Todas devolveram o mesmo shell de 2.108 bytes. O <span class="mono" style="color:#D4CEC1">robots.txt</span> é o único arquivo servido como arquivo.</div>
+  </div>
+
+  <div class="paths">
+    <div class="path rv d1">
+      <div class="k">O que deveria fazer</div>
+      <h4>Ser o CMS</h4>
+      <p>Admin, login, API, feed e sitemap deveriam responder. Nenhuma dessas funções existe para o visitante nem para quem publica.</p>
+    </div>
+    <div class="path rv d2">
+      <div class="k">O que faz hoje</div>
+      <h4>Ocupar o servidor</h4>
+      <p>A instalação segue no ar, sem atualização, sem backup e sem dono. Não serve o site, mas também não foi removida.</p>
+    </div>
+    <div class="path rv d3">
+      <div class="k">Por que não é a causa</div>
+      <h4>O bloqueio continua</h4>
+      <p>Se o WordPress desaparecesse agora, o projeto continuaria sem repositório, build, staging e rollback. A causa é outra.</p>
+    </div>
+  </div>
+
+  <div class="insight rv"><b>O WordPress é o sintoma mais visível de uma arquitetura sem owner.</b> A causa é a mesma que bloqueia o React: ninguém responde pelo ambiente. Uma pilha inteira ficou no servidor porque não havia quem decidisse o que fica e o que sai.</div>
+
+  <div class="warnbar rv"><b>Remover o WordPress sem tratar o ambiente é outro improviso.</b> A limpeza resolve a aparência do servidor, não cria repositório, build, staging ou rollback. O próximo problema chega com outro nome.</div>
+
+  <p class="note rv">A existência da instalação é informação do cliente. A sondagem externa prova o comportamento das 13 rotas, não a versão, os plugins, o tema ou o banco de dados. Esses itens dependem de acesso ao IIS e ao painel de hospedagem.</p>
+</div></section>
+
+<!-- ============ 05 NATUREZAS ============ -->
 <section class="band lt" id="naturezas"><div class="wrap">
-  <div class="eyebrow rv"><b>04</b>As cinco naturezas de mudança</div>
+  <div class="eyebrow rv"><b>05</b>As cinco naturezas de mudança</div>
   <h2 class="h2 rv">Nem tudo que o plano pede é do mesmo tipo.</h2>
   <p class="lead rv">Separar por natureza evita a discussão errada. O problema nunca foi subir arquivo. É que quatro das cinco naturezas de mudança não passam por FTP, e são justamente as que produzem resultado em SEO, AIO e GEO.</p>
 
@@ -494,7 +596,7 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       <div class="nat-name">Publicação de conteúdo<small>24 artigos, 5 Pillar Pages, blog</small></div>
       <div class="nat-req">CMS acessível ou repositório</div>
       <div class="vd"><span class="chipst s-bad">Não</span></div>
-      <div class="nat-why">O <span class="mono">/wp-admin/</span> devolve o shell do SPA, então <b>não há CMS operável</b>. E sem repo, conteúdo vira arquivo no Drive.</div>
+      <div class="nat-why">O <span class="mono">/wp-admin/</span> devolve o shell do SPA, então <b>não há CMS operável</b>. Há um WordPress residual, mas ele não serve o site e não tem dono. Sem repo, conteúdo vira arquivo no Drive.</div>
     </div>
     <div class="nat-row">
       <div class="nat-n">T5</div>
@@ -508,9 +610,9 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <p class="note rv">A classificação vale para qualquer fornecedor ou tecnologia. O problema não é React, nem IIS: é o modelo de entrega que trata publicação como transferência de arquivo.</p>
 </div></section>
 
-<!-- ============ 05 MATRIZ ============ -->
+<!-- ============ 06 MATRIZ ============ -->
 <section class="band dk" id="matriz"><div class="wrap">
-  <div class="eyebrow rv"><b>05</b>Matriz de viabilidade</div>
+  <div class="eyebrow rv"><b>06</b>Matriz de viabilidade</div>
   <h2 class="h2 rv">Entrega por entrega:<br>o que trava e por quê.</h2>
   <p class="lead rv">Dezoito entregas previstas no plano de 90 dias, classificadas pelo que realmente exigem para existir. Bloqueada não significa difícil: significa que não há caminho técnico com o ambiente e o acesso atuais.</p>
 
@@ -680,20 +782,18 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   <div class="warnbar rv"><b>O pacote de 52,3 h é subível por FTP. O problema é o depois.</b> Sem staging, a validação é em produção. Sem rollback, o erro fica no ar. Sem repo, a próxima publicação do fornecedor apaga o que fizemos. Publicar não é entregar.</div>
 </div></section>
 
-<!-- ============ 06 EVIDÊNCIAS ============ -->
+<!-- ============ 07 EVIDÊNCIAS ============ -->
 <section class="band lt" id="evidencias"><div class="wrap">
-  <div class="eyebrow rv"><b>06</b>Evidências</div>
-  <h2 class="h2 rv">O que a medição de 02/12 mostra.</h2>
-  <p class="lead rv">Não é interpretação. São respostas HTTP coletadas sem JavaScript, no mesmo dia, nas rotas que o projeto precisa alterar. Repetíveis a qualquer momento com um <span class="mono">curl</span>.</p>
+  <div class="eyebrow rv"><b>07</b>Evidências</div>
+  <h2 class="h2 rv">O que as medições mostram.</h2>
+  <p class="lead rv">Não é interpretação. São respostas HTTP coletadas sem JavaScript, em 02/12 e em 07/12, nas rotas que o projeto precisa alterar. Repetíveis a qualquer momento com um <span class="mono">curl</span>.</p>
 
   <div class="tbw rv">
     <table class="tb">
       <thead><tr><th>Verificação</th><th>Resposta</th><th>O que prova</th></tr></thead>
       <tbody>
         <tr><td><code>GET /</code></td><td class="n"><b>200</b> · 2.108 B · 0 palavras</td><td>O HTML entregue ao crawler é só <code>&lt;div id="root"&gt;</code>. Conteúdo depende de JS.</td></tr>
-        <tr><td><code>GET /wp-admin/</code></td><td class="n"><b>200</b> · 2.108 B · text/html</td><td>O IIS devolve o shell do SPA. Não é erro do WordPress: é rewrite catch-all.</td></tr>
-        <tr><td><code>GET /wp-login.php</code></td><td class="n"><b>200</b> · 2.108 B</td><td>Mesmo comportamento. Não há CMS operável por essa via.</td></tr>
-        <tr><td><code>GET /wp-json/</code></td><td class="n"><b>200</b> · 2.108 B</td><td>Mesmo comportamento. Sem API de conteúdo.</td></tr>
+        <tr><td><code>13 rotas de WordPress</code></td><td class="n"><b>200</b> · 2.108 B</td><td><code>/wp-admin/</code>, <code>/wp-login.php</code>, <code>/wp-json/</code> e mais 10 rotas devolvem o shell do SPA. Nenhuma função de CMS responde.</td></tr>
         <tr><td><code>GET /pagina-que-nao-existe-xyz</code></td><td class="n"><b>200</b> · 2.108 B</td><td>Soft 404 universal: qualquer URL é válida para o buscador.</td></tr>
         <tr><td><code>GET /llms.txt</code></td><td class="n"><b>200</b> · text/html</td><td>O arquivo não existe e o SPA responde no lugar. AIO sem ponto de entrada.</td></tr>
         <tr><td><code>GET /sitemap.xml</code></td><td class="n"><b>200</b> · 799 B · 10 URLs</td><td>Todas as 10 URLs declaram canonical para a home.</td></tr>
@@ -716,16 +816,103 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     </div>
   </div>
 
-  <p class="note rv">Coleta em 02/12/2026, sem JavaScript, em <span class="mono">reversee.com.br</span>. Relatório completo em <span class="mono">docs/auditoria-seo-reversee-2026-11.md</span> e <span class="mono">entrega-f1-f2/reports/validacao.json</span>.</p>
+  <p class="note rv">Coleta em 02/12/2026 e sondagem em 07/12/2026, sem JavaScript, em <span class="mono">reversee.com.br</span>. Relatório completo em <span class="mono">docs/auditoria-seo-reversee-2026-11.md</span> e <span class="mono">entrega-f1-f2/reports/validacao.json</span>. A sondagem de WordPress está no Anexo A da documentação técnica.</p>
 </div></section>
 
-<!-- ============ 07 CORREÇÕES ============ -->
+<!-- ============ 08 AMBIENTE IDEAL ============ -->
+<section class="band dk" id="ambiente"><div class="wrap">
+  <div class="eyebrow rv"><b>08</b>O ambiente ideal</div>
+  <h2 class="h2 rv">O site fica.<br>O ambiente entra.</h2>
+  <p class="lead rv">React/Vite e IIS ficam. O visual, o conteúdo e as URLs ficam. O que entra é o ambiente que permite alterar, testar, publicar e voltar atrás. O WordPress sai da raiz.</p>
+
+  <div class="flow rv">
+    <div class="fstep"><div class="n">01 · Origem</div><h4>Repositório</h4><p>Git com PR, revisão e histórico. O código sai da máquina do fornecedor.</p></div>
+    <div class="fstep"><div class="n">02 · Validação</div><h4>Build e staging</h4><p><span class="mono">npm ci</span>, build reproduzível e URL de teste com paridade de produção.</p></div>
+    <div class="fstep"><div class="n">03 · Aprovação</div><h4>Checklist e aprovação</h4><p>Rotas, canonical, 404 e headers validados antes de tocar em produção.</p></div>
+    <div class="fstep"><div class="n">04 · Produção</div><h4>Deploy e rollback</h4><p>Publicação versionada e volta em menos de 15 minutos, sem depender de uma pessoa.</p></div>
+  </div>
+
+  <div class="keeps">
+    <div class="keep rv d1">
+      <div class="k">O que fica</div>
+      <h3>O site como ele é</h3>
+      <p class="ksub">Nada é redesenhado ou reescrito por causa do ambiente.</p>
+      <ul class="ticks">
+        <li>React/Vite como front-end</li>
+        <li>IIS como servidor</li>
+        <li>Mesmo visual e mesmo conteúdo</li>
+        <li>Mesmas URLs e mesma estrutura</li>
+        <li>WordPress headless em subdomínio, se houver edição</li>
+      </ul>
+    </div>
+    <div class="keep rv d2">
+      <div class="k">O que sai</div>
+      <h3>O improviso</h3>
+      <p class="ksub">O que impede o site de ser operado como engenharia.</p>
+      <ul class="ticks x">
+        <li>FTP como pipeline de publicação</li>
+        <li>Build na máquina do fornecedor</li>
+        <li>Catch-all sem allowlist e soft 404</li>
+        <li>Canonical fixo para a home em todas as rotas</li>
+        <li>WordPress na raiz, servindo ou capturado pelo SPA</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="insight rv"><b>O WordPress só volta como CMS headless, em <span class="mono" style="font-size:14px">cms.reversee.com.br</span>.</b> Ele alimenta o build por API e não serve o site. Um domínio tem uma pilha servindo o front-end. O CMS é backoffice, não é o site.</div>
+
+  <div class="verdict rv">
+    <div class="vk">Conclusão da avaliação</div>
+    <h3>Não falta tecnologia.<br>Falta a camada de engenharia.</h3>
+    <p class="vlead">O diagnóstico não pede troca de stack, redesign ou site novo. Pede ambiente, processo e um responsável nomeado. É isso que separa um site que funciona de um site que pode ser operado.</p>
+    <div class="v3">
+      <div class="vcol ok">
+        <span class="t">O que está certo</span>
+        <ul>
+          <li>React/Vite resolve o front-end</li>
+          <li>IIS atende com a configuração correta</li>
+          <li>Visual, conteúdo e URLs atuais servem</li>
+          <li>O pacote F1+F2 está validado</li>
+          <li>A engenharia necessária é conhecida</li>
+        </ul>
+      </div>
+      <div class="vcol bad">
+        <span class="t">O que está errado</span>
+        <ul>
+          <li>Sem repositório, build, staging e rollback</li>
+          <li>Catch-all e soft 404 universal</li>
+          <li>Sem CMS operável e com WordPress residual</li>
+          <li>Sem owner técnico e sem owner de medição</li>
+          <li>Correção de base fora do escopo aprovado</li>
+        </ul>
+      </div>
+      <div class="vcol chg">
+        <span class="t">O que muda</span>
+        <ul>
+          <li>Repositório, pipeline e deploy com rollback</li>
+          <li>Staging com paridade de produção</li>
+          <li>IIS com allowlist, 404 real e borda completa</li>
+          <li>CMS headless ou MDX e medição com owner</li>
+          <li>WordPress fora da raiz</li>
+        </ul>
+      </div>
+    </div>
+    <p class="vf">A mudança é de ambiente, não de produto. <b>Não é troca de tecnologia, é a camada de engenharia que falta.</b></p>
+  </div>
+</div></section>
+
+<!-- ============ 09 CORREÇÕES ============ -->
 <section class="band dk d2" id="correcoes"><div class="wrap">
-  <div class="eyebrow rv"><b>07</b>Correção necessária</div>
+  <div class="eyebrow rv"><b>09</b>Correção necessária</div>
   <h2 class="h2 rv">O que precisa ser corrigido no site.</h2>
-  <p class="lead rv">Oito correções de base. Nenhuma é SEO e nenhuma é invenção: são tarefas de engenharia padrão em qualquer projeto React que precise de busca. A ordem importa, e as duas primeiras são as que tornam as outras seis possíveis.</p>
+  <p class="lead rv">Oito correções de base e uma limpeza de higiene. Nenhuma é SEO e nenhuma é invenção: são tarefas de engenharia padrão em qualquer projeto React que precise de busca. A ordem importa, e as duas primeiras são as que tornam as outras seis possíveis.</p>
 
   <div class="fixes rv">
+    <div class="fix">
+      <div class="n">00</div>
+      <div><h4>Limpeza do WordPress residual</h4><p>Backup dos arquivos, remoção do document root e 404 real para as rotas de WordPress. Se houver edição, CMS headless em subdomínio.</p></div>
+      <div class="meta"><div class="h">2 a 4 h</div><span class="who">Host e cliente</span></div>
+    </div>
     <div class="fix">
       <div class="n">01</div>
       <div><h4>Repositório e build reproduzível</h4><p>Código versionado, <span class="mono">npm ci</span> e <span class="mono">npm run build</span> funcionando em ambiente limpo, com variáveis documentadas.</p></div>
@@ -768,17 +955,18 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     </div>
     <div class="fix total">
       <div class="n">Σ</div>
-      <div><h4>Correção de base</h4><p>Entre 39% e 65% do esforço que resta do projeto, e fora do escopo aprovado.</p></div>
+      <div><h4>Correção de base</h4><p>Entre 39% e 65% do esforço que resta do projeto, e fora do escopo aprovado. A limpeza 00 é absorvida em 01 e 03 e não altera o total.</p></div>
       <div class="meta"><div class="h">90 a 150 h</div><span class="who">4 responsáveis</span></div>
     </div>
   </div>
 
-  <div class="insight rv"><b>As correções 01, 03 e 07 são de ambiente. As demais são de código.</b> Sem as primeiras, as segundas não podem ser executadas, mesmo sendo engenharia conhecida. É isso que separa uma dívida técnica de um bloqueio: a dívida tem solução, o bloqueio impede a solução.</div>
+  <div class="insight rv"><b>A limpeza 00 e as correções 01, 03 e 07 são de ambiente. As demais são de código.</b> Sem as primeiras, as segundas não podem ser executadas, mesmo sendo engenharia conhecida. É isso que separa uma dívida técnica de um bloqueio: a dívida tem solução, o bloqueio impede a solução.</div>
 
   <div class="tbw rv">
     <table class="tb">
       <thead><tr><th>Sem esta correção</th><th>O que continua impossível</th></tr></thead>
       <tbody>
+        <tr><td><b>00</b> · limpeza do WordPress</td><td>As rotas <code>/wp-*</code> seguem no ar, sem dono, e o ambiente continua com duas pilhas.</td></tr>
         <tr><td><b>01 e 02</b> · repo e renderização</td><td>Nenhuma das 18 entregas tem onde existir. O site segue com uma página só.</td></tr>
         <tr><td><b>03</b> · rewrite e 404</td><td>404 real, 301 de host e qualquer rota nova continuam fora de alcance.</td></tr>
         <tr><td><b>04</b> · metadados por rota</td><td>Canonical, Open Graph e schema continuam genéricos e apontando para a home.</td></tr>
@@ -791,9 +979,9 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
 </div></section>
 
-<!-- ============ 08 CONDIÇÕES ============ -->
+<!-- ============ 10 CONDIÇÕES ============ -->
 <section class="band lt" id="condicoes"><div class="wrap">
-  <div class="eyebrow rv"><b>08</b>Condições de início</div>
+  <div class="eyebrow rv"><b>10</b>Condições de início</div>
   <h2 class="h2 rv">Três condições. Sem elas, não existe data de início.</h2>
   <p class="lead rv">O projeto pode começar assim que as três condições estiverem fechadas. Não é uma questão de prioridade ou de vontade: é uma questão de o ambiente aceitar o trabalho.</p>
 
@@ -807,13 +995,13 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <div class="gate rv d2">
       <div class="n">Condição 2</div>
       <h3>Servidor</h3>
-      <p>IIS com allowlist de rotas, 404 real, headers, cache, Brotli, HTTP/2 e acesso ao DNS para os 301 de host.</p>
+      <p>IIS com allowlist de rotas, 404 real, headers, cache, Brotli, HTTP/2, WordPress fora da raiz e acesso ao DNS para os 301 de host.</p>
       <div class="d">Destrava<b>arquivos estáticos e regras de infraestrutura</b></div>
     </div>
     <div class="gate rv d3">
       <div class="n">Condição 3</div>
       <h3>Conteúdo e medição</h3>
-      <p>CMS ou repositório de conteúdo em operação, mais owners definidos em GSC, GA4, GTM e Bing.</p>
+      <p>CMS headless ou repositório de conteúdo em operação, WordPress isolado se houver CMS, mais owners definidos em GSC, GA4, GTM e Bing.</p>
       <div class="d">Destrava<b>publicação recorrente e comparação de resultado</b></div>
     </div>
   </div>
@@ -828,13 +1016,13 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <div class="ask rv d2">
       <div class="d">Até 04/12</div>
       <h3>Definir quem corrige</h3>
-      <p>Call técnica com cliente, responsável técnico e host. Sair com nome, e-mail e prazo para cada uma das oito correções.</p>
+      <p>Call técnica com cliente, responsável técnico e host. Sair com nome, e-mail e prazo para cada uma das oito correções e para o destino do WordPress.</p>
       <div class="who">Tech Lead, Account e cliente</div>
     </div>
     <div class="ask rv d3">
       <div class="d">Até 09/12</div>
       <h3>Fechar o plano de correção</h3>
-      <p>Escopo, esforço e dono aprovados. Se não fechar, o projeto não tem data de início e o escopo precisa ser renegociado.</p>
+      <p>Escopo, esforço, dono e destino do WordPress aprovados. Se não fechar, o projeto não tem data de início e o escopo precisa ser renegociado.</p>
       <div class="who">Cliente e host</div>
     </div>
   </div>
@@ -843,7 +1031,7 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     <div class="card rv d1">
       <span class="k">O que não estamos pedindo</span>
       <h3>Nem redesign, nem site novo</h3>
-      <p>Não é trocar React, nem refazer o visual, nem contratar mais conteúdo. São oito correções de base: código, servidor, conteúdo e medição. A tecnologia atual pode ficar.</p>
+      <p>Não é trocar React, nem refazer o visual, nem contratar mais conteúdo. São oito correções de base e uma limpeza: código, servidor, conteúdo e medição. React, IIS e o visual ficam. O WordPress sai da raiz.</p>
     </div>
     <div class="card rv d2">
       <span class="k">O que muda quando a base estiver corrigida</span>
@@ -854,14 +1042,14 @@ table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
   <div class="cta rv">
     <h3>SEO, AIO e GEO funcionam.<br>React tem solução. O que falta é ambiente.</h3>
-    <p>Prerender, SSR e geração estática são engenharia conhecida. Nenhuma delas acontece sem repositório, build, staging e acesso ao servidor. A decisão desta semana é sobre criar esse ambiente ou renegociar o escopo.</p>
+    <p>Prerender, SSR e geração estática são engenharia conhecida. Nenhuma delas acontece sem repositório, build, staging e acesso ao servidor. O WordPress residual sai na mesma decisão. A escolha desta semana é criar esse ambiente ou renegociar o escopo.</p>
   </div>
 </div></section>
 
 <footer class="foot"><div class="wrap">
-  <b>Documento interno</b> · V4 Company · Tech Lead SEO/AIO/GEO · 02/12/2026<br>
-  Fontes: plano de 90 dias (23/11/2026), auditoria SEO + AIO + GEO (nov/2026), medições HTTP de 02/12/2026, <span class="mono">entrega-f1-f2/MANIFEST.json</span> e <span class="mono">reports/validacao.json</span>.<br>
-  Complementa: <span class="mono">docs/escalacao-ambiente-reversee-2026-12.md</span> (memo) · <span class="mono">escalacao-ambiente-reversee-resumo.pdf</span> (2 páginas para liderança).
+  <b>Documento interno</b> · V4 Company · Tech Lead SEO/AIO/GEO · 02/12/2026 · revisão 07/12/2026<br>
+  Fontes: plano de 90 dias (23/11/2026), auditoria SEO + AIO + GEO (nov/2026), medições HTTP de 02/12/2026, sondagem de rotas de WordPress de 07/12/2026, <span class="mono">entrega-f1-f2/MANIFEST.json</span> e <span class="mono">reports/validacao.json</span>.<br>
+  Complementa: <a href="https://marcoslrvusa.github.io/v4perettoco/reversee-fca/">documentação técnica do ambiente</a> · <span class="mono">docs/escalacao-ambiente-reversee-2026-12.md</span> (memo) · <span class="mono">escalacao-ambiente-reversee-resumo.pdf</span> (2 páginas para liderança).
 </div></footer>
 
 <script>
