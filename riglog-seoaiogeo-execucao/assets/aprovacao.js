@@ -1,7 +1,7 @@
 /* Aprovação por item (mesma lógica da biblioteca da Brasland): decisão salva no navegador + envio por e-mail via FormSubmit */
 (function(){
 var ENDPOINT="https://formsubmit.co/ajax/marcosluciano.rodrigues@v4company.com",KEY="riglog-review-v1",PRE="RigLog SEO · ";
-var LAB={aprovado:"APROVADO",ajustar:"AJUSTAR",rejeitado:"REJEITADO"},LBL={aprovado:"Aprovado",ajustar:"Ajustar",rejeitado:"Rejeitado"};
+var LAB={aprovado:"APROVADO",ajustar:"APROVADO COM AJUSTE",rejeitado:"REJEITADO"},LBL={aprovado:"Aprovado",ajustar:"Aprovado c/ ajuste",rejeitado:"Rejeitado"};
 var st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function post(subject,resumo,txt,nome,ok,bad){
@@ -12,8 +12,8 @@ function mailto(subject,txt){return '<a href="mailto:marcosluciano.rodrigues@v4c
 [].slice.call(document.querySelectorAll(".apv-host")).forEach(function(host){
  var slug=host.dataset.slug,TITLE=host.dataset.title||slug,box=document.createElement("section");box.className="apv";
  box.innerHTML='<h2>Aprovação · '+TITLE+'</h2><p class="s">Sua decisão fica salva neste navegador e aparece na biblioteca. Ao enviar, o resultado chega por e-mail ao time da V4.</p>'
- +'<div class="apv-opts"><button type="button" class="o" data-v="aprovado">✓ Aprovar</button><button type="button" class="o" data-v="ajustar">✎ Ajustar</button><button type="button" class="o" data-v="rejeitado">✕ Rejeitar</button></div>'
- +'<textarea placeholder="Comentário (obrigatório para Ajustar ou Rejeitar)" aria-label="Comentário"></textarea>'
+ +'<div class="apv-opts"><button type="button" class="o" data-v="aprovado">✓ Aprovar</button><button type="button" class="o" data-v="ajustar">✎ Aprovar com ajuste</button><button type="button" class="o" data-v="rejeitado">✕ Rejeitar</button></div>'
+ +'<textarea placeholder="Comentário (obrigatório para Aprovar com ajuste ou Rejeitar)" aria-label="Comentário"></textarea>'
  +'<div class="row"><input type="text" placeholder="Seu nome" aria-label="Seu nome" autocomplete="name"><button type="button" class="send">Enviar aprovação</button></div><div class="msg" role="status"></div>';
  host.appendChild(box);
  var btns=[].slice.call(box.querySelectorAll(".o")),ta=box.querySelector("textarea"),nm=box.querySelector("input"),msg=box.querySelector(".msg"),send=box.querySelector(".send");
@@ -23,8 +23,8 @@ function mailto(subject,txt){return '<a href="mailto:marcosluciano.rodrigues@v4c
  ta.oninput=function(){if(!st[slug])return;st[slug].c=ta.value;save();box.classList.remove("err")};
  function show(t,c){msg.className="msg show "+c;msg.innerHTML=t}
  send.onclick=function(){var c=st[slug],n=nm.value.trim();
-  if(!c||!c.v){show("Escolha Aprovar, Ajustar ou Rejeitar.","bad");return}
-  if(c.v!=="aprovado"&&!(c.c||"").trim()){box.classList.add("err");show("Escreva um comentário para Ajustar ou Rejeitar.","bad");ta.focus();return}
+  if(!c||!c.v){show("Escolha Aprovar, Aprovar com ajuste ou Rejeitar.","bad");return}
+  if(c.v!=="aprovado"&&!(c.c||"").trim()){box.classList.add("err");show("Escreva um comentário para Aprovar com ajuste ou Rejeitar.","bad");ta.focus();return}
   if(!n){show("Informe seu nome para enviar.","bad");nm.focus();return}
   var url=location.href.split("#")[0]+(location.hash?"":""),txt="["+LAB[c.v]+"] "+TITLE+"\n  "+url+((c.c||"").trim()?"\n  Comentário: "+c.c.trim():""),sub=PRE+LAB[c.v]+" · "+TITLE+" · "+n;
   send.disabled=true;show("Enviando…","");
@@ -36,13 +36,17 @@ if(cards.length){var n=0;cards.forEach(function(c){var s=st[c.dataset.slug],v=s&
  var el=document.createElement("span");el.className="st "+(v||"");el.textContent=v?LBL[v]:"Pendente";if(top)top.appendChild(el)});
  var sum=document.getElementById("rvsum");if(sum)sum.innerHTML='Abra um item e use o bloco <b>Aprovação</b> no final da página. <b>'+n+'</b> de '+cards.length+' com decisão.';
  var bulk=document.getElementById("rvbulk");
- if(bulk){var nm=bulk.querySelector("input"),b=bulk.querySelector(".send"),m=bulk.querySelector(".msg");nm.value=st._name||"";nm.oninput=function(){st._name=nm.value;save()};
+ if(bulk){var nm=bulk.querySelector("input[type=text]"),b=bulk.querySelector(".send"),m=bulk.querySelector(".msg"),gc=bulk.querySelector("textarea"),radios=[].slice.call(bulk.querySelectorAll("input[name=geral]"));
+  var G=st._geral||{};radios.forEach(function(r){r.checked=(G.v===r.value);r.onchange=function(){st._geral={v:r.value,c:gc.value};save()}});gc.value=G.c||"";gc.oninput=function(){var v=(radios.filter(function(r){return r.checked})[0]||{}).value;st._geral={v:v,c:gc.value};save()};
+  nm.value=st._name||"";nm.oninput=function(){st._name=nm.value;save()};
   b.onclick=function(){var lines=[],cnt={aprovado:0,ajustar:0,rejeitado:0};cards.forEach(function(c){var s=st[c.dataset.slug];if(s&&s.v){cnt[s.v]++;lines.push("["+LAB[s.v]+"] "+c.dataset.title+"\n  "+c.querySelector("a").href+(s.c&&s.c.trim()?"\n  Comentário: "+s.c.trim():""))}});
-   var who=nm.value.trim();if(!lines.length){m.className="msg show bad";m.textContent="Nenhuma decisão ainda. Abra os itens e escolha Aprovar, Ajustar ou Rejeitar.";return}
+   var who=nm.value.trim(),g=st._geral||{},gv=g.v;
+   if(!lines.length&&!gv){m.className="msg show bad";m.textContent="Escolha a decisão geral ou marque ao menos um item.";return}
+   if(gv&&gv!=="aprovado"&&!(gc.value||"").trim()){m.className="msg show bad";m.textContent="Escreva um comentário para Aprovar com ajuste ou Rejeitar.";gc.focus();return}
    if(!who){m.className="msg show bad";m.textContent="Informe seu nome para enviar.";nm.focus();return}
-   var txt=lines.join("\n\n"),sub=PRE+"decisões em lote · "+who,res=cnt.aprovado+" aprovados · "+cnt.ajustar+" ajustar · "+cnt.rejeitado+" rejeitados";b.disabled=true;m.className="msg show";m.textContent="Enviando…";
-   post(sub,res,txt,who,function(){m.className="msg show ok";m.textContent="Decisões enviadas ("+res+"). Obrigado!";b.disabled=false},function(){b.disabled=false;m.className="msg show bad";m.innerHTML="Não foi possível enviar agora. "+mailto(sub,txt)+"."})}}
- var adm=document.getElementById("rvadmin");
+   var head=gv?"DECISÃO GERAL: "+LAB[gv]+((gc.value||"").trim()?"\n  Comentário: "+gc.value.trim():"")+"\n\n":"",txt=head+(lines.length?"ITENS:\n"+lines.join("\n\n"):"(sem decisões por item)"),
+   res=(gv?LAB[gv]+" · ":"")+cnt.aprovado+" aprovados · "+cnt.ajustar+" c/ ajuste · "+cnt.rejeitado+" rejeitados",sub=PRE+(gv?LAB[gv]+" · ":"decisões em lote · ")+who;b.disabled=true;m.className="msg show";m.textContent="Enviando…";
+   post(sub,res,txt,who,function(){m.className="msg show ok";m.textContent="Decisões enviadas ("+res+"). Obrigado!";b.disabled=false},function(){b.disabled=false;m.className="msg show bad";m.innerHTML="Não foi possível enviar agora. "+mailto(sub,txt)+"."})}} var adm=document.getElementById("rvadmin");
  if(adm&&/[?&]admin/.test(location.search)){adm.style.display="block";var ab=document.getElementById("rvact"),am=document.getElementById("rvactmsg");
   ab.onclick=function(){ab.disabled=true;am.textContent="Enviando…";post(PRE+"TESTE de ativação do envio","Teste","Teste de ativação do painel de aprovação da biblioteca RigLog.","teste",function(){ab.disabled=false;am.textContent="Enviado. Se o FormSubmit pedir, abra o e-mail e clique em Activate."},function(){ab.disabled=false;am.textContent="Falhou. Tente de novo."})}}}
 /* ----- antes e depois ----- */
