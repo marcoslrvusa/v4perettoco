@@ -5,8 +5,8 @@
    de uma senha forte e substitua PORTAL_HASH abaixo. Ver docs/senha-do-portal.md */
 (function () {
   'use strict';
-  var PORTAL_HASH = '597b55014a9da823d86eece0ac6f06a80e15413b589350dc88082e30c1a9b249';
-  var STORE_KEY = 'portal-v4-unlock-v1';
+  var PORTAL_HASH = '26a09bf1c63ba5c3f31733548e6990cf2aaa34b1b3ae161535124d5e70eeb343';
+  var STORE_KEY = 'portal-v4-unlock-v2';
   var LOGO_SRC = 'logo-peretto-red.png';
   try {
     var cs = document.currentScript;
