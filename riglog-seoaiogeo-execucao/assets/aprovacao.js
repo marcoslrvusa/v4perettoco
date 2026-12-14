@@ -26,7 +26,8 @@ function paintBadges(){
  var sum=document.getElementById("rvsum");
  if(sum)sum.innerHTML="<b>"+n+"</b> de "+cards.length+" itens com decisão. Abra um item para ler e decidir, aprove um pack acima ou envie tudo em lote no fim da página.";
 }
-window.RigReview={mark:function(slugs,comment){load();slugs.forEach(function(s){st[s]={v:"aprovado",c:comment||""}});save();paintBadges()},refresh:function(){load();paintBadges()}};
+window.RigReview={mark:function(slugs,comment){load();slugs.forEach(function(s){st[s]={v:"aprovado",c:comment||""}});save();paintBadges()},refresh:function(){load();paintBadges()},clear:function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+[].slice.call(document.querySelectorAll("[data-rv-clear]")).forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();if(confirm("Limpar todas as decisões salvas neste navegador?"))window.RigReview.clear()})});
 
 /* ----- caixas por item ----- */
 [].slice.call(document.querySelectorAll(".apv-host")).forEach(function(host){
