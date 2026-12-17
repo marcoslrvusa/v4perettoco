@@ -195,3 +195,26 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .table-wrap,.callout,.cta-box{page-break-inside:avoid}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Polish pass 17/12 — premium refinement ===== */
+::selection{background:var(--gold);color:#fff}
+html{scrollbar-width:thin;scrollbar-color:#c9b183 #efe9da}
+.hero{background:radial-gradient(880px 440px at 88% -10%,rgba(176,138,62,.30),transparent 60%),radial-gradient(640px 380px at 4% 110%,rgba(200,16,46,.14),transparent 60%),linear-gradient(135deg,#100e0a 0%,#1d1a13 55%,#2b2517 100%)}
+.hero h1{text-wrap:balance}
+.hero-figure{box-shadow:0 26px 58px rgba(0,0,0,.38)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  article>p:first-of-type::first-letter{background:linear-gradient(165deg,#a07c2c,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+article h2::before{background:linear-gradient(90deg,var(--gold),var(--red))}
+.toc a{transition:color .15s}
+.table-wrap{box-shadow:0 12px 32px rgba(32,26,12,.07)}
+tbody tr:nth-child(even) td{background:#fdfaf3}
+tbody tr:hover td{background:#f7efdb}
+.faq summary{transition:color .15s}
+.faq summary:hover{color:var(--gold-dark)}
+.related-card{box-shadow:0 6px 18px rgba(32,26,12,.05)}
+.inline-figure img{box-shadow:0 14px 36px rgba(32,26,12,.10)}
+@keyframes artRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-inner>*{animation:artRise .6s cubic-bezier(.22,.8,.32,1) both}
+.hero-inner>*:nth-child(2){animation-delay:.1s}
+@media(prefers-reduced-motion:reduce){.hero-inner>*{animation:none}}
