@@ -13,11 +13,11 @@
   document.head.appendChild(st);
 
   var v=document.querySelector('.header-links a[href="../index.html"]');
-  if(v){v.className='voltar';v.setAttribute('aria-label','Voltar para a biblioteca editorial');
-    v.innerHTML='<span aria-hidden="true">←</span><span class="vt-longo">Voltar à biblioteca</span><span class="vt-curto">Voltar</span>';}
+  if(v){v.className='voltar';v.setAttribute('aria-label','Volver a la biblioteca editorial');
+    v.innerHTML='<span aria-hidden="true">←</span><span class="vt-longo">Volver a la biblioteca</span><span class="vt-curto">Volver</span>';}
 
   var b=document.createElement('button');
-  b.id='subir';b.type='button';b.setAttribute('aria-label','Voltar ao topo');b.title='Voltar ao topo';
+  b.id='subir';b.type='button';b.setAttribute('aria-label','Volver arriba');b.title='Volver arriba';
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
   document.body.appendChild(b);
