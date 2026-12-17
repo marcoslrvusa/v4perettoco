@@ -32,9 +32,38 @@ function paintBadges(){
  });
  var sum=document.getElementById("rvsum");
  if(sum)sum.innerHTML="<b>"+n+"</b> de "+cards.length+" itens com decisão. Abra um item para ler e decidir, aprove um pack acima ou envie tudo em lote no fim da página.";
+ var bar=document.getElementById("rvbar"),pct=document.getElementById("rvpct");
+ if(bar)bar.style.width=(cards.length?Math.round(n/cards.length*100):0)+"%";
+ if(pct)pct.textContent=(cards.length?Math.round(n/cards.length*100):0)+"%";
+ [].slice.call(document.querySelectorAll(".quick-apv")).forEach(function(q){
+  var s=st[q.dataset.slug]||{};
+  [].slice.call(q.querySelectorAll("button")).forEach(function(b){b.classList.toggle("on",b.dataset.v===s.v)});
+ });
 }
-window.RigReview={mark:function(slugs,comment){load();slugs.forEach(function(s){st[s]={v:"aprovado",c:comment||""}});save();paintBadges()},refresh:function(){load();paintBadges();repaintAll()},clear:function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
+window.RigReview={mark:function(slugs,comment){load();slugs.forEach(function(s){st[s]={v:"aprovado",c:comment||""}});save();paintBadges();repaintAll()},set:function(slug,v,comment){load();if(!v){delete st[slug]}else{st[slug]={v:v,c:comment||""}}save();paintBadges();repaintAll()},refresh:function(){load();paintBadges();repaintAll()},clear:function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}};
 [].slice.call(document.querySelectorAll("[data-rv-clear]")).forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();if(confirm("Limpar todas as decisões salvas neste navegador?"))window.RigReview.clear()})});
+
+/* ----- decisão rápida no card (sem abrir o artigo) ----- */
+function quickInit(){
+ [].slice.call(document.querySelectorAll(".quick-apv")).forEach(function(q){
+  if(q.dataset.ready)return;q.dataset.ready="1";
+  var slug=q.dataset.slug;
+  q.innerHTML='<button type="button" class="q-ok" data-v="aprovado">✓ Aprovar</button><button type="button" class="q-aj" data-v="ajustar">✎ Ajuste</button><button type="button" class="q-no" data-v="rejeitado">✕ Rejeitar</button>';
+  [].slice.call(q.querySelectorAll("button")).forEach(function(b){
+   b.onclick=function(ev){
+    ev.preventDefault();ev.stopPropagation();
+    load();var cur=st[slug]||{},v=b.dataset.v,c=cur.c||"";
+    if(cur.v===v){window.RigReview.set(slug,null,"");return}
+    if(v!=="aprovado"){var txt=prompt(v==="ajustar"?"O que precisa ser ajustado neste item?":"Por que este item deve ser rejeitado?",c||"");if(txt===null)return;c=txt.trim();if(!c){alert("Escreva o comentário para registrar o ajuste ou a rejeição.");return}}
+    else{c=""}
+    window.RigReview.set(slug,v,c);
+   };
+  });
+ });
+ paintBadges();
+}
+window.RigReview.quickInit=quickInit;
+quickInit();
 
 /* ----- caixas por item ----- */
 [].slice.call(document.querySelectorAll(".apv-host")).forEach(function(host){
